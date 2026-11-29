@@ -29,7 +29,7 @@ v2 added, over v1's 500 AI/LLM papers:
 - follow-up questions, a trends page and an off-topic guard
 - an editorial redesign with a home-page explainer
 
-Not yet deployed.
+**Live demo:** [paperweave-woad.vercel.app](https://paperweave-woad.vercel.app)
 
 ## Features
 
