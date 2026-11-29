@@ -110,3 +110,19 @@ def test_model_lists_are_re_read_after_the_refresh_interval(monkeypatch):
     assert cleared == ["_available", "_chat", "_structured_chain"]
     llm._refresh_if_stale()  # just refreshed: nothing more to clear
     assert len(cleared) == 3
+
+
+def test_provider_names_build_no_clients(monkeypatch):
+    """/health lists the models every few minutes; building clients there leaked memory until Render's OOM kill."""
+    import pytest
+
+    from app import config
+    from app.agent import llm
+
+    monkeypatch.setattr(config, "GROQ_API_KEY", "test-key")
+    monkeypatch.setattr(config, "GOOGLE_API_KEY", "test-key")
+    monkeypatch.setattr(config, "LLM_LOCAL_FALLBACK", False)
+    monkeypatch.setattr(llm, "_available", lambda provider: None)
+    monkeypatch.setattr(llm, "_models", lambda role: pytest.fail("provider_names must not build clients"))
+    assert llm.provider_names() == [f"ChatGroq({config.GROQ_ANSWER_MODEL})", f"ChatGroq({config.GROQ_ROUTER_MODEL})",
+                                    f"ChatGoogleGenerativeAI({config.GEMINI_MODEL})"]

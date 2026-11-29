@@ -82,24 +82,34 @@ def _groq_names(role: Role) -> list[str]:
     return [router] if role == "router" else list(dict.fromkeys([answer, router]))
 
 
-def _models(role: Role) -> list[BaseChatModel]:
-    models: list[BaseChatModel] = []
-    if config.GROQ_API_KEY:
-        from langchain_groq import ChatGroq
-
-        for name in _groq_names(role):
-            models.append(ChatGroq(model=name, api_key=config.GROQ_API_KEY, temperature=0, max_retries=1, timeout=30))
+def _model_names(role: Role) -> list[tuple[str, str]]:
+    """(provider, model) in fallback order. Names only: cheap, and builds no network clients."""
+    names = [("groq", n) for n in _groq_names(role)] if config.GROQ_API_KEY else []
     if config.GOOGLE_API_KEY:
-        from langchain_google_genai import ChatGoogleGenerativeAI
+        names.append(("google", pick([config.GEMINI_MODEL, *GEMINI_FALLBACKS], _available("google"), rank=_gemini_rank)))
+    if not names or config.LLM_LOCAL_FALLBACK:
+        names.append(("ollama", config.OLLAMA_MODEL))
+    return names
 
-        name = pick([config.GEMINI_MODEL, *GEMINI_FALLBACKS], _available("google"), rank=_gemini_rank)
-        models.append(ChatGoogleGenerativeAI(
-            model=name, google_api_key=config.GOOGLE_API_KEY, temperature=0, max_retries=1, timeout=30
-        ))
-    if not models or config.LLM_LOCAL_FALLBACK:
-        from langchain_ollama import ChatOllama
 
-        models.append(ChatOllama(model=config.OLLAMA_MODEL, base_url=config.OLLAMA_URL, temperature=0))
+def _models(role: Role) -> list[BaseChatModel]:
+    # Each model owns an HTTP connection pool: build them only for the cached chains, never per request.
+    models: list[BaseChatModel] = []
+    for provider, name in _model_names(role):
+        if provider == "groq":
+            from langchain_groq import ChatGroq
+
+            models.append(ChatGroq(model=name, api_key=config.GROQ_API_KEY, temperature=0, max_retries=1, timeout=30))
+        elif provider == "google":
+            from langchain_google_genai import ChatGoogleGenerativeAI
+
+            models.append(ChatGoogleGenerativeAI(
+                model=name, google_api_key=config.GOOGLE_API_KEY, temperature=0, max_retries=1, timeout=30
+            ))
+        else:
+            from langchain_ollama import ChatOllama
+
+            models.append(ChatOllama(model=name, base_url=config.OLLAMA_URL, temperature=0))
     return models
 
 
@@ -172,5 +182,9 @@ def structured(role: Role, schema: type) -> Runnable:
     return _structured_chain(role, schema)
 
 
+CLIENT_NAMES = {"groq": "ChatGroq", "google": "ChatGoogleGenerativeAI", "ollama": "ChatOllama"}
+
+
 def provider_names() -> list[str]:
-    return [f"{type(m).__name__}({getattr(m, 'model_name', None) or getattr(m, 'model', '')})" for m in _models("answer")]
+    """For logs and /health, which UptimeRobot calls every 5 min: must not build clients (that leaked memory)."""
+    return [f"{CLIENT_NAMES[p]}({name})" for p, name in _model_names("answer")]
