@@ -11,6 +11,8 @@ PaperWeave is an agentic GraphRAG research assistant over arXiv papers in AI, co
 
 Everything is designed for free tiers (Render, Vercel, AuraDB, Qdrant Cloud, Groq). See `README.md` for features and `docs/DEPLOY.md` for deployment.
 
+**Live since 2026-11-23:** site https://paperweave-woad.vercel.app (Vercel, auto-deploys from `main`); API https://paperweave-api.onrender.com (Render free Docker service in its own `paperweave` workspace, auto-deploys from `main`, `render.yaml`). `/health` lists the LLMs in use. UptimeRobot pings `/health` every 5 min and `.github/workflows/keep-warm.yml` every 10 min (repo variable `BACKEND_URL`); each ping also keeps AuraDB and Qdrant from pausing.
+
 ## Git rules (from the owner)
 
 - **Never commit, push or stage unless the user explicitly asks in the current request.** Approval for one commit does not carry over to the next.
@@ -25,6 +27,9 @@ Everything is designed for free tiers (Render, Vercel, AuraDB, Qdrant Cloud, Gro
 - Semantic Scholar is slow without `S2_API_KEY` (rate limits); `fetch_papers.py` caches each topic-year in `data/.s2_cache/`, so re-runs resume.
 - **Port 8000 is used by another project.** Run the API on **8010**. The frontend runs on 3000, which matches the default `CORS_ORIGINS`.
 - Config comes from the repo-root `.env` (template: `.env.example`). The frontend uses `frontend/.env.local` with `NEXT_PUBLIC_API_URL`.
+- **Production values** live in the git-ignored repo-root `.env.production` (AuraDB, Qdrant Cloud, Groq, Google keys). Never print them or paste them into chat; the owner types them into Render. To run a script against production, export them first (`set -a && . <(tr -d '\r' < .env.production) && set +a`); `load_dotenv` doesn't override variables that are already set. The AuraDB username is the instance ID, not `neo4j`.
+- **Free-tier limits that bite:** Groq allows 8K tokens/min and 200K tokens/day *per model*, shared with the live site. One question costs ~2.8K tokens, so a full `run_eval --answers` with the production key starves the live site for hours; run retrieval-only evals instead. Gemini Flash-Lite allows 15 requests/min and 500/day. Testing the live API from this machine uses up the owner's own 15 questions/hour.
+- Render's free plan has 512 MB and ~0.1 CPU. Anything `/health` does runs ~430 times a day, so keep it cheap and allocation-free (building LLM clients there once leaked memory until Render killed the service).
 
 ## Commands
 
@@ -58,6 +63,12 @@ Frontend (run from `frontend/`): `npm run dev`, `npm run lint`, `npm run build`.
   - Intents: lookup, lineage, compare, dataset, top_cited, recent, graph, trend, off_topic. `heuristic_plan` is the keyword fallback when the planner LLM fails.
   - Follow-ups: the browser sends the last ≤3 turns as `history`; `plan` rewrites the question to stand alone (`CONTEXTUALIZE` prompt). No server-side sessions (free tiers restart). Follow-ups are never cached.
 - **Trends** (`graph_query.trends`, `/api/trends`, `frontend/app/trends`): topic growth from Semantic Scholar volume on `Topic.years/counts`, method share change, breakout papers. Measurements only, never forecasts. Equal per-(topic, year) quotas in `fetch_papers.py` are what make per-year shares comparable; keep them.
+- **LLMs** (`backend/app/agent/llm.py`): answer chain Groq `GROQ_ANSWER_MODEL` → Groq `GROQ_ROUTER_MODEL` (separate quota) → Gemini `GEMINI_MODEL` → Ollama; planning uses the router chain, then `heuristic_plan`.
+  - Providers retire models every few weeks. `pick()` checks configured names against each provider's live model list (at startup and every 6 h) and swaps a retired one for the best model on offer. Override with the env vars above.
+  - When every answer model is busy (`is_busy`: 429/503/"high demand"), `_patient` waits 8 s then 15 s and retries; real errors fail at once.
+  - `provider_names()` reads names via `_model_names()` and must never build clients.
+  - Read model output with `.text`, not `.content`: newer Gemini models return a list of parts.
+  - `config.CONTEXT_ABSTRACT_CHARS` (450) trims abstracts in the answer prompt. Keep `MAX_CONTEXT_PAPERS` at 12: fewer papers costs context recall (82% → 77% at 10).
 - **Tools** (`backend/app/tools/`):
   - Cypher templates in `cypher_templates.py`
   - `graph_query.py`: entity resolution with a `prefer` kind, and a title-match fallback for a method's origin paper
@@ -69,7 +80,10 @@ Frontend (run from `frontend/`): `npm run dev`, `npm run lint`, `npm run build`.
   - Answers pass through `citations.validate()`, which repairs or drops arXiv IDs not in the evidence.
 - **API** (`backend/app/api/chat.py`): SSE events `step`, `token`, `answer`, `citations`, `subgraph`, `error`, `done`.
   - The frontend types for these events live in `frontend/lib/types.ts`. Change both together.
-  - There is a SQLite answer cache and a per-IP rate limit; cached questions don't count toward the limit.
+  - There is a SQLite answer cache and a per-visitor rate limit (`RATE_LIMIT_PER_HOUR`, 15); cached questions don't count toward it.
+  - `client_ip()` trusts only proxy-written addresses: Cloudflare's `CF-Connecting-IP`, else the *last* `X-Forwarded-For` entry. The first entry is client-written and spoofable.
+  - LLM rate limits produce the `BUSY` message, not a generic error.
+  - `/api/trends` results are cached in memory per process (`papers._trends`): ~4 s of AuraDB queries per field otherwise.
 - **Qdrant:** the index layout is shared by `pipeline/qdrant_store.py` and `backend/app/tools/vector_search.py`.
   - Locally, fastembed embeds the text. On Qdrant Cloud, set `QDRANT_CLOUD_INFERENCE=true`.
   - Model names are overridable with `QDRANT_DENSE_MODEL` and `QDRANT_SPARSE_MODEL`.
@@ -85,6 +99,10 @@ Frontend (run from `frontend/`): `npm run dev`, `npm run lint`, `npm run build`.
 - Design: "paper & ink" editorial look. Colors are tokens in `app/globals.css` (light + dark); serif headings use `font-serif` (Fraunces). Don't hardcode colors; use tokens like `bg-accent text-on-accent`.
 - `components/reactbits/` is vendored from reactbits.dev (Threads, SpotlightCard, BlurText, CountUp), kept as published; `eslint.config.mjs` relaxes two React Compiler rules for that folder only. Site-specific wrappers live in `components/Motion.tsx`. Use animation sparingly; motion respects the OS reduce-motion setting.
 - `public/stats.json` (coverage) is generated by `pipeline/export_stats.py`; `public/examples.json` by `backend/scripts/export_examples.py`.
+- Pages: `/` (home), `/ask`, `/trends`, `/paper/[id]`, `/how-it-works` (pipeline, agent, eval table), `/about` (why, limits, credits). The favicon is `app/icon.svg`.
+- Next keeps visited pages alive (React Activity), so component state survives navigation: clear form state yourself where it matters (see `AskBox`).
+- `components/Sidebars.tsx` (`WithSidebars`, `QuestionRail`, `LibraryPanel`, `PageOutline`) adds side columns at `xl` widths only; smaller screens are unchanged. Recent questions are stored per browser by `lib/recent.ts` (localStorage, read with `useSyncExternalStore`).
+- `lib/useSmoothText.ts` reveals streamed answers at a steady pace (Groq sends a whole answer in about a second). It uses `requestAnimationFrame`, which pauses in hidden tabs, so in a hidden browser pane the answer looks stuck; that's a testing artifact.
 
 ## Style
 
