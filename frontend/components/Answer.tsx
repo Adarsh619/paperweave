@@ -12,7 +12,17 @@ function linkCitations(text: string) {
   );
 }
 
-export default function Answer({ text, onCite }: { text: string; onCite: (arxivId: string) => void }) {
+export default function Answer({
+  text,
+  onCite,
+  active,
+  onHoverCite,
+}: {
+  text: string;
+  onCite: (arxivId: string) => void;
+  active?: string | null; // a paper highlighted in the graph
+  onHoverCite?: (arxivId: string | null) => void;
+}) {
   return (
     <div className="prose-answer">
       <ReactMarkdown
@@ -31,7 +41,13 @@ export default function Answer({ text, onCite }: { text: string; onCite: (arxivI
                 <button
                   type="button"
                   onClick={() => onCite(id)}
-                  className="rounded bg-accent-soft px-1 font-mono text-[0.8em] text-accent hover:underline"
+                  onMouseEnter={() => onHoverCite?.(id)}
+                  onMouseLeave={() => onHoverCite?.(null)}
+                  onFocus={() => onHoverCite?.(id)}
+                  onBlur={() => onHoverCite?.(null)}
+                  className={`rounded px-1 font-mono text-[0.8em] transition-colors hover:underline ${
+                    active === id ? "bg-accent text-on-accent" : "bg-accent-soft text-accent"
+                  }`}
                 >
                   {children}
                 </button>

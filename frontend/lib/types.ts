@@ -1,4 +1,5 @@
-export type Step = { node: string; message: string };
+// `ms` is added in the browser: time since the question started, for the steps timeline.
+export type Step = { node: string; message: string; ms?: number };
 
 export type Citation = {
   arxiv_id: string;

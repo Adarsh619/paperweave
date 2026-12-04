@@ -8,7 +8,7 @@ import AgentSteps from "@/components/AgentSteps";
 import Answer from "@/components/Answer";
 import AskBox from "@/components/AskBox";
 import Citations from "@/components/Citations";
-import GraphView from "@/components/GraphView";
+import GraphView, { GraphForming } from "@/components/GraphView";
 import PaperPanel from "@/components/PaperPanel";
 import { QuestionRail, WithSidebars } from "@/components/Sidebars";
 import WakingBanner from "@/components/WakingBanner";
@@ -121,6 +121,9 @@ function QuestionRun({
   const [error, setError] = useState("");
   const [waking, setWaking] = useState(false);
   const [open, setOpen] = useState<Citation | null>(null);
+  const [startedAt, setStartedAt] = useState<number>();
+  // One paper highlighted across the answer, the sources list and the graph.
+  const [focus, setFocus] = useState<string | null>(null);
 
   const handle = useCallback((e: ChatEvent) => {
     switch (e.event) {
@@ -153,11 +156,13 @@ function QuestionRun({
   useEffect(() => {
     const controller = new AbortController();
     let finalAnswer: string | null = null;
+    const t0 = performance.now();
     const onEvent = (e: ChatEvent) => {
       if (e.event === "answer") finalAnswer = e.data.text;
-      handle(e);
+      handle(e.event === "step" ? { ...e, data: { ...e.data, ms: performance.now() - t0 } } : e);
     };
     (async () => {
+      setStartedAt(t0);
       // Saved examples only make sense without earlier turns.
       const example = context.length ? null : await findExample(question);
       if (controller.signal.aborted) return;
@@ -221,7 +226,7 @@ function QuestionRun({
           {index > 0 && <div className="text-xs font-medium uppercase tracking-wide text-accent">Follow-up</div>}
           <Heading className="font-serif text-2xl font-semibold leading-snug">{question}</Heading>
           {waking && <WakingBanner />}
-          <AgentSteps steps={steps} running={running} />
+          <AgentSteps steps={steps} running={running} startedAt={startedAt} />
 
           {error && (
             <div role="alert" className="rounded-lg border border-border px-4 py-3 text-sm">
@@ -232,9 +237,17 @@ function QuestionRun({
             </div>
           )}
 
+          {running && !text && !error && (
+            <div aria-hidden className="space-y-3 rounded-lg border border-border bg-surface p-5">
+              {[94, 100, 86, 97, 58].map((w, i) => (
+                <div key={i} className="pw-shimmer h-3" style={{ width: `${w}%`, animationDelay: `${i * 90}ms` }} />
+              ))}
+            </div>
+          )}
+
           {text && (
             <article className="rounded-lg border border-border bg-surface p-5">
-              <Answer text={shown} onCite={openId} />
+              <Answer text={shown} onCite={openId} active={focus} onHoverCite={setFocus} />
               {status === "done" && shown === text && (
                 <p className="mt-4 text-xs text-muted">
                   {source === "example"
@@ -248,16 +261,21 @@ function QuestionRun({
             </article>
           )}
 
-          <Citations items={citations} onOpen={setOpen} />
+          <Citations items={citations} onOpen={setOpen} active={focus} onHover={setFocus} />
         </div>
 
         <aside className="min-w-0 lg:sticky lg:top-6 lg:self-start">
           <h2 className="mb-2 text-sm font-medium uppercase tracking-wide text-muted">Graph behind the answer</h2>
           {graph.nodes.length > 0 ? (
-            <GraphView graph={graph} onPaper={openId} />
+            <div className="pw-rise">
+              <GraphView graph={graph} onPaper={openId} highlight={focus} onHoverPaper={setFocus} />
+              <p className="mt-1 text-xs text-muted">Hover a citation to find its paper in the graph.</p>
+            </div>
+          ) : running ? (
+            <GraphForming />
           ) : (
             <div className="flex h-[420px] items-center justify-center rounded-lg border border-dashed border-border text-sm text-muted">
-              {running ? "The graph appears when the answer is ready." : "No graph for this answer."}
+              No graph for this answer.
             </div>
           )}
         </aside>
@@ -267,3 +285,4 @@ function QuestionRun({
     </section>
   );
 }
+

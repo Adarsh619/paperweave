@@ -29,6 +29,11 @@ export default function PaperView() {
     };
   }, [id]);
 
+  // The page is rendered on the client, so the tab title is set here once the paper loads.
+  useEffect(() => {
+    if (paper) document.title = `${paper.title} · PaperWeave`;
+  }, [paper]);
+
   if (error) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-10">

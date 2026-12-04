@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
+import { ViewTransition } from "react";
 
 import { MotionProvider } from "@/components/Motion";
 import "./globals.css";
@@ -64,7 +65,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </nav>
             </div>
           </header>
-          <main className="flex-1">{children}</main>
+          <main className="flex-1">
+            {/* Crossfade between pages (React + the browser's View Transitions; no-op where unsupported). */}
+            <ViewTransition>{children}</ViewTransition>
+          </main>
           <footer className="border-t border-border py-6 text-center text-xs text-muted">
             Neo4j knowledge graph · Qdrant hybrid search · LangGraph agent · data from arXiv and Semantic Scholar
           </footer>

@@ -41,6 +41,24 @@ const STACK = [
   ["Data", "Semantic Scholar API, arXiv API"],
 ];
 
+/** The steps as a connected line, with a dot travelling through them (decorative; the cards below carry the text). */
+function Flow({ items }: { items: string[][] }) {
+  return (
+    <div aria-hidden className="relative mt-5 hidden sm:block">
+      <div className="absolute inset-x-6 top-1/2 h-px bg-border">
+        <span className="pw-travel absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_12px_var(--accent)]" />
+      </div>
+      <ol className="relative flex justify-between gap-2">
+        {items.map(([title], i) => (
+          <li key={title} className="rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium">
+            <span className="text-accent">{i + 1}</span> {title}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 function Steps({ items }: { items: string[][] }) {
   return (
     <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -69,11 +87,13 @@ export default function HowItWorksPage() {
 
       <section className="mt-12">
         <h2 className="font-serif text-2xl font-semibold">1. Building the library (offline)</h2>
+        <Flow items={PIPELINE} />
         <Steps items={PIPELINE} />
       </section>
 
       <section className="mt-12">
         <h2 className="font-serif text-2xl font-semibold">2. Answering a question (live)</h2>
+        <Flow items={AGENT} />
         <Steps items={AGENT} />
         <p className="mt-4 text-sm text-muted">
           Safety: graph queries written by the LLM must pass a read-only check and also run in a read-only database

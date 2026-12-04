@@ -19,6 +19,8 @@ export default function ForceGraphCanvas({
   height,
   colors,
   onPaper,
+  highlight,
+  onHoverPaper,
 }: {
   nodes: GraphNode[];
   links: GraphLink[];
@@ -26,6 +28,8 @@ export default function ForceGraphCanvas({
   height: number;
   colors: Record<string, string>;
   onPaper?: (arxivId: string) => void;
+  highlight?: string | null; // arXiv ID to emphasise (hovered in the answer)
+  onHoverPaper?: (arxivId: string | null) => void;
 }) {
   const graph = useRef<ForceGraphMethods | undefined>(undefined);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -44,12 +48,18 @@ export default function ForceGraphCanvas({
       width={width}
       height={height}
       cooldownTicks={150}
+      // Keep repainting after the layout settles, so highlights from the answer show up.
+      autoPauseRedraw={false}
       onEngineStop={() => graph.current?.zoomToFit(400, 30)}
       linkColor={() => colors.link}
       linkDirectionalArrowLength={3}
       linkDirectionalArrowRelPos={1}
       nodeLabel={(node) => (node as PositionedNode).label}
-      onNodeHover={(node) => setHovered(node ? String((node as PositionedNode).id) : null)}
+      onNodeHover={(node) => {
+        const n = node as PositionedNode | null;
+        setHovered(n ? String(n.id) : null);
+        onHoverPaper?.(n?.type === "Paper" && n.arxiv_id ? n.arxiv_id : null);
+      }}
       onNodeClick={(node) => {
         const n = node as PositionedNode;
         if (n.type === "Paper" && n.arxiv_id) onPaper?.(n.arxiv_id);
@@ -58,17 +68,27 @@ export default function ForceGraphCanvas({
         const n = node as PositionedNode;
         if (n.x === undefined || n.y === undefined) return;
         const r = n.type === "Paper" ? 6 : 4.5;
+        const lit = Boolean(highlight) && n.arxiv_id === highlight;
+        ctx.globalAlpha = highlight && !lit ? 0.3 : 1;
         ctx.beginPath();
         ctx.arc(n.x, n.y, r, 0, 2 * Math.PI);
         ctx.fillStyle = colors[n.type] ?? "#888";
         ctx.fill();
-        // Paper titles are long: show them when zoomed in or hovered; entity names always.
-        if (n.type !== "Paper" || scale > 2.2 || hovered === n.id) {
-          ctx.font = `${11 / scale}px sans-serif`;
+        if (lit) {
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, r + 3.5, 0, 2 * Math.PI);
+          ctx.strokeStyle = colors[n.type] ?? "#888";
+          ctx.lineWidth = 2 / scale;
+          ctx.stroke();
+        }
+        // Paper titles are long: show them when zoomed in, hovered or highlighted; entity names always.
+        if (n.type !== "Paper" || scale > 2.2 || hovered === n.id || lit) {
+          ctx.font = `${lit ? "600 " : ""}${11 / scale}px sans-serif`;
           ctx.fillStyle = colors.text;
           ctx.textAlign = "center";
           ctx.fillText(shorten(n.label), n.x, n.y + r + 10 / scale);
         }
+        ctx.globalAlpha = 1;
       }}
       nodePointerAreaPaint={(node, color, ctx) => {
         const n = node as PositionedNode;

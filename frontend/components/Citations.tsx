@@ -1,6 +1,16 @@
 import type { Citation } from "@/lib/types";
 
-export default function Citations({ items, onOpen }: { items: Citation[]; onOpen: (c: Citation) => void }) {
+export default function Citations({
+  items,
+  onOpen,
+  active,
+  onHover,
+}: {
+  items: Citation[];
+  onOpen: (c: Citation) => void;
+  active?: string | null; // a paper highlighted in the graph
+  onHover?: (arxivId: string | null) => void;
+}) {
   if (!items.length) return null;
   return (
     <section>
@@ -8,7 +18,17 @@ export default function Citations({ items, onOpen }: { items: Citation[]; onOpen
       <ul className="mt-2 space-y-1.5">
         {items.map((c) => (
           <li key={c.arxiv_id} className="text-sm">
-            <button type="button" onClick={() => onOpen(c)} className="text-left hover:text-accent">
+            <button
+              type="button"
+              onClick={() => onOpen(c)}
+              onMouseEnter={() => onHover?.(c.arxiv_id)}
+              onMouseLeave={() => onHover?.(null)}
+              onFocus={() => onHover?.(c.arxiv_id)}
+              onBlur={() => onHover?.(null)}
+              className={`-mx-1.5 rounded px-1.5 text-left transition-colors hover:text-accent ${
+                active === c.arxiv_id ? "bg-accent-soft" : ""
+              }`}
+            >
               <span className="mr-2 font-mono text-xs text-accent">{c.arxiv_id}</span>
               {c.title}
               {c.year ? <span className="text-muted"> ({c.year})</span> : null}

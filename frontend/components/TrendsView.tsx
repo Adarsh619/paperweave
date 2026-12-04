@@ -109,7 +109,7 @@ function GrowthBars({ topics }: { topics: Trends["topics"] }) {
   const max = Math.max(...topics.map((t) => Math.abs(t.growth ?? 0)), 0.01);
   return (
     <ul className="mt-4 space-y-1.5">
-      {topics.map((t) => {
+      {topics.map((t, i) => {
         const g = t.growth ?? 0;
         const width = `${(Math.abs(g) / max) * 50}%`;
         return (
@@ -123,8 +123,9 @@ function GrowthBars({ topics }: { topics: Trends["topics"] }) {
               <span aria-hidden className="absolute inset-y-[-3px] left-1/2 w-px bg-border" />
               <span
                 aria-hidden
-                className={`absolute inset-y-0 rounded-sm ${g >= 0 ? "left-1/2 bg-rise" : "right-1/2 bg-fall"}`}
-                style={{ width }}
+                className={`pw-grow-x absolute inset-y-0 rounded-sm ${g >= 0 ? "left-1/2 bg-rise" : "right-1/2 bg-fall"}`}
+                // Bars grow out from the zero line, one after another.
+                style={{ width, transformOrigin: g >= 0 ? "left" : "right", animationDelay: `${i * 25}ms` }}
               />
             </span>
             <span className="text-right tabular-nums text-muted group-hover:text-foreground">{pct(g)}</span>
@@ -157,7 +158,11 @@ function MethodShares({ methods }: { methods: Trends["rising_methods"] }) {
           >
             <span className="truncate">{m.method}</span>
             <span className="relative h-3">
-              <span aria-hidden className="absolute inset-y-0 left-0 rounded-sm bg-rise" style={{ width: `${(m.share_recent / max) * 100}%` }} />
+              <span
+                aria-hidden
+                className="pw-grow-x absolute inset-y-0 left-0 origin-left rounded-sm bg-rise"
+                style={{ width: `${(m.share_recent / max) * 100}%` }}
+              />
               <span
                 aria-hidden
                 className="absolute inset-y-[-3px] w-0.5 bg-foreground"

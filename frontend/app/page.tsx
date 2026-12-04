@@ -4,7 +4,6 @@ import AskBox from "@/components/AskBox";
 import HomeExample from "@/components/HomeExample";
 import { LibraryPanel, PageOutline, WithSidebars } from "@/components/Sidebars";
 import { Card, HeroThreads, Reveal } from "@/components/Motion";
-import BlurText from "@/components/reactbits/BlurText";
 import CountUp from "@/components/reactbits/CountUp";
 import { askHref, EXAMPLE_QUESTIONS } from "@/lib/examples";
 import type { CoverageStats } from "@/lib/types";
@@ -69,22 +68,26 @@ export default function Home() {
           <HeroThreads />
         </div>
         <div className="relative mx-auto max-w-3xl px-4 pt-20 pb-16 text-center sm:pt-28 sm:pb-24">
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent">A research assistant you can check</p>
-          <h1 className="sr-only">{HEADLINE}</h1>
-          <div aria-hidden>
-            <BlurText
-              text={HEADLINE}
-              animateBy="words"
-              delay={90}
-              className="mt-4 justify-center font-serif text-4xl font-semibold tracking-tight sm:text-6xl"
-            />
-          </div>
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-muted">
+          <p className="pw-rise text-xs font-medium uppercase tracking-[0.2em] text-accent">
+            A research assistant you can check
+          </p>
+          {/* Server-rendered and animated in CSS, so the headline never waits for JavaScript. */}
+          <h1 className="mt-4 font-serif text-4xl font-semibold tracking-tight sm:text-6xl">
+            {HEADLINE.split(" ").map((word, i) => (
+              <span key={i}>
+                {i > 0 && " "}
+                <span className="pw-word" style={{ animationDelay: `${150 + i * 110}ms` }}>
+                  {word}
+                </span>
+              </span>
+            ))}
+          </h1>
+          <p className="pw-rise mx-auto mt-5 max-w-2xl text-lg text-muted" style={{ animationDelay: "650ms" }}>
             Ask about AI, computer science or physics research. PaperWeave answers with citations and shows the
             knowledge graph of papers and methods behind every answer.
           </p>
-          <div className="mx-auto mt-8 max-w-2xl">
-            <AskBox autoFocus />
+          <div className="pw-rise mx-auto mt-8 max-w-2xl" style={{ animationDelay: "800ms" }}>
+            <AskBox autoFocus cyclePlaceholders={EXAMPLE_QUESTIONS} />
           </div>
         </div>
       </section>

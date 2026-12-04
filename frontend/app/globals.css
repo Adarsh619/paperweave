@@ -63,6 +63,101 @@ body {
   color: var(--foreground);
 }
 
+/* Keyboard focus: always visible, in the accent colour. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Motion. Plain CSS so content never waits for JavaScript to appear; all of it is
+   switched off by the OS "reduce motion" setting at the bottom. */
+@keyframes pw-word-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(-0.35em);
+  }
+}
+@keyframes pw-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes pw-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes pw-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes pw-travel {
+  from {
+    left: 0%;
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  to {
+    left: 100%;
+    opacity: 0;
+  }
+}
+@keyframes pw-breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+.pw-word {
+  display: inline-block;
+  animation: pw-word-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pw-rise {
+  animation: pw-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pw-shimmer {
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--border) 0%, var(--accent-soft) 50%, var(--border) 100%);
+  background-size: 200% 100%;
+  animation: pw-shimmer 1.6s linear infinite;
+}
+.pw-grow-x {
+  animation: pw-grow-x 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pw-travel {
+  animation: pw-travel 4s ease-in-out infinite;
+}
+.pw-breathe {
+  animation: pw-breathe 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pw-word,
+  .pw-rise,
+  .pw-shimmer,
+  .pw-grow-x,
+  .pw-breathe {
+    animation: none;
+  }
+  .pw-travel {
+    display: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 /* Answer markdown */
 .prose-answer p {
   margin: 0.6rem 0;
