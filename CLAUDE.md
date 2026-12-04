@@ -102,7 +102,7 @@ Frontend (run from `frontend/`): `npm run dev`, `npm run lint`, `npm run build`.
 - Pages: `/` (home), `/ask`, `/trends`, `/paper/[id]`, `/how-it-works` (pipeline, agent, eval table), `/about` (why, limits, credits). The favicon is `app/icon.svg`.
 - Next keeps visited pages alive (React Activity), so component state survives navigation: clear form state yourself where it matters (see `AskBox`).
 - `components/Sidebars.tsx` (`WithSidebars`, `QuestionRail`, `LibraryPanel`, `PageOutline`) adds side columns at `xl` widths only; smaller screens are unchanged. Recent questions are stored per browser by `lib/recent.ts` (localStorage, read with `useSyncExternalStore`).
-- Motion that must not wait for JavaScript (the hero headline, entrances, shimmers, bar growth, the travelling dot) uses the `pw-*` CSS classes in `app/globals.css`, all disabled under `prefers-reduced-motion`. Pages crossfade via React's `<ViewTransition>` in `app/layout.tsx`.
+- Motion that must not wait for JavaScript (the hero headline, entrances, shimmers, bar growth, the travelling dot) uses the `pw-*` CSS classes in `app/globals.css`, all disabled under `prefers-reduced-motion`.
 - Answer, Sources and the graph share one highlighted paper (`focus` in `AskView`/`HomeExample`): hovering a citation rings its node; hovering a paper node lights its citations. `ForceGraphCanvas` uses `autoPauseRedraw={false}` so highlights repaint after the layout settles.
 - `lib/useSmoothText.ts` reveals streamed answers at a steady pace (Groq sends a whole answer in about a second). It uses `requestAnimationFrame`, which pauses in hidden tabs, so in a hidden browser pane the answer looks stuck; that's a testing artifact.
 

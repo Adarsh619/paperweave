@@ -151,11 +151,6 @@ body {
   .pw-travel {
     display: none;
   }
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
 }
 
 /* Answer markdown */

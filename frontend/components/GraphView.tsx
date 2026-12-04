@@ -89,7 +89,10 @@ export default function GraphView({
               {t}
             </span>
           ))}
-        <span>· hover for titles, scroll to zoom{onPaper && present.has("Paper") ? ", click a paper to open it" : ""}</span>
+        <span>
+          · hover for titles, drag to move, Ctrl + scroll or pinch to zoom
+          {onPaper && present.has("Paper") ? ", click a paper to open it" : ""}
+        </span>
       </div>
     </div>
   );

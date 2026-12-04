@@ -5,7 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 
 import { getTrends } from "@/lib/api";
 import { askHref, EXAMPLE_QUESTIONS } from "@/lib/examples";
-import { useRecent } from "@/lib/recent";
+import { clearRecent, useRecent } from "@/lib/recent";
 import type { CoverageStats, Trends } from "@/lib/types";
 import coverage from "@/public/stats.json";
 
@@ -31,10 +31,13 @@ function Side({ children }: { children: ReactNode }) {
   );
 }
 
-function Group({ title, children }: { title: string; children: ReactNode }) {
+function Group({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
   return (
     <section>
-      <h2 className="mb-2 px-2 text-[11px] font-medium uppercase tracking-[0.15em] text-muted">{title}</h2>
+      <div className="mb-2 flex items-baseline justify-between px-2">
+        <h2 className="text-[11px] font-medium uppercase tracking-[0.15em] text-muted">{title}</h2>
+        {action}
+      </div>
       {children}
     </section>
   );
@@ -66,7 +69,19 @@ export function QuestionRail({ current }: { current?: string }) {
         <span aria-hidden className="text-accent">+</span> New question
       </Link>
       {recent.length > 0 && (
-        <Group title="Recent">
+        <Group
+          title="Recent"
+          action={
+            <button
+              type="button"
+              onClick={clearRecent}
+              title="Recent questions are saved only in this browser"
+              className="text-[11px] text-muted hover:text-accent"
+            >
+              Clear
+            </button>
+          }
+        >
           <ul>{recent.map(link)}</ul>
         </Group>
       )}

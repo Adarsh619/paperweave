@@ -35,6 +35,16 @@ export function addRecent(question: string) {
   window.dispatchEvent(new Event(EVENT));
 }
 
+/** Forget this browser's history (for shared computers). */
+export function clearRecent() {
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    return;
+  }
+  window.dispatchEvent(new Event(EVENT));
+}
+
 function subscribe(onChange: () => void) {
   window.addEventListener(EVENT, onChange);
   window.addEventListener("storage", onChange); // other tabs
