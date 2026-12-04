@@ -1,5 +1,8 @@
 # Production image. Qdrant Cloud embeds text server-side, so no embedding model is installed.
 fastapi>=0.115
+# shortcut: FastAPI 0.165's built-in telemetry calls opentelemetry's old get_logger() signature,
+# which 1.46.0 changed (every app test crashed). Drop this cap once FastAPI supports 1.46.
+opentelemetry-api<1.46
 uvicorn[standard]>=0.30
 pydantic>=2.7
 python-dotenv>=1.0
