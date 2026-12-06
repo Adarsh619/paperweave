@@ -25,13 +25,15 @@ OFF_TOPIC = re.compile(
     r"|fix (my|this) (code|bug)|how do i install)\b"
 )
 
-DECLINE = """PaperWeave only answers questions about research papers in its library: AI (language models, \
+DECLINE = """I couldn't find research papers on that in PaperWeave's library, so I can't answer it here. \
+PaperWeave answers only from its 9,153 papers, not from general knowledge: it covers AI (language models, \
 RAG, agents, retrieval, vision, image generation, reinforcement learning, robotics, speech), computer \
-science, physics, and math & statistics. It can't help with general questions, coding, writing or news.
+science, physics, and math & statistics. Textbook facts, product comparisons, coding help and news are \
+outside it.
 
-Try something like:
+Try asking about the research itself, for example:
 - What improved on RAG, and which datasets did those papers use?
-- Compare GraphRAG, RAPTOR and HippoRAG
+- What have recent papers found about gravitational waves from black hole mergers?
 - What are the latest papers on agent memory?"""
 
 
@@ -125,7 +127,7 @@ def route_after_plan(state: AgentState) -> str:
 def decline(state: AgentState) -> dict:
     """Off-topic questions get a fixed, friendly pointer to what PaperWeave covers: no retrieval, no LLM."""
     return {"answer": DECLINE, "citations": [], "subgraph": {"nodes": [], "links": []},
-            "steps": [_step("answer", "Not a research-paper question; explained what PaperWeave covers")]}
+            "steps": [_step("answer", "No matching papers in the library; explained what PaperWeave covers")]}
 
 
 _TOPIC_PHRASE = re.compile(r"\b(?:on|about|in|for)\s+([a-z0-9][\w\s+&-]*?)\s*(?:\b(?:since|after|from|in|of|this|last)\b|[?.!]|$)")
