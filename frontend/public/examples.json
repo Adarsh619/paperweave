@@ -332,28 +332,7 @@
      "event": "step",
      "data": {
       "node": "plan",
-      "message": "Planned (keyword fallback): compare question"
-     }
-    },
-    {
-     "event": "step",
-     "data": {
-      "node": "search",
-      "message": "Searched 'Compare GraphRAG, RAPTOR and HippoRAG': 12 papers"
-     }
-    },
-    {
-     "event": "step",
-     "data": {
-      "node": "check",
-      "message": "Evidence is thin (the graph had no useful facts for compare); rewriting the query"
-     }
-    },
-    {
-     "event": "step",
-     "data": {
-      "node": "rewrite",
-      "message": "Retrying as a compare question: 'GraphRAG RAPTOR HippoRAG retrieval augmented generation'"
+      "message": "Planned: compare question; entities: GraphRAG, RAPTOR, HippoRAG"
      }
     },
     {
@@ -394,7 +373,7 @@
     {
      "event": "answer",
      "data": {
-      "text": "**Summary**  \n- **GraphRAG** extends retrieval\u2011augmented generation with a graph\u2011structured index to support *query\u2011focused summarization* over an entire corpus, addressing RAG\u2019s limitation on global questions [2404.16130].  \n- **RAPTOR** builds a hierarchical tree of recursively embedded, clustered, and abstracted text chunks, enabling *multi\u2011step reasoning* and QA on the QuALITY benchmark [2401.18059].  \n- **HippoRAG** introduces a neuro\u2011biologically inspired long\u2011term memory module that continuously integrates new experiences while preventing catastrophic forgetting, improving *multi\u2011hop question answering* [2405.14831].\n\n| Method | Paper | Core idea | Evaluated on | Notes |\n|--------|-------|-----------|--------------|-------|\n| GraphRAG | **From Local to Global: A Graph RAG Approach to Query\u2011Focused Summarization** [2404.16130] | Build a graph over retrieved passages; aggregate information along graph edges to answer global, corpus\u2011level queries | \u2013 (used for QFS; no specific benchmark cited) | Improves on vanilla RAG; cited by 6 later corpus papers |\n| RAPTOR | **RAPTOR: Recursive Abstractive Processing for Tree\u2011Organized Retrieval** [2401.18059] | Recursively embed, cluster, and summarize chunks into a tree of increasingly abstract representations | QuALITY (QA, multi\u2011step reasoning) | Targets limitations of chunk\u2011based retrieval; no other citations yet |\n| HippoRAG | **HippoRAG: Neurobiologically Inspired Long\u2011Term Memory for Large Language Models** [2405.14831] | Add a long\u2011term memory system inspired by mammalian brains to store and integrate large knowledge without forgetting | \u2013 (focus on multi\u2011hop QA) | Extends RAG and IRCoT; no external citations yet |\n\nAll three methods aim to overcome RAG\u2019s reliance on flat vector retrieval, but they differ in structure (graph vs. tree vs. memory), primary tasks (summarization vs. QA/reasoning vs. multi\u2011hop QA), and evaluation settings."
+      "text": "**Summary**\n\n- **GraphRAG** builds a graph over the document collection and runs retrieval\u2011augmented generation on this structure, turning global\u2011corpus queries into a query\u2011focused summarization problem [2404.16130].  \n- **RAPTOR** recursively embeds, clusters, and abstracts text chunks into a tree, enabling retrieval\u2011augmented models to reason over hierarchical summaries for multi\u2011step QA [2401.18059].  \n- **HippoRAG** draws on neuro\u2011biological long\u2011term memory concepts to let a retrieval\u2011augmented LLM continuously integrate new experiences without catastrophic forgetting, targeting multi\u2011hop question answering [2405.14831].\n\n---\n\n| Method | Paper | Core idea | Evaluated on | Notes |\n|--------|-------|-----------|--------------|-------|\n| GraphRAG | **From Local to Global: A Graph RAG Approach to Query\u2011Focused Summarization** [2404.16130] | Construct a knowledge graph from the corpus; retrieve and aggregate information via graph traversal for query\u2011focused summarization | \u2013 (no specific benchmark cited) | Improves over vanilla RAG; later extended by ToT, HybridRAG, GNNs, MAS, GFM\u2011RAG, etc.; cited by six subsequent corpus papers |\n| RAPTOR | **RAPTOR: Recursive Abstractive Processing for Tree\u2011Organized Retrieval** [2401.18059] | Recursively embed, cluster, and summarize text chunks into a tree; retrieve at multiple abstraction levels for QA and multi\u2011step reasoning | QuALITY (QA benchmark) | Addresses limitation of chunk\u2011only retrieval; focuses on holistic document understanding |\n| HippoRAG | **HippoRAG: Neurobiologically Inspired Long\u2011Term Memory for Large Language Models** [2405.14831] | Introduces a long\u2011term memory module that continuously integrates new knowledge while preventing forgetting, augmenting RAG/IRCoT for multi\u2011hop QA | \u2013 (no benchmark reported) | Inspired by mammalian memory systems; aims at scalable experience accumulation |\n\nAll three methods extend the basic RAG paradigm, but they differ in knowledge representation (graph vs. tree vs. memory module) and primary evaluation focus (summarization, QA on QuALITY, multi\u2011hop QA)."
      }
     },
     {
@@ -412,14 +391,14 @@
        "title": "RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval",
        "year": 2024,
        "abs_url": "https://arxiv.org/abs/2401.18059",
-       "source": "search"
+       "source": "graph"
       },
       {
        "arxiv_id": "2405.14831",
        "title": "HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models",
        "year": 2024,
        "abs_url": "https://arxiv.org/abs/2405.14831",
-       "source": "search"
+       "source": "graph"
       }
      ]
     },
