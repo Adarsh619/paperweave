@@ -109,7 +109,8 @@ async def chat(body: ChatRequest, request: Request):
                 if event != "token":  # tokens are replaced by the final answer event
                     events.append({"event": event, "data": data})
         except Exception as exc:
-            log.exception("agent failed for question %r", question)
+            # Keep question text out of logs: /privacy doesn't list logs as a place questions are kept.
+            log.exception("agent failed (follow-up: %s)", bool(history))
             busy = llm.is_busy(exc)  # free-tier LLM limits, not a bug
             yield sse("error", {"message": BUSY if busy else "Something went wrong while answering. Please try again."})
             return

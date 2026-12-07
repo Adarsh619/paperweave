@@ -5,7 +5,7 @@ Where to look first, and the problems already seen with their fixes.
 ## First checks
 
 1. **`/health`**: `https://paperweave-api.onrender.com/health`. 200 lists paper count and models; 503 shows `neo4j_error` or `qdrant_error`.
-2. **Render logs** (dashboard -> `paperweave-api` -> Logs): `/health` logs why a database check failed; the agent logs failures with the question.
+2. **Render logs** (dashboard -> `paperweave-api` -> Logs): `/health` logs why a database check failed; the agent logs failures with a traceback but not the question (privacy); reproduce with the same question locally.
 3. **Render Events / Metrics**: restarts, "out of memory", the memory graph (should stay flat at ~170–180 MB).
 4. **GitHub Actions**: CI and keep-warm runs.
 5. **Browser devtools**: Network (the `/api/chat` event stream), Console.

@@ -54,5 +54,5 @@ Rules: never print or commit secrets; never prefix one with `NEXT_PUBLIC_`; `.en
 - `/privacy` (privacy notice + terms) lists what is sent where, retention, no advice, and 18+.
 - The ask box, every answer and the footer say answers are AI-generated (EU AI Act Article 50 transparency).
 - Questions go to Groq and, as a backup, Gemini's free tier, where Google may use prompts to improve its products. This is disclosed.
-- Answers are cached 7 days without visitor data. When the agent fails, the question text is written to Render's error log.
+- Answers are cached 7 days without visitor data. Error logs record the error, never the question text.
 - **Ask the owner before changing any legal or privacy wording.**
