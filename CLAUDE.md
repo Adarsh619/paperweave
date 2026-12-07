@@ -60,6 +60,7 @@ Frontend (run from `frontend/`): `npm run dev`, `npm run lint`, `npm run build`.
 ## Architecture notes
 
 - **Agent** (`backend/app/agent/`): `plan → retrieve → check → (rewrite ≤2) → answer → subgraph`; `plan → decline → END` for off-topic questions.
+  - Off-topic: the planner's `off_topic` call is overruled when the library's best match is ≥ `LIBRARY_MATCH` (0.5). General-knowledge questions ("Speed of Light", product comparisons) score ~0.34–0.43 and are declined on purpose: answers come only from the papers. The `DECLINE` text in `nodes.py` says the library has no papers on it and hardcodes the paper count (9,153); update it if the library grows.
   - The LLM only fills a JSON `Plan` (intent and entities). Plain code in `nodes.retrieve` picks the tools. Keep it that way: small models are unreliable at free-form tool calling.
   - Intents: lookup, lineage, compare, dataset, top_cited, recent, graph, trend, off_topic. `heuristic_plan` is the keyword fallback when the planner LLM fails.
   - Follow-ups: the browser sends the last ≤3 turns as `history`; `plan` rewrites the question to stand alone (`CONTEXTUALIZE` prompt). No server-side sessions (free tiers restart). Follow-ups are never cached.
@@ -89,6 +90,7 @@ Frontend (run from `frontend/`): `npm run dev`, `npm run lint`, `npm run build`.
   - Locally, fastembed embeds the text. On Qdrant Cloud, set `QDRANT_CLOUD_INFERENCE=true`.
   - Model names are overridable with `QDRANT_DENSE_MODEL` and `QDRANT_SPARSE_MODEL`.
 - **Example questions:** `EXAMPLE_QUESTIONS` in `frontend/lib/examples.ts` and `QUESTIONS` in `backend/scripts/export_examples.py` must stay identical.
+  - Regenerate them with the production keys (last done 2026-12-07 on Groq gpt-oss-120b; ~3 min, ~34K tokens). The script overwrites `examples.json` as it goes, so back it up first. Afterwards check each example's plan step: a "keyword fallback" means the planner was rate-limited, so re-run just that question and splice it in.
 - **Data quality:** entities come from a 4B model and are noisy. Fix entity-name problems in `pipeline/normalize.py`, which handles aliases, generic names and abbreviation rules. Then re-run `normalize.py` and `rebuild.py`. Don't patch individual graph nodes.
 
 ## Frontend
