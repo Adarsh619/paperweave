@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-22T11:51:06+00:00",
- "model": "ChatOllama",
+ "generated": "2026-12-07T00:57:04+00:00",
+ "model": "ChatGroq(openai/gpt-oss-120b), ChatGroq(qwen/qwen3.8-27b), ChatGoogleGenerativeAI(gemini-3.5-flash-lite)",
  "examples": [
   {
    "question": "What improved on RAG, and which datasets did those papers use?",
@@ -9,21 +9,21 @@
      "event": "step",
      "data": {
       "node": "plan",
-      "message": "Planned: lineage question; entities: GraphRAG, RAPTOR, DPR, Convolutional RAG, Vision-RL RAG, Retrieval-Augmented Generation"
+      "message": "Planned: lineage question; entities: RAG"
      }
     },
     {
      "event": "step",
      "data": {
       "node": "graph",
-      "message": "Knowledge graph: traced lineage of GraphRAG, RAPTOR (21 facts)"
+      "message": "Knowledge graph: traced lineage of RAG (18 facts)"
      }
     },
     {
      "event": "step",
      "data": {
       "node": "search",
-      "message": "Searched 'RAG improvement datasets': 12 papers"
+      "message": "Searched 'RAG retrieval augmented generation improvements extensions': 12 papers"
      }
     },
     {
@@ -37,79 +37,51 @@
      "event": "step",
      "data": {
       "node": "answer",
-      "message": "Wrote the answer with 8 verified citations"
+      "message": "Wrote the answer with 4 verified citations"
      }
     },
     {
      "event": "step",
      "data": {
       "node": "subgraph",
-      "message": "Built a graph of 32 nodes and 39 links"
+      "message": "Built a graph of 24 nodes and 20 links"
      }
     },
     {
      "event": "answer",
      "data": {
-      "text": "Papers that improve on RAG include:\n\n- **GraphRAG** [2404.16130], which improves on RAG by structuring knowledge as relational graphs for better reasoning.\n- **MAS** [2601.03023], which improves on GraphRAG and is evaluated on **MedDialogRubrics**, a benchmark of 5,200 synthetic patient cases and over 60,000 evaluation rubrics.\n- **GNNs** [2609.30417] and [2603.02630], which improve on GraphRAG and are evaluated on real-world geospatial data from **Bryan-College Station, Texas, US**.\n- **LegalGraphRAG** [2605.28120], which improves on GraphRAG with hierarchical legal graphs and is evaluated on legal domain data.\n- **BM25 Wins at Scale** [2607.26497], which improves on GraphRAG via a controlled scaling study across 28 nested tiers of corpus size, evaluating on corpus tokens spanning 450-fold growth with relevant and adversarial documents.\n- **ToT** and **PGR** [2605.14177], which improve on GraphRAG and are evaluated on **MemoryQuest**.\n- **GFM-RAG** [2502.01113], which improves on GraphRAG by addressing noise and incompleteness in graph structures.\n\nNo paper improves on RAPTOR, which only improves on traditional RAG. All listed improvements on RAG are evaluated on specific datasets as described."
+      "text": "**Improvements over Retrieval\u2011Augmented Generation (RAG) and the datasets used for evaluation**\n\n- **InlineCoder** \u2013 a repository\u2011level code\u2011generation model that goes beyond RAG\u2019s surface\u2011level similarity by inlining full repository context. Evaluated on **DevEval** and **RepoExec** datasets. [2601.00376]\n\n- **WKGFC (Multi\u2011Sourced, Multi\u2011Agent Evidence Retrieval for Fact\u2011Checking)** \u2013 adds multi\u2011source, multi\u2011agent retrieval, prompt optimization, a Markov Decision Process for fact\u2011checking, and LLM\u2011enabled retrieval to the RAG pipeline. Tested on **Wikipedia**, **websites**, and **article\u2011summary** collections. [2603.00267]\n\n- **KG\u2011RAG** \u2013 integrates dynamic knowledge\u2011graph reasoning and explainable retrieval into RAG for telecom\u2011domain tasks. Reported results on **benchmark data sets** (specific benchmarks not detailed in the source). [2602.17529]\n\n- **MIRIX (Multi\u2011Agent Memory System for LLM\u2011Based Agents)** \u2013 introduces three memory types that augment RAG:\n  - **Episodic Memory**\n  - **Semantic Memory**\n  - **Procedural Memory**  \n  All three are evaluated on **LoCoMo** and **ScreenshotVQA**. [2507.07957]\n\n- **MIRIX (overall system)** \u2013 the full MIRIX architecture, which combines the above memory modules, also shows improvements over plain RAG on **LoCoMo** and **ScreenshotVQA**. [2507.07957]\n\nThese papers collectively demonstrate that augmenting RAG with richer code context, multi\u2011source evidence, graph\u2011based reasoning, and structured memory leads to better performance on the listed datasets."
      }
     },
     {
      "event": "citations",
      "data": [
       {
-       "arxiv_id": "2404.16130",
-       "title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
-       "year": 2024,
-       "abs_url": "https://arxiv.org/abs/2404.16130",
-       "source": "graph"
-      },
-      {
-       "arxiv_id": "2601.03023",
-       "title": "MedDialogRubrics: A Comprehensive Benchmark and Evaluation Framework for Multi-turn Medical Consultations in Large Language Models",
+       "arxiv_id": "2601.00376",
+       "title": "In Line with Context: Repository-Level Code Generation via Context Inlining",
        "year": 2026,
-       "abs_url": "https://arxiv.org/abs/2601.03023",
+       "abs_url": "https://arxiv.org/abs/2601.00376",
        "source": "graph"
       },
       {
-       "arxiv_id": "2609.30417",
-       "title": "Electric Vehicle Charging Station Location Selection using Geospatial Artificial Intelligence (GeoAI)",
+       "arxiv_id": "2603.00267",
+       "title": "Multi-Sourced, Multi-Agent Evidence Retrieval for Fact-Checking",
        "year": 2026,
-       "abs_url": "https://arxiv.org/abs/2609.30417",
+       "abs_url": "https://arxiv.org/abs/2603.00267",
        "source": "graph"
       },
       {
-       "arxiv_id": "2603.02630",
-       "title": "MASPOB: Bandit-Based Prompt Optimization for Multi-Agent Systems with Graph Neural Networks",
+       "arxiv_id": "2602.17529",
+       "title": "Enhancing Large Language Models (LLMs) for Telecom Using Dynamic Knowledge Graphs and Explainable Retrieval-Augmented Generation",
        "year": 2026,
-       "abs_url": "https://arxiv.org/abs/2603.02630",
+       "abs_url": "https://arxiv.org/abs/2602.17529",
        "source": "graph"
       },
       {
-       "arxiv_id": "2605.28120",
-       "title": "LegalGraphRAG: Multi-Agent Graph Retrieval-Augmented Generation for Reliable Legal Reasoning",
-       "year": 2026,
-       "abs_url": "https://arxiv.org/abs/2605.28120",
-       "source": "graph"
-      },
-      {
-       "arxiv_id": "2607.26497",
-       "title": "BM25 Wins at Scale: A Scaling Study of Retrieval-Augmented Generation Paradigms",
-       "year": 2026,
-       "abs_url": "https://arxiv.org/abs/2607.26497",
-       "source": "graph"
-      },
-      {
-       "arxiv_id": "2605.14177",
-       "title": "Thinking Ahead: Prospection-Guided Retrieval of Memory with Language Models",
-       "year": 2026,
-       "abs_url": "https://arxiv.org/abs/2605.14177",
-       "source": "graph"
-      },
-      {
-       "arxiv_id": "2502.01113",
-       "title": "GFM-RAG: Graph Foundation Model for Retrieval Augmented Generation",
+       "arxiv_id": "2507.07957",
+       "title": "MIRIX: Multi-Agent Memory System for LLM-Based Agents",
        "year": 2025,
-       "abs_url": "https://arxiv.org/abs/2502.01113",
+       "abs_url": "https://arxiv.org/abs/2507.07957",
        "source": "graph"
       }
      ]
@@ -119,377 +91,234 @@
      "data": {
       "nodes": [
        {
-        "id": "paper:2404.16130",
+        "id": "paper:2601.00376",
         "type": "Paper",
-        "label": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
-        "arxiv_id": "2404.16130",
-        "year": 2024
-       },
-       {
-        "id": "paper:2601.03023",
-        "type": "Paper",
-        "label": "MedDialogRubrics: A Comprehensive Benchmark and Evaluation Framework for Multi-turn Medical Consultations in Large Language Models",
-        "arxiv_id": "2601.03023",
+        "label": "In Line with Context: Repository-Level Code Generation via Context Inlining",
+        "arxiv_id": "2601.00376",
         "year": 2026
        },
        {
-        "id": "paper:2609.30417",
+        "id": "paper:2603.00267",
         "type": "Paper",
-        "label": "Electric Vehicle Charging Station Location Selection using Geospatial Artificial Intelligence (GeoAI)",
-        "arxiv_id": "2609.30417",
+        "label": "Multi-Sourced, Multi-Agent Evidence Retrieval for Fact-Checking",
+        "arxiv_id": "2603.00267",
         "year": 2026
        },
        {
-        "id": "paper:2603.02630",
+        "id": "paper:2602.17529",
         "type": "Paper",
-        "label": "MASPOB: Bandit-Based Prompt Optimization for Multi-Agent Systems with Graph Neural Networks",
-        "arxiv_id": "2603.02630",
+        "label": "Enhancing Large Language Models (LLMs) for Telecom Using Dynamic Knowledge Graphs and Explainable Retrieval-Augmented Generation",
+        "arxiv_id": "2602.17529",
         "year": 2026
        },
        {
-        "id": "paper:2605.28120",
+        "id": "paper:2507.07957",
         "type": "Paper",
-        "label": "LegalGraphRAG: Multi-Agent Graph Retrieval-Augmented Generation for Reliable Legal Reasoning",
-        "arxiv_id": "2605.28120",
-        "year": 2026
-       },
-       {
-        "id": "paper:2607.26497",
-        "type": "Paper",
-        "label": "BM25 Wins at Scale: A Scaling Study of Retrieval-Augmented Generation Paradigms",
-        "arxiv_id": "2607.26497",
-        "year": 2026
-       },
-       {
-        "id": "paper:2605.14177",
-        "type": "Paper",
-        "label": "Thinking Ahead: Prospection-Guided Retrieval of Memory with Language Models",
-        "arxiv_id": "2605.14177",
-        "year": 2026
-       },
-       {
-        "id": "paper:2502.01113",
-        "type": "Paper",
-        "label": "GFM-RAG: Graph Foundation Model for Retrieval Augmented Generation",
-        "arxiv_id": "2502.01113",
+        "label": "MIRIX: Multi-Agent Memory System for LLM-Based Agents",
+        "arxiv_id": "2507.07957",
         "year": 2025
        },
        {
-        "id": "method:GraphRAG",
+        "id": "method:InlineCoder",
         "type": "Method",
-        "label": "GraphRAG"
+        "label": "InlineCoder"
        },
        {
-        "id": "dataset:corpus tokens spanning 450-fold growth",
+        "id": "dataset:DevEval",
         "type": "Dataset",
-        "label": "corpus tokens spanning 450-fold growth"
+        "label": "DevEval"
        },
        {
-        "id": "method:controlled scaling study of RAG paradigms",
-        "type": "Method",
-        "label": "controlled scaling study of RAG paradigms"
-       },
-       {
-        "id": "dataset:relevant and adversarial documents",
+        "id": "dataset:RepoExec",
         "type": "Dataset",
-        "label": "relevant and adversarial documents"
+        "label": "RepoExec"
        },
        {
-        "id": "method:corpus size variation across 28 nested tiers",
+        "id": "method:WKGFC",
         "type": "Method",
-        "label": "corpus size variation across 28 nested tiers"
+        "label": "WKGFC"
        },
        {
-        "id": "dataset:shared tiers of corpus size",
+        "id": "method:LLM-enabled retrieval",
+        "type": "Method",
+        "label": "LLM-enabled retrieval"
+       },
+       {
+        "id": "method:prompt optimization for agentic LLM",
+        "type": "Method",
+        "label": "prompt optimization for agentic LLM"
+       },
+       {
+        "id": "method:Markov Decision Process (MDP) for fact-checking",
+        "type": "Method",
+        "label": "Markov Decision Process (MDP) for fact-checking"
+       },
+       {
+        "id": "dataset:Wikipedia",
         "type": "Dataset",
-        "label": "shared tiers of corpus size"
+        "label": "Wikipedia"
        },
        {
-        "id": "method:coordinate ascent",
-        "type": "Method",
-        "label": "coordinate ascent"
-       },
-       {
-        "id": "method:GNNs",
-        "type": "Method",
-        "label": "GNNs"
-       },
-       {
-        "id": "method:MASPOB",
-        "type": "Method",
-        "label": "MASPOB"
-       },
-       {
-        "id": "method:UCB",
-        "type": "Method",
-        "label": "UCB"
-       },
-       {
-        "id": "method:MAS",
-        "type": "Method",
-        "label": "MAS"
-       },
-       {
-        "id": "method:hierarchical legal graph",
-        "type": "Method",
-        "label": "hierarchical legal graph"
-       },
-       {
-        "id": "method:Patient Agent with dynamic guidance mechanism",
-        "type": "Method",
-        "label": "Patient Agent with dynamic guidance mechanism"
-       },
-       {
-        "id": "method:reject sampling for rubric item prioritization",
-        "type": "Method",
-        "label": "reject sampling for rubric item prioritization"
-       },
-       {
-        "id": "method:structured LLM-based and expert-annotated rubric-generation pipeline",
-        "type": "Method",
-        "label": "structured LLM-based and expert-annotated rubric-generation pipeline"
-       },
-       {
-        "id": "dataset:MedDialogRubrics",
+        "id": "dataset:websites",
         "type": "Dataset",
-        "label": "MedDialogRubrics"
+        "label": "websites"
        },
        {
-        "id": "method:ToT",
-        "type": "Method",
-        "label": "ToT"
-       },
-       {
-        "id": "dataset:MemoryQuest",
+        "id": "dataset:article summaries",
         "type": "Dataset",
-        "label": "MemoryQuest"
+        "label": "article summaries"
        },
        {
-        "id": "method:PGR",
+        "id": "method:KG-RAG",
         "type": "Method",
-        "label": "PGR"
+        "label": "KG-RAG"
        },
        {
-        "id": "method:GFM-RAG",
-        "type": "Method",
-        "label": "GFM-RAG"
-       },
-       {
-        "id": "method:GFM (Graph Foundation Model)",
-        "type": "Method",
-        "label": "GFM (Graph Foundation Model)"
-       },
-       {
-        "id": "method:geospatial artificial intelligence (GeoAI)-based framework",
-        "type": "Method",
-        "label": "geospatial artificial intelligence (GeoAI)-based framework"
-       },
-       {
-        "id": "dataset:Bryan-College Station, Texas, US",
+        "id": "dataset:benchmark data sets",
         "type": "Dataset",
-        "label": "Bryan-College Station, Texas, US"
+        "label": "benchmark data sets"
        },
        {
-        "id": "method:VAE",
+        "id": "method:MIRIX",
         "type": "Method",
-        "label": "VAE"
+        "label": "MIRIX"
+       },
+       {
+        "id": "method:Core Memory",
+        "type": "Method",
+        "label": "Core Memory"
+       },
+       {
+        "id": "method:Episodic Memory",
+        "type": "Method",
+        "label": "Episodic Memory"
+       },
+       {
+        "id": "method:Semantic Memory",
+        "type": "Method",
+        "label": "Semantic Memory"
+       },
+       {
+        "id": "method:Procedural Memory",
+        "type": "Method",
+        "label": "Procedural Memory"
+       },
+       {
+        "id": "method:Resource Memory",
+        "type": "Method",
+        "label": "Resource Memory"
+       },
+       {
+        "id": "dataset:LoCoMo",
+        "type": "Dataset",
+        "label": "LoCoMo"
+       },
+       {
+        "id": "dataset:ScreenshotVQA",
+        "type": "Dataset",
+        "label": "ScreenshotVQA"
        }
       ],
       "links": [
        {
-        "source": "paper:2404.16130",
-        "target": "method:GraphRAG",
+        "source": "paper:2601.00376",
+        "target": "method:InlineCoder",
         "type": "PROPOSES"
        },
        {
-        "source": "paper:2607.26497",
-        "target": "dataset:corpus tokens spanning 450-fold growth",
+        "source": "paper:2601.00376",
+        "target": "dataset:DevEval",
         "type": "EVALUATES_ON"
        },
        {
-        "source": "paper:2607.26497",
-        "target": "method:controlled scaling study of RAG paradigms",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2607.26497",
-        "target": "dataset:relevant and adversarial documents",
+        "source": "paper:2601.00376",
+        "target": "dataset:RepoExec",
         "type": "EVALUATES_ON"
        },
        {
-        "source": "paper:2607.26497",
-        "target": "method:corpus size variation across 28 nested tiers",
+        "source": "paper:2603.00267",
+        "target": "method:WKGFC",
         "type": "PROPOSES"
        },
        {
-        "source": "paper:2607.26497",
-        "target": "dataset:shared tiers of corpus size",
+        "source": "paper:2603.00267",
+        "target": "method:LLM-enabled retrieval",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2603.00267",
+        "target": "method:prompt optimization for agentic LLM",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2603.00267",
+        "target": "method:Markov Decision Process (MDP) for fact-checking",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2603.00267",
+        "target": "dataset:Wikipedia",
         "type": "EVALUATES_ON"
        },
        {
-        "source": "paper:2603.02630",
-        "target": "method:coordinate ascent",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2603.02630",
-        "target": "method:GNNs",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2603.02630",
-        "target": "method:MASPOB",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2603.02630",
-        "target": "method:UCB",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2605.28120",
-        "target": "method:MAS",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2605.28120",
-        "target": "method:hierarchical legal graph",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2601.03023",
-        "target": "method:Patient Agent with dynamic guidance mechanism",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2601.03023",
-        "target": "method:reject sampling for rubric item prioritization",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2601.03023",
-        "target": "method:structured LLM-based and expert-annotated rubric-generation pipeline",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2601.03023",
-        "target": "method:MAS",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2601.03023",
-        "target": "dataset:MedDialogRubrics",
+        "source": "paper:2603.00267",
+        "target": "dataset:websites",
         "type": "EVALUATES_ON"
        },
        {
-        "source": "paper:2605.14177",
-        "target": "method:ToT",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2605.14177",
-        "target": "dataset:MemoryQuest",
+        "source": "paper:2603.00267",
+        "target": "dataset:article summaries",
         "type": "EVALUATES_ON"
        },
        {
-        "source": "paper:2605.14177",
-        "target": "method:PGR",
+        "source": "paper:2602.17529",
+        "target": "method:KG-RAG",
         "type": "PROPOSES"
        },
        {
-        "source": "paper:2502.01113",
-        "target": "method:GFM-RAG",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2502.01113",
-        "target": "method:GFM (Graph Foundation Model)",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2502.01113",
-        "target": "method:GNNs",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2609.30417",
-        "target": "method:GNNs",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2609.30417",
-        "target": "method:geospatial artificial intelligence (GeoAI)-based framework",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2609.30417",
-        "target": "dataset:Bryan-College Station, Texas, US",
+        "source": "paper:2602.17529",
+        "target": "dataset:benchmark data sets",
         "type": "EVALUATES_ON"
        },
        {
-        "source": "paper:2609.30417",
-        "target": "method:VAE",
+        "source": "paper:2507.07957",
+        "target": "method:MIRIX",
         "type": "PROPOSES"
        },
        {
-        "source": "paper:2605.28120",
-        "target": "paper:2404.16130",
-        "type": "CITES"
+        "source": "paper:2507.07957",
+        "target": "method:Core Memory",
+        "type": "PROPOSES"
        },
        {
-        "source": "paper:2605.14177",
-        "target": "paper:2404.16130",
-        "type": "CITES"
+        "source": "paper:2507.07957",
+        "target": "method:Episodic Memory",
+        "type": "PROPOSES"
        },
        {
-        "source": "paper:2502.01113",
-        "target": "paper:2404.16130",
-        "type": "CITES"
+        "source": "paper:2507.07957",
+        "target": "method:Semantic Memory",
+        "type": "PROPOSES"
        },
        {
-        "source": "method:MAS",
-        "target": "method:GraphRAG",
-        "type": "IMPROVES_ON"
+        "source": "paper:2507.07957",
+        "target": "method:Procedural Memory",
+        "type": "PROPOSES"
        },
        {
-        "source": "method:controlled scaling study of RAG paradigms",
-        "target": "method:GraphRAG",
-        "type": "IMPROVES_ON"
+        "source": "paper:2507.07957",
+        "target": "method:Resource Memory",
+        "type": "PROPOSES"
        },
        {
-        "source": "method:GFM-RAG",
-        "target": "method:GraphRAG",
-        "type": "IMPROVES_ON"
+        "source": "paper:2507.07957",
+        "target": "dataset:LoCoMo",
+        "type": "EVALUATES_ON"
        },
        {
-        "source": "method:corpus size variation across 28 nested tiers",
-        "target": "method:GraphRAG",
-        "type": "IMPROVES_ON"
-       },
-       {
-        "source": "method:GFM (Graph Foundation Model)",
-        "target": "method:GraphRAG",
-        "type": "IMPROVES_ON"
-       },
-       {
-        "source": "method:PGR",
-        "target": "method:GraphRAG",
-        "type": "IMPROVES_ON"
-       },
-       {
-        "source": "method:hierarchical legal graph",
-        "target": "method:GraphRAG",
-        "type": "IMPROVES_ON"
-       },
-       {
-        "source": "method:ToT",
-        "target": "method:GraphRAG",
-        "type": "IMPROVES_ON"
-       },
-       {
-        "source": "method:GNNs",
-        "target": "method:GraphRAG",
-        "type": "IMPROVES_ON"
+        "source": "paper:2507.07957",
+        "target": "dataset:ScreenshotVQA",
+        "type": "EVALUATES_ON"
        }
       ]
      }
@@ -503,7 +332,28 @@
      "event": "step",
      "data": {
       "node": "plan",
-      "message": "Planned: compare question; entities: GraphRAG, RAPTOR, HippoRAG"
+      "message": "Planned (keyword fallback): compare question"
+     }
+    },
+    {
+     "event": "step",
+     "data": {
+      "node": "search",
+      "message": "Searched 'Compare GraphRAG, RAPTOR and HippoRAG': 12 papers"
+     }
+    },
+    {
+     "event": "step",
+     "data": {
+      "node": "check",
+      "message": "Evidence is thin (the graph had no useful facts for compare); rewriting the query"
+     }
+    },
+    {
+     "event": "step",
+     "data": {
+      "node": "rewrite",
+      "message": "Retrying as a compare question: 'GraphRAG RAPTOR HippoRAG retrieval augmented generation'"
      }
     },
     {
@@ -517,7 +367,7 @@
      "event": "step",
      "data": {
       "node": "search",
-      "message": "Searched 'GraphRAG RAPTOR HippoRAG comparison': 12 papers"
+      "message": "Searched 'GraphRAG RAPTOR HippoRAG retrieval augmented generation': 12 papers"
      }
     },
     {
@@ -544,7 +394,7 @@
     {
      "event": "answer",
      "data": {
-      "text": "- **GraphRAG** [2404.16130] improves on traditional RAG by using graph structures to capture relational knowledge, enabling precise retrieval for query-focused summarization. It scales across 28 nested tiers and is used in 6 other corpus papers. Evaluated on summarization tasks with structured knowledge graphs.  \n- **RAPTOR** [2401.18059] enhances retrieval-augmented LMs via recursive summarization and tree-structured abstraction, improving multi-step reasoning and QA on QuALITY. Focuses on holistic document understanding through hierarchical chunking.  \n- **HippoRAG** [2405.14831] is inspired by human hippocampal memory, enabling efficient long-term knowledge integration and avoiding catastrophic forgetting. Designed for multi-hop QA, emphasizing memory retention over retrieval.  \n\n| Method | Paper | Core idea | Evaluated on | Notes |\n|--------|-------|----------|-------------|-------|\n| GraphRAG | [2404.16130] | Graph-based retrieval for query-focused summarization using relational knowledge | Query-focused summarization | Scales across 28 tiers; used in 6 papers |\n| RAPTOR | [2401.18059] | Recursive abstractive processing via tree-structured summaries | QA, multi-step reasoning | Evaluated on QuALITY |\n| HippoRAG | [2405.14831] | Neurobiologically inspired long-term memory for knowledge integration | Multi-hop question answering | Focuses on memory retention and integration |"
+      "text": "**Summary**  \n- **GraphRAG** extends retrieval\u2011augmented generation with a graph\u2011structured index to support *query\u2011focused summarization* over an entire corpus, addressing RAG\u2019s limitation on global questions [2404.16130].  \n- **RAPTOR** builds a hierarchical tree of recursively embedded, clustered, and abstracted text chunks, enabling *multi\u2011step reasoning* and QA on the QuALITY benchmark [2401.18059].  \n- **HippoRAG** introduces a neuro\u2011biologically inspired long\u2011term memory module that continuously integrates new experiences while preventing catastrophic forgetting, improving *multi\u2011hop question answering* [2405.14831].\n\n| Method | Paper | Core idea | Evaluated on | Notes |\n|--------|-------|-----------|--------------|-------|\n| GraphRAG | **From Local to Global: A Graph RAG Approach to Query\u2011Focused Summarization** [2404.16130] | Build a graph over retrieved passages; aggregate information along graph edges to answer global, corpus\u2011level queries | \u2013 (used for QFS; no specific benchmark cited) | Improves on vanilla RAG; cited by 6 later corpus papers |\n| RAPTOR | **RAPTOR: Recursive Abstractive Processing for Tree\u2011Organized Retrieval** [2401.18059] | Recursively embed, cluster, and summarize chunks into a tree of increasingly abstract representations | QuALITY (QA, multi\u2011step reasoning) | Targets limitations of chunk\u2011based retrieval; no other citations yet |\n| HippoRAG | **HippoRAG: Neurobiologically Inspired Long\u2011Term Memory for Large Language Models** [2405.14831] | Add a long\u2011term memory system inspired by mammalian brains to store and integrate large knowledge without forgetting | \u2013 (focus on multi\u2011hop QA) | Extends RAG and IRCoT; no external citations yet |\n\nAll three methods aim to overcome RAG\u2019s reliance on flat vector retrieval, but they differ in structure (graph vs. tree vs. memory), primary tasks (summarization vs. QA/reasoning vs. multi\u2011hop QA), and evaluation settings."
      }
     },
     {
@@ -562,14 +412,14 @@
        "title": "RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval",
        "year": 2024,
        "abs_url": "https://arxiv.org/abs/2401.18059",
-       "source": "graph"
+       "source": "search"
       },
       {
        "arxiv_id": "2405.14831",
        "title": "HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models",
        "year": 2024,
        "abs_url": "https://arxiv.org/abs/2405.14831",
-       "source": "graph"
+       "source": "search"
       }
      ]
     },
@@ -681,7 +531,7 @@
      "event": "step",
      "data": {
       "node": "search",
-      "message": "Searched 'build on Attention Is All You Need': 12 papers"
+      "message": "Searched 'Attention Is All You Need transformer': 12 papers"
      }
     },
     {
@@ -695,20 +545,20 @@
      "event": "step",
      "data": {
       "node": "answer",
-      "message": "Wrote the answer with 13 verified citations"
+      "message": "Wrote the answer with 16 verified citations"
      }
     },
     {
      "event": "step",
      "data": {
       "node": "subgraph",
-      "message": "Built a graph of 59 nodes and 83 links"
+      "message": "Built a graph of 60 nodes and 83 links"
      }
     },
     {
      "event": "answer",
      "data": {
-      "text": "Papers in the corpus that build on *Attention is All You Need* [1706.03762] include:\n\n- [1810.04805] BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding, which uses the Transformer architecture for bidirectional language representation [1810.04805].  \n- [2010.11929] An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale, which applies a pure Transformer to image patches, bypassing convolutional networks [2010.11929].  \n- [2103.00020] Learning Transferable Visual Models From Natural Language Supervision, which uses natural language to supervise image representation learning via a Transformer [2103.00020].  \n- [2103.14030] Swin Transformer: Hierarchical Vision Transformer using Shifted Windows, which adapts the Transformer to vision with hierarchical, shifted windows [2103.14030].  \n- [1907.11692] RoBERTa: A Robustly Optimized BERT Pretraining Approach, which builds on BERT\u2019s Transformer foundation with improved training strategies [1907.11692].  \n- [1910.10683] Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer, which uses a unified text-to-text framework based on Transformers [1910.10683].  \n- [2106.09685] LoRA: Low-Rank Adaptation of Large Language Models, which modifies Transformer layers for efficient fine-tuning [2106.09685].  \n- [2302.13971] LLaMA: Open and Efficient Foundation Language Models, which uses a large-scale Transformer-based architecture [2302.13971].  \n\nThese papers extend or adapt the Transformer architecture introduced in [1706.03762] to language modeling, vision, and efficient adaptation.  \n\nNote: [2005.14165], [2006.11239], [1710.10903], [2112.10752] do not directly build on the Transformer architecture in the same way. [2005.14165] discusses few-shot learning, [2006.11239] uses diffusion models, [1710.10903] applies attention to graphs, and [2112.10752] uses diffusion in latent space\u2014none of which are direct extensions of the Transformer from [1706.03762]."
+      "text": "The following 15 papers in the corpus explicitly cite **Attention Is All You Need** (2017) [1706.03762] and therefore build on its Transformer architecture:\n\n- **BERT: Pre\u2011training of Deep Bidirectional Transformers for Language Understanding** [1810.04805]  \n- **An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale** [2010.11929]  \n- **Language Models are Few\u2011Shot Learners** [2005.14165]  \n- **Learning Transferable Visual Models From Natural Language Supervision** [2103.00020]  \n- **Denoising Diffusion Probabilistic Models** [2006.11239]  \n- **Swin Transformer: Hierarchical Vision Transformer using Shifted Windows** [2103.14030]  \n- **RoBERTa: A Robustly Optimized BERT Pretraining Approach** [1907.11692]  \n- **Graph Attention Networks** [1710.10903]  \n- **High\u2011Resolution Image Synthesis with Latent Diffusion Models** [2112.10752]  \n- **Exploring the Limits of Transfer Learning with a Unified Text\u2011to\u2011Text Transformer** [1910.10683]  \n- **LoRA: Low\u2011Rank Adaptation of Large Language Models** [2106.09685]  \n- **LLaMA: Open and Efficient Foundation Language Models** [2302.13971]  \n- **Sentence\u2011BERT: Sentence Embeddings using Siamese BERT\u2011Networks** [1908.10084]  \n- **Retrieval\u2011Augmented Generation for Knowledge\u2011Intensive NLP Tasks** [2005.11401]  \n- **End\u2011to\u2011End Object Detection with Transformers** [2005.12872]  \n\nThese papers span NLP, vision, diffusion models, and adaptation techniques, all extending or applying the original Transformer design."
      }
     },
     {
@@ -736,10 +586,24 @@
        "source": "graph"
       },
       {
+       "arxiv_id": "2005.14165",
+       "title": "Language Models are Few-Shot Learners",
+       "year": 2020,
+       "abs_url": "https://arxiv.org/abs/2005.14165",
+       "source": "graph"
+      },
+      {
        "arxiv_id": "2103.00020",
        "title": "Learning Transferable Visual Models From Natural Language Supervision",
        "year": 2021,
        "abs_url": "https://arxiv.org/abs/2103.00020",
+       "source": "graph"
+      },
+      {
+       "arxiv_id": "2006.11239",
+       "title": "Denoising Diffusion Probabilistic Models",
+       "year": 2020,
+       "abs_url": "https://arxiv.org/abs/2006.11239",
        "source": "graph"
       },
       {
@@ -754,6 +618,20 @@
        "title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
        "year": 2019,
        "abs_url": "https://arxiv.org/abs/1907.11692",
+       "source": "graph"
+      },
+      {
+       "arxiv_id": "1710.10903",
+       "title": "Graph Attention Networks",
+       "year": 2017,
+       "abs_url": "https://arxiv.org/abs/1710.10903",
+       "source": "graph"
+      },
+      {
+       "arxiv_id": "2112.10752",
+       "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+       "year": 2021,
+       "abs_url": "https://arxiv.org/abs/2112.10752",
        "source": "graph"
       },
       {
@@ -778,31 +656,24 @@
        "source": "graph"
       },
       {
-       "arxiv_id": "2005.14165",
-       "title": "Language Models are Few-Shot Learners",
+       "arxiv_id": "1908.10084",
+       "title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+       "year": 2019,
+       "abs_url": "https://arxiv.org/abs/1908.10084",
+       "source": "graph"
+      },
+      {
+       "arxiv_id": "2005.11401",
+       "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
        "year": 2020,
-       "abs_url": "https://arxiv.org/abs/2005.14165",
+       "abs_url": "https://arxiv.org/abs/2005.11401",
        "source": "graph"
       },
       {
-       "arxiv_id": "2006.11239",
-       "title": "Denoising Diffusion Probabilistic Models",
+       "arxiv_id": "2005.12872",
+       "title": "End-to-End Object Detection with Transformers",
        "year": 2020,
-       "abs_url": "https://arxiv.org/abs/2006.11239",
-       "source": "graph"
-      },
-      {
-       "arxiv_id": "1710.10903",
-       "title": "Graph Attention Networks",
-       "year": 2017,
-       "abs_url": "https://arxiv.org/abs/1710.10903",
-       "source": "graph"
-      },
-      {
-       "arxiv_id": "2112.10752",
-       "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
-       "year": 2021,
-       "abs_url": "https://arxiv.org/abs/2112.10752",
+       "abs_url": "https://arxiv.org/abs/2005.12872",
        "source": "graph"
       }
      ]
@@ -833,11 +704,25 @@
         "year": 2020
        },
        {
+        "id": "paper:2005.14165",
+        "type": "Paper",
+        "label": "Language Models are Few-Shot Learners",
+        "arxiv_id": "2005.14165",
+        "year": 2020
+       },
+       {
         "id": "paper:2103.00020",
         "type": "Paper",
         "label": "Learning Transferable Visual Models From Natural Language Supervision",
         "arxiv_id": "2103.00020",
         "year": 2021
+       },
+       {
+        "id": "paper:2006.11239",
+        "type": "Paper",
+        "label": "Denoising Diffusion Probabilistic Models",
+        "arxiv_id": "2006.11239",
+        "year": 2020
        },
        {
         "id": "paper:2103.14030",
@@ -854,6 +739,20 @@
         "year": 2019
        },
        {
+        "id": "paper:1710.10903",
+        "type": "Paper",
+        "label": "Graph Attention Networks",
+        "arxiv_id": "1710.10903",
+        "year": 2017
+       },
+       {
+        "id": "paper:2112.10752",
+        "type": "Paper",
+        "label": "High-Resolution Image Synthesis with Latent Diffusion Models",
+        "arxiv_id": "2112.10752",
+        "year": 2021
+       },
+       {
         "id": "paper:1910.10683",
         "type": "Paper",
         "label": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
@@ -868,202 +767,9 @@
         "year": 2021
        },
        {
-        "id": "paper:2302.13971",
-        "type": "Paper",
-        "label": "LLaMA: Open and Efficient Foundation Language Models",
-        "arxiv_id": "2302.13971",
-        "year": 2023
-       },
-       {
-        "id": "paper:2005.14165",
-        "type": "Paper",
-        "label": "Language Models are Few-Shot Learners",
-        "arxiv_id": "2005.14165",
-        "year": 2020
-       },
-       {
-        "id": "paper:2006.11239",
-        "type": "Paper",
-        "label": "Denoising Diffusion Probabilistic Models",
-        "arxiv_id": "2006.11239",
-        "year": 2020
-       },
-       {
-        "id": "paper:1710.10903",
-        "type": "Paper",
-        "label": "Graph Attention Networks",
-        "arxiv_id": "1710.10903",
-        "year": 2017
-       },
-       {
-        "id": "method:LoRA",
-        "type": "Method",
-        "label": "LoRA"
-       },
-       {
-        "id": "dataset:RoBERTa",
-        "type": "Dataset",
-        "label": "RoBERTa"
-       },
-       {
-        "id": "dataset:GPT-3",
-        "type": "Dataset",
-        "label": "GPT-3"
-       },
-       {
-        "id": "dataset:GPT-2",
-        "type": "Dataset",
-        "label": "GPT-2"
-       },
-       {
-        "id": "dataset:DeBERTa",
-        "type": "Dataset",
-        "label": "DeBERTa"
-       },
-       {
-        "id": "method:predicting which caption goes with which image",
-        "type": "Method",
-        "label": "predicting which caption goes with which image"
-       },
-       {
-        "id": "dataset:geo-localization",
-        "type": "Dataset",
-        "label": "geo-localization"
-       },
-       {
-        "id": "dataset:action recognition in videos",
-        "type": "Dataset",
-        "label": "action recognition in videos"
-       },
-       {
-        "id": "dataset:fine-grained object classification",
-        "type": "Dataset",
-        "label": "fine-grained object classification"
-       },
-       {
-        "id": "dataset:ImageNet",
-        "type": "Dataset",
-        "label": "ImageNet"
-       },
-       {
-        "id": "dataset:OCR",
-        "type": "Dataset",
-        "label": "OCR"
-       },
-       {
-        "id": "method:GATs",
-        "type": "Method",
-        "label": "GATs"
-       },
-       {
-        "id": "dataset:Citeseer",
-        "type": "Dataset",
-        "label": "Citeseer"
-       },
-       {
-        "id": "dataset:protein-protein interaction dataset",
-        "type": "Dataset",
-        "label": "protein-protein interaction dataset"
-       },
-       {
-        "id": "dataset:Cora",
-        "type": "Dataset",
-        "label": "Cora"
-       },
-       {
-        "id": "dataset:PubMed",
-        "type": "Dataset",
-        "label": "PubMed"
-       },
-       {
-        "id": "method:weighted variational bound",
-        "type": "Method",
-        "label": "weighted variational bound"
-       },
-       {
-        "id": "method:progressive lossy decompression scheme",
-        "type": "Method",
-        "label": "progressive lossy decompression scheme"
-       },
-       {
-        "id": "dataset:LSUN",
-        "type": "Dataset",
-        "label": "LSUN"
-       },
-       {
-        "id": "dataset:CIFAR-10",
-        "type": "Dataset",
-        "label": "CIFAR-10"
-       },
-       {
-        "id": "method:HiT-SR",
-        "type": "Method",
-        "label": "HiT-SR"
-       },
-       {
-        "id": "method:Swin Transformer",
-        "type": "Method",
-        "label": "Swin Transformer"
-       },
-       {
-        "id": "method:shifted windows",
-        "type": "Method",
-        "label": "shifted windows"
-       },
-       {
-        "id": "dataset:ImageNet-1K",
-        "type": "Dataset",
-        "label": "ImageNet-1K"
-       },
-       {
-        "id": "dataset:ADE20K val",
-        "type": "Dataset",
-        "label": "ADE20K val"
-       },
-       {
-        "id": "dataset:COCO test-dev",
-        "type": "Dataset",
-        "label": "COCO test-dev"
-       },
-       {
         "id": "method:Transformer",
         "type": "Method",
         "label": "Transformer"
-       },
-       {
-        "id": "method:LLaMA",
-        "type": "Method",
-        "label": "LLaMA"
-       },
-       {
-        "id": "method:GPT-3",
-        "type": "Method",
-        "label": "GPT-3"
-       },
-       {
-        "id": "dataset:translation",
-        "type": "Dataset",
-        "label": "translation"
-       },
-       {
-        "id": "dataset:using a novel word in a sentence",
-        "type": "Dataset",
-        "label": "using a novel word in a sentence"
-       },
-       {
-        "id": "dataset:unscrambling words",
-        "type": "Dataset",
-        "label": "unscrambling words"
-       },
-       {
-        "id": "dataset:cloze tasks",
-        "type": "Dataset",
-        "label": "cloze tasks"
-       },
-       {
-        "id": "dataset:question answering",
-        "type": "Dataset",
-        "label": "question answering"
        },
        {
         "id": "method:BERT",
@@ -1091,19 +797,129 @@
         "label": "SQuAD v2.0"
        },
        {
-        "id": "method:text-to-text transformer",
+        "id": "method:ViTs",
         "type": "Method",
-        "label": "text-to-text transformer"
+        "label": "ViTs"
        },
        {
-        "id": "method:unified framework",
-        "type": "Method",
-        "label": "unified framework"
-       },
-       {
-        "id": "dataset:Colossal Clean Crawled Corpus",
+        "id": "dataset:ImageNet",
         "type": "Dataset",
-        "label": "Colossal Clean Crawled Corpus"
+        "label": "ImageNet"
+       },
+       {
+        "id": "dataset:CIFAR-100",
+        "type": "Dataset",
+        "label": "CIFAR-100"
+       },
+       {
+        "id": "dataset:VTAB",
+        "type": "Dataset",
+        "label": "VTAB"
+       },
+       {
+        "id": "method:GPT-3",
+        "type": "Method",
+        "label": "GPT-3"
+       },
+       {
+        "id": "dataset:translation",
+        "type": "Dataset",
+        "label": "translation"
+       },
+       {
+        "id": "dataset:question answering",
+        "type": "Dataset",
+        "label": "question answering"
+       },
+       {
+        "id": "dataset:cloze tasks",
+        "type": "Dataset",
+        "label": "cloze tasks"
+       },
+       {
+        "id": "dataset:unscrambling words",
+        "type": "Dataset",
+        "label": "unscrambling words"
+       },
+       {
+        "id": "dataset:using a novel word in a sentence",
+        "type": "Dataset",
+        "label": "using a novel word in a sentence"
+       },
+       {
+        "id": "method:predicting which caption goes with which image",
+        "type": "Method",
+        "label": "predicting which caption goes with which image"
+       },
+       {
+        "id": "dataset:OCR",
+        "type": "Dataset",
+        "label": "OCR"
+       },
+       {
+        "id": "dataset:action recognition in videos",
+        "type": "Dataset",
+        "label": "action recognition in videos"
+       },
+       {
+        "id": "dataset:geo-localization",
+        "type": "Dataset",
+        "label": "geo-localization"
+       },
+       {
+        "id": "dataset:fine-grained object classification",
+        "type": "Dataset",
+        "label": "fine-grained object classification"
+       },
+       {
+        "id": "method:weighted variational bound",
+        "type": "Method",
+        "label": "weighted variational bound"
+       },
+       {
+        "id": "method:progressive lossy decompression scheme",
+        "type": "Method",
+        "label": "progressive lossy decompression scheme"
+       },
+       {
+        "id": "dataset:CIFAR-10",
+        "type": "Dataset",
+        "label": "CIFAR-10"
+       },
+       {
+        "id": "dataset:LSUN",
+        "type": "Dataset",
+        "label": "LSUN"
+       },
+       {
+        "id": "method:Swin Transformer",
+        "type": "Method",
+        "label": "Swin Transformer"
+       },
+       {
+        "id": "method:shifted windows",
+        "type": "Method",
+        "label": "shifted windows"
+       },
+       {
+        "id": "method:HiT-SR",
+        "type": "Method",
+        "label": "HiT-SR"
+       },
+       {
+        "id": "dataset:ImageNet-1K",
+        "type": "Dataset",
+        "label": "ImageNet-1K"
+       },
+       {
+        "id": "dataset:COCO test-dev",
+        "type": "Dataset",
+        "label": "COCO test-dev"
+       },
+       {
+        "id": "dataset:ADE20K val",
+        "type": "Dataset",
+        "label": "ADE20K val"
        },
        {
         "id": "dataset:SQuAD",
@@ -1116,191 +932,86 @@
         "label": "RACE"
        },
        {
-        "id": "method:ViTs",
+        "id": "method:GATs",
         "type": "Method",
-        "label": "ViTs"
+        "label": "GATs"
        },
        {
-        "id": "dataset:CIFAR-100",
+        "id": "dataset:Cora",
         "type": "Dataset",
-        "label": "CIFAR-100"
+        "label": "Cora"
        },
        {
-        "id": "dataset:VTAB",
+        "id": "dataset:Citeseer",
         "type": "Dataset",
-        "label": "VTAB"
+        "label": "Citeseer"
+       },
+       {
+        "id": "dataset:PubMed",
+        "type": "Dataset",
+        "label": "PubMed"
+       },
+       {
+        "id": "dataset:protein-protein interaction dataset",
+        "type": "Dataset",
+        "label": "protein-protein interaction dataset"
+       },
+       {
+        "id": "method:LDMs",
+        "type": "Method",
+        "label": "LDMs"
+       },
+       {
+        "id": "method:cross-attention layers",
+        "type": "Method",
+        "label": "cross-attention layers"
+       },
+       {
+        "id": "method:unified framework",
+        "type": "Method",
+        "label": "unified framework"
+       },
+       {
+        "id": "method:text-to-text transformer",
+        "type": "Method",
+        "label": "text-to-text transformer"
+       },
+       {
+        "id": "dataset:Colossal Clean Crawled Corpus",
+        "type": "Dataset",
+        "label": "Colossal Clean Crawled Corpus"
+       },
+       {
+        "id": "method:LoRA",
+        "type": "Method",
+        "label": "LoRA"
+       },
+       {
+        "id": "dataset:RoBERTa",
+        "type": "Dataset",
+        "label": "RoBERTa"
+       },
+       {
+        "id": "dataset:DeBERTa",
+        "type": "Dataset",
+        "label": "DeBERTa"
+       },
+       {
+        "id": "dataset:GPT-2",
+        "type": "Dataset",
+        "label": "GPT-2"
+       },
+       {
+        "id": "dataset:GPT-3",
+        "type": "Dataset",
+        "label": "GPT-3"
        }
       ],
       "links": [
        {
-        "source": "paper:2106.09685",
-        "target": "method:LoRA",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2106.09685",
-        "target": "dataset:RoBERTa",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2106.09685",
-        "target": "dataset:GPT-3",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2106.09685",
-        "target": "dataset:GPT-2",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2106.09685",
-        "target": "dataset:DeBERTa",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2103.00020",
-        "target": "method:predicting which caption goes with which image",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2103.00020",
-        "target": "dataset:geo-localization",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2103.00020",
-        "target": "dataset:action recognition in videos",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2103.00020",
-        "target": "dataset:fine-grained object classification",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2103.00020",
-        "target": "dataset:ImageNet",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2103.00020",
-        "target": "dataset:OCR",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:1710.10903",
-        "target": "method:GATs",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:1710.10903",
-        "target": "dataset:Citeseer",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:1710.10903",
-        "target": "dataset:protein-protein interaction dataset",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:1710.10903",
-        "target": "dataset:Cora",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:1710.10903",
-        "target": "dataset:PubMed",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2006.11239",
-        "target": "method:weighted variational bound",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2006.11239",
-        "target": "method:progressive lossy decompression scheme",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2006.11239",
-        "target": "dataset:LSUN",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2006.11239",
-        "target": "dataset:CIFAR-10",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2103.14030",
-        "target": "method:HiT-SR",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2103.14030",
-        "target": "method:Swin Transformer",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2103.14030",
-        "target": "method:shifted windows",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2103.14030",
-        "target": "dataset:ImageNet-1K",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2103.14030",
-        "target": "dataset:ADE20K val",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2103.14030",
-        "target": "dataset:COCO test-dev",
-        "type": "EVALUATES_ON"
-       },
-       {
         "source": "paper:1706.03762",
         "target": "method:Transformer",
         "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2302.13971",
-        "target": "method:LLaMA",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2005.14165",
-        "target": "method:GPT-3",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2005.14165",
-        "target": "dataset:translation",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2005.14165",
-        "target": "dataset:using a novel word in a sentence",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2005.14165",
-        "target": "dataset:unscrambling words",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2005.14165",
-        "target": "dataset:cloze tasks",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2005.14165",
-        "target": "dataset:question answering",
-        "type": "EVALUATES_ON"
        },
        {
         "source": "paper:1810.04805",
@@ -1328,18 +1039,138 @@
         "type": "EVALUATES_ON"
        },
        {
-        "source": "paper:1910.10683",
-        "target": "method:text-to-text transformer",
+        "source": "paper:2010.11929",
+        "target": "method:ViTs",
         "type": "PROPOSES"
        },
        {
-        "source": "paper:1910.10683",
-        "target": "method:unified framework",
+        "source": "paper:2010.11929",
+        "target": "dataset:ImageNet",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2010.11929",
+        "target": "dataset:CIFAR-100",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2010.11929",
+        "target": "dataset:VTAB",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2005.14165",
+        "target": "method:GPT-3",
         "type": "PROPOSES"
        },
        {
-        "source": "paper:1910.10683",
-        "target": "dataset:Colossal Clean Crawled Corpus",
+        "source": "paper:2005.14165",
+        "target": "dataset:translation",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2005.14165",
+        "target": "dataset:question answering",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2005.14165",
+        "target": "dataset:cloze tasks",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2005.14165",
+        "target": "dataset:unscrambling words",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2005.14165",
+        "target": "dataset:using a novel word in a sentence",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2103.00020",
+        "target": "method:predicting which caption goes with which image",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2103.00020",
+        "target": "dataset:ImageNet",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2103.00020",
+        "target": "dataset:OCR",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2103.00020",
+        "target": "dataset:action recognition in videos",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2103.00020",
+        "target": "dataset:geo-localization",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2103.00020",
+        "target": "dataset:fine-grained object classification",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2006.11239",
+        "target": "method:weighted variational bound",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2006.11239",
+        "target": "method:progressive lossy decompression scheme",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2006.11239",
+        "target": "dataset:CIFAR-10",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2006.11239",
+        "target": "dataset:LSUN",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2103.14030",
+        "target": "method:Swin Transformer",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2103.14030",
+        "target": "method:shifted windows",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2103.14030",
+        "target": "method:HiT-SR",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2103.14030",
+        "target": "dataset:ImageNet-1K",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2103.14030",
+        "target": "dataset:COCO test-dev",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2103.14030",
+        "target": "dataset:ADE20K val",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:1907.11692",
+        "target": "dataset:GLUE",
         "type": "EVALUATES_ON"
        },
        {
@@ -1353,77 +1184,82 @@
         "type": "EVALUATES_ON"
        },
        {
-        "source": "paper:1907.11692",
-        "target": "dataset:GLUE",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2010.11929",
-        "target": "method:ViTs",
+        "source": "paper:1710.10903",
+        "target": "method:GATs",
         "type": "PROPOSES"
        },
        {
-        "source": "paper:2010.11929",
-        "target": "dataset:CIFAR-100",
+        "source": "paper:1710.10903",
+        "target": "dataset:Cora",
         "type": "EVALUATES_ON"
        },
        {
-        "source": "paper:2010.11929",
-        "target": "dataset:VTAB",
+        "source": "paper:1710.10903",
+        "target": "dataset:Citeseer",
         "type": "EVALUATES_ON"
        },
        {
-        "source": "paper:2010.11929",
-        "target": "dataset:ImageNet",
+        "source": "paper:1710.10903",
+        "target": "dataset:PubMed",
         "type": "EVALUATES_ON"
        },
        {
-        "source": "paper:2103.14030",
-        "target": "paper:2103.00020",
-        "type": "CITES"
+        "source": "paper:1710.10903",
+        "target": "dataset:protein-protein interaction dataset",
+        "type": "EVALUATES_ON"
        },
        {
-        "source": "paper:2302.13971",
-        "target": "paper:1706.03762",
-        "type": "CITES"
+        "source": "paper:2112.10752",
+        "target": "method:LDMs",
+        "type": "PROPOSES"
        },
        {
-        "source": "paper:2106.09685",
-        "target": "paper:1706.03762",
-        "type": "CITES"
-       },
-       {
-        "source": "paper:2103.14030",
-        "target": "paper:1706.03762",
-        "type": "CITES"
-       },
-       {
-        "source": "paper:2103.00020",
-        "target": "paper:1706.03762",
-        "type": "CITES"
-       },
-       {
-        "source": "paper:2010.11929",
-        "target": "paper:1706.03762",
-        "type": "CITES"
-       },
-       {
-        "source": "paper:2006.11239",
-        "target": "paper:1706.03762",
-        "type": "CITES"
-       },
-       {
-        "source": "paper:2005.14165",
-        "target": "paper:1706.03762",
-        "type": "CITES"
+        "source": "paper:2112.10752",
+        "target": "method:cross-attention layers",
+        "type": "PROPOSES"
        },
        {
         "source": "paper:1910.10683",
-        "target": "paper:1706.03762",
-        "type": "CITES"
+        "target": "method:unified framework",
+        "type": "PROPOSES"
        },
        {
-        "source": "paper:1907.11692",
+        "source": "paper:1910.10683",
+        "target": "method:text-to-text transformer",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:1910.10683",
+        "target": "dataset:Colossal Clean Crawled Corpus",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2106.09685",
+        "target": "method:LoRA",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2106.09685",
+        "target": "dataset:RoBERTa",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2106.09685",
+        "target": "dataset:DeBERTa",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2106.09685",
+        "target": "dataset:GPT-2",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2106.09685",
+        "target": "dataset:GPT-3",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:1710.10903",
         "target": "paper:1706.03762",
         "type": "CITES"
        },
@@ -1433,58 +1269,48 @@
         "type": "CITES"
        },
        {
-        "source": "paper:1710.10903",
+        "source": "paper:1907.11692",
         "target": "paper:1706.03762",
         "type": "CITES"
        },
        {
-        "source": "paper:2302.13971",
-        "target": "paper:2005.14165",
-        "type": "CITES"
-       },
-       {
-        "source": "paper:2106.09685",
-        "target": "paper:2005.14165",
-        "type": "CITES"
-       },
-       {
-        "source": "paper:2103.00020",
-        "target": "paper:2005.14165",
-        "type": "CITES"
-       },
-       {
-        "source": "paper:2010.11929",
-        "target": "paper:2005.14165",
-        "type": "CITES"
-       },
-       {
-        "source": "paper:2302.13971",
-        "target": "paper:1810.04805",
-        "type": "CITES"
-       },
-       {
-        "source": "paper:2106.09685",
-        "target": "paper:1810.04805",
-        "type": "CITES"
-       },
-       {
-        "source": "paper:2103.00020",
-        "target": "paper:1810.04805",
-        "type": "CITES"
-       },
-       {
-        "source": "paper:2010.11929",
-        "target": "paper:1810.04805",
+        "source": "paper:1910.10683",
+        "target": "paper:1706.03762",
         "type": "CITES"
        },
        {
         "source": "paper:2005.14165",
-        "target": "paper:1810.04805",
+        "target": "paper:1706.03762",
         "type": "CITES"
        },
        {
-        "source": "paper:1910.10683",
-        "target": "paper:1810.04805",
+        "source": "paper:2006.11239",
+        "target": "paper:1706.03762",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2010.11929",
+        "target": "paper:1706.03762",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2103.00020",
+        "target": "paper:1706.03762",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2103.14030",
+        "target": "paper:1706.03762",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2106.09685",
+        "target": "paper:1706.03762",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2112.10752",
+        "target": "paper:1706.03762",
         "type": "CITES"
        },
        {
@@ -1493,23 +1319,83 @@
         "type": "CITES"
        },
        {
+        "source": "paper:1910.10683",
+        "target": "paper:1810.04805",
+        "type": "CITES"
+       },
+       {
         "source": "paper:2005.14165",
-        "target": "paper:1910.10683",
+        "target": "paper:1810.04805",
         "type": "CITES"
        },
        {
-        "source": "paper:2302.13971",
-        "target": "paper:1910.10683",
-        "type": "CITES"
-       },
-       {
-        "source": "paper:2103.14030",
-        "target": "paper:1910.10683",
+        "source": "paper:2010.11929",
+        "target": "paper:1810.04805",
         "type": "CITES"
        },
        {
         "source": "paper:2103.00020",
-        "target": "paper:1910.10683",
+        "target": "paper:1810.04805",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2106.09685",
+        "target": "paper:1810.04805",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2112.10752",
+        "target": "paper:1810.04805",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2103.00020",
+        "target": "paper:2010.11929",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2103.14030",
+        "target": "paper:2010.11929",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2010.11929",
+        "target": "paper:2005.14165",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2103.00020",
+        "target": "paper:2005.14165",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2106.09685",
+        "target": "paper:2005.14165",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2103.14030",
+        "target": "paper:2103.00020",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2112.10752",
+        "target": "paper:2103.00020",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2112.10752",
+        "target": "paper:2006.11239",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:1910.10683",
+        "target": "paper:1907.11692",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2005.14165",
+        "target": "paper:1907.11692",
         "type": "CITES"
        },
        {
@@ -1519,31 +1405,21 @@
        },
        {
         "source": "paper:2005.14165",
-        "target": "paper:1907.11692",
-        "type": "CITES"
-       },
-       {
-        "source": "paper:1910.10683",
-        "target": "paper:1907.11692",
+        "target": "paper:1910.10683",
         "type": "CITES"
        },
        {
         "source": "paper:2103.00020",
-        "target": "paper:2010.11929",
+        "target": "paper:1910.10683",
         "type": "CITES"
        },
        {
         "source": "paper:2103.14030",
-        "target": "paper:2010.11929",
+        "target": "paper:1910.10683",
         "type": "CITES"
        },
        {
         "source": "method:LoRA",
-        "target": "method:GPT-3",
-        "type": "IMPROVES_ON"
-       },
-       {
-        "source": "method:LLaMA",
         "target": "method:GPT-3",
         "type": "IMPROVES_ON"
        }
@@ -1573,7 +1449,7 @@
      "event": "step",
      "data": {
       "node": "search",
-      "message": "Searched 'Self-RAG Corrective RAG comparison': 14 papers"
+      "message": "Searched 'Self-RAG Corrective RAG retrieval augmented generation': 14 papers"
      }
     },
     {
@@ -1600,7 +1476,7 @@
     {
      "event": "answer",
      "data": {
-      "text": "- **Self-RAG** [2310.11511] introduces self-reflection to improve retrieval, generation, and critique in LLMs. It enhances reasoning, long-form generation, open-domain QA, and fact verification by enabling the model to evaluate and revise its own outputs. It improves upon standard RAG by introducing self-critique and adaptive retrieval, though it is not evaluated on hallucination mitigation specifically.\n\n- **CRAG** [2401.15884] focuses on robustness by introducing a lightweight evaluator to assess retrieved document quality and assign confidence scores. It uses this confidence to guide generation, reducing hallucinations when retrieval fails. It emphasizes error correction and is evaluated on both short- and long-form generation tasks.\n\n| Method | Paper | Core idea | Evaluated on | Notes |\n|--------|-------|----------|-------------|-------|\n| Self-RAG | [2310.11511] | Self-reflection to critique and refine retrieval, generation, and responses | Reasoning, long-form generation, open-domain QA, fact verification | Improves on standard RAG; focuses on internal critique and quality control |\n| Corrective RAG | [2401.15884] | Lightweight evaluator assigns confidence to retrieved content; corrects generation if retrieval is low-quality | Long-form and short-form generation | Prioritizes robustness against retrieval failure and hallucinations |"
+      "text": "**Summary**\n\n*Self\u2011RAG* equips a language model with three jointly\u2011trained modules\u2014retriever, generator, and critic\u2014that iteratively self\u2011reflect on generated answers and retrieve additional evidence when needed. It was shown to reduce hallucinations for fact\u2011verification, reasoning, open\u2011domain QA and long\u2011form generation, outperforming vanilla ChatGPT and a retrieval\u2011augmented Llama\u20112\u2011chat baseline [2310.11511].\n\n*Corrective RAG* adds a post\u2011retrieval correction step that detects when the retrieved documents are irrelevant or misleading and then amends the generation accordingly. The method is evaluated on both short\u2011form and long\u2011form generation tasks, aiming to improve faithfulness when the retrieval component fails [2401.15884].\n\n| Method | Paper | Core idea | Evaluated on | Notes |\n|--------|-------|-----------|--------------|-------|\n| Self\u2011RAG | **Self\u2011RAG: Learning to Retrieve, Generate, and Critique through Self\u2011Reflection** (2023) [2310.11511] | Jointly train retrieval, generation, and self\u2011critique; the model self\u2011reflects and re\u2011retrieves to fix errors | Fact verification, reasoning, open\u2011domain QA, long\u2011form generation | Improves over ChatGPT and retrieval\u2011augmented Llama\u20112\u2011chat; no downstream citations yet |\n| Corrective RAG | **Corrective Retrieval Augmented Generation** (2024) [2401.15884] | Detects and corrects faulty retrievals before generation; adds a corrective module to RAG pipeline | Short\u2011form generation, long\u2011form generation | Focuses on robustness to retrieval errors; no downstream citations yet |\n\nBoth approaches target hallucination reduction, but Self\u2011RAG emphasizes an internal self\u2011reflection loop, while Corrective RAG explicitly guards against bad retrievals with a corrective stage. Further empirical comparison (e.g., shared benchmarks) is not provided in the cited papers."
      }
     },
     {
@@ -1646,6 +1522,11 @@
         "label": "Self-RAG"
        },
        {
+        "id": "method:CRAG",
+        "type": "Method",
+        "label": "CRAG"
+       },
+       {
         "id": "method:lightweight retrieval evaluator",
         "type": "Method",
         "label": "lightweight retrieval evaluator"
@@ -1654,11 +1535,6 @@
         "id": "method:decompose-then-recompose algorithm",
         "type": "Method",
         "label": "decompose-then-recompose algorithm"
-       },
-       {
-        "id": "method:CRAG",
-        "type": "Method",
-        "label": "CRAG"
        }
       ],
       "links": [
@@ -1669,17 +1545,17 @@
        },
        {
         "source": "paper:2401.15884",
+        "target": "method:CRAG",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2401.15884",
         "target": "method:lightweight retrieval evaluator",
         "type": "PROPOSES"
        },
        {
         "source": "paper:2401.15884",
         "target": "method:decompose-then-recompose algorithm",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2401.15884",
-        "target": "method:CRAG",
         "type": "PROPOSES"
        },
        {
@@ -1699,7 +1575,7 @@
      "event": "step",
      "data": {
       "node": "plan",
-      "message": "Planned: dataset question; entities: HotpotQA, RAG, GraphRAG, BERT, T5, BERT-Base, BERT-Base-uncased, BERT-Base-uncased-128"
+      "message": "Planned: dataset question; entities: HotpotQA"
      }
     },
     {
@@ -1713,7 +1589,7 @@
      "event": "step",
      "data": {
       "node": "search",
-      "message": "Searched 'HotpotQA evaluation': 12 papers"
+      "message": "Searched 'HotpotQA evaluation multi-hop QA': 12 papers"
      }
     },
     {
@@ -1727,7 +1603,7 @@
      "event": "step",
      "data": {
       "node": "answer",
-      "message": "Wrote the answer with 12 verified citations"
+      "message": "Wrote the answer with 14 verified citations"
      }
     },
     {
@@ -1740,7 +1616,7 @@
     {
      "event": "answer",
      "data": {
-      "text": "The following papers evaluate on HotpotQA and propose the following methods:\n\n- [2210.03629] ReAct: proposes ReAct, an interleaved reasoning-and-acting framework where reasoning traces guide action plans and actions retrieve external knowledge.  \n- [2212.10509] IRCoT: proposes IRCoT, interleaving retrieval with chain-of-thought reasoning for multi-step QA, where retrieval depends on prior reasoning steps.  \n- [2203.15827] LinkBERT: proposes LinkBERT, pretraining with document links to capture inter-document knowledge relations.  \n- [2403.10131] RAFT: proposes RAFT, a domain-specific RAG training method that adapts LLMs via retrieval-augmented fine-tuning.  \n- [2405.16444] CacheBlend: proposes CacheBlend, a fast RAG serving method that efficiently fuses precomputed KV caches across text chunks.  \n- [2009.12756] Multi-hop dense retrieval: proposes a multi-hop dense retrieval method achieving state-of-the-art accuracy on HotpotQA with 10\u00d7 faster inference.  \n- [2305.18323] ReWOO: proposes ReWOO, decoupling reasoning from observations to reduce redundant prompts and improve efficiency.  \n- [2502.06864] KG$^2$RAG: proposes KG$^2$RAG, using knowledge graphs to guide retrieval and improve coherence of retrieved chunks.  \n- [2602.02474] MemSkill: proposes MemSkill, a learnable, evolvable memory system for agent memory management.  \n- [2407.10805] Think-on-Graph 2.0: proposes ToG-2, a tight-coupling RAG framework with iterative knowledge graph-guided retrieval.  \n- [2504.18070] PropRAG: proposes PropRAG, using context-rich propositions and beam search over proposition paths to preserve context.  \n- [2604.23783] S2G-RAG: proposes S2G-RAG, an iterative RAG framework with gap judging to ensure sufficient evidence and avoid redundancy.  \n\nAll these papers evaluate on HotpotQA, with diverse proposals ranging from retrieval strategies to memory and reasoning architectures. [2009.12756] [2210.03629] [2212.10509] [2203.15827] [2403.10131] [2405.16444] [2305.18323] [2502.06864] [2602.02474] [2407.10805] [2504.18070] [2604.23783]"
+      "text": "**Papers that report results on HotpotQA and what they introduce**\n\n- **ReAct: Synergizing Reasoning and Acting in Language Models** \u2013 proposes the *ReAct* framework that interleaves chain\u2011of\u2011thought reasoning with task\u2011specific actions in LLMs [2210.03629].\n- **Interleaving Retrieval with Chain\u2011of\u2011Thought Reasoning for Knowledge\u2011Intensive Multi\u2011Step Questions** \u2013 introduces *IRCoT*, a prompting method that combines retrieval and CoT reasoning for multi\u2011step QA [2212.10509].\n- **LinkBERT: Pretraining Language Models with Document Links** \u2013 presents *LinkBERT*, a pre\u2011training approach that predicts document\u2011level links to capture cross\u2011document relations [2203.15827].\n- **RAFT: Adapting Language Model to Domain Specific RAG** \u2013 proposes *RAFT*, a technique for adapting LLMs to domain\u2011specific retrieval\u2011augmented generation (RAG) settings [2403.10131].\n- **CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion** \u2013 introduces *CacheBlend*, which re\u2011uses KV\u2011cache of retrieved chunks to speed up RAG inference [2405.16444].\n- **Answering Complex Open\u2011Domain Questions with Multi\u2011Hop Dense Retrieval** \u2013 offers a simple multi\u2011hop dense retrieval pipeline that achieves state\u2011of\u2011the\u2011art on HotpotQA [2009.12756].\n- **ReWOO: Decoupling Reasoning from Observations for Efficient Augmented Language Models** \u2013 proposes *ReWOO*, separating reasoning steps from tool observations to reduce latency [2305.18323].\n- **Knowledge Graph\u2011Guided Retrieval Augmented Generation** \u2013 presents *KG\u00b2RAG*, a RAG framework that leverages a knowledge graph to retrieve relationally coherent passages [2502.06864].\n- **MemSkill: Learning and Evolving Memory Skills for Self\u2011Evolving Agents** \u2013 introduces *MemSkill*, learnable memory\u2011skill modules (controller\u202f+\u202fexecutor) for dynamic agent memory [2602.02474].\n- **Think\u2011on\u2011Graph\u202f2.0: Deep and Faithful Large Language Model Reasoning with Knowledge\u2011guided Retrieval Augmented Generation** \u2013 proposes *Think\u2011on\u2011Graph\u202f2.0*, an iterative RAG system that retrieves from both unstructured text and structured graphs [2407.10805].\n- **PropRAG: Guiding Retrieval with Beam Search over Proposition Paths** \u2013 introduces *PropRAG*, which uses beam search over proposition paths to retrieve context\u2011rich evidence [2504.18070].\n- **S2G\u2011RAG: Structured Sufficiency and Gap Judging for Iterative Retrieval\u2011Augmented QA** \u2013 proposes *S2G\u2011RAG* with a \u201cS2G\u2011Judge\u201d module to decide when evidence is sufficient and to guide next retrieval steps [2604.23783].\n\n**Missing source details**  \nThe knowledge graph also lists *COMI* (coarse\u2011to\u2011fine context compression) [2602.01719] and *BCAS* (budget\u2011constrained agentic LLM search) [2603.08877], but their abstracts are not provided among the supplied sources, so their proposals cannot be cited here."
      }
     },
     {
@@ -1828,6 +1704,20 @@
        "title": "S2G-RAG: Structured Sufficiency and Gap Judging for Iterative Retrieval-Augmented QA",
        "year": 2026,
        "abs_url": "https://arxiv.org/abs/2604.23783",
+       "source": "graph"
+      },
+      {
+       "arxiv_id": "2602.01719",
+       "title": "COMI: Coarse-to-fine Context Compression via Marginal Information Gain",
+       "year": 2026,
+       "abs_url": "https://arxiv.org/abs/2602.01719",
+       "source": "graph"
+      },
+      {
+       "arxiv_id": "2603.08877",
+       "title": "Quantifying the Accuracy and Cost Impact of Design Decisions in Budget-Constrained Agentic LLM Search",
+       "year": 2026,
+       "abs_url": "https://arxiv.org/abs/2603.08877",
        "source": "graph"
       }
      ]
@@ -1921,69 +1811,19 @@
         "year": 2026
        },
        {
+        "id": "method:ReAct",
+        "type": "Method",
+        "label": "ReAct"
+       },
+       {
         "id": "dataset:HotpotQA",
         "type": "Dataset",
         "label": "HotpotQA"
        },
        {
-        "id": "method:KG$^2$RAG",
-        "type": "Method",
-        "label": "KG$^2$RAG"
-       },
-       {
-        "id": "dataset:COPA",
+        "id": "dataset:Fever",
         "type": "Dataset",
-        "label": "COPA"
-       },
-       {
-        "id": "dataset:TruthfulQA",
-        "type": "Dataset",
-        "label": "TruthfulQA"
-       },
-       {
-        "id": "dataset:MMLU",
-        "type": "Dataset",
-        "label": "MMLU"
-       },
-       {
-        "id": "dataset:Natural Questions",
-        "type": "Dataset",
-        "label": "Natural Questions"
-       },
-       {
-        "id": "method:CacheBlend",
-        "type": "Method",
-        "label": "CacheBlend"
-       },
-       {
-        "id": "dataset:multi-evidence FEVER",
-        "type": "Dataset",
-        "label": "multi-evidence FEVER"
-       },
-       {
-        "id": "method:multi-hop dense retrieval",
-        "type": "Method",
-        "label": "multi-hop dense retrieval"
-       },
-       {
-        "id": "method:IRCoT",
-        "type": "Method",
-        "label": "IRCoT"
-       },
-       {
-        "id": "dataset:IIRC",
-        "type": "Dataset",
-        "label": "IIRC"
-       },
-       {
-        "id": "dataset:MuSiQue",
-        "type": "Dataset",
-        "label": "MuSiQue"
-       },
-       {
-        "id": "dataset:LongMemEval",
-        "type": "Dataset",
-        "label": "LongMemEval"
+        "label": "Fever"
        },
        {
         "id": "dataset:ALFWorld",
@@ -1991,64 +1831,104 @@
         "label": "ALFWorld"
        },
        {
-        "id": "method:designer",
-        "type": "Method",
-        "label": "designer"
-       },
-       {
-        "id": "method:controller",
-        "type": "Method",
-        "label": "controller"
-       },
-       {
-        "id": "method:MemSkill",
-        "type": "Method",
-        "label": "MemSkill"
-       },
-       {
-        "id": "dataset:LoCoMo",
+        "id": "dataset:WebShop",
         "type": "Dataset",
-        "label": "LoCoMo"
+        "label": "WebShop"
        },
        {
-        "id": "method:executor",
+        "id": "method:IRCoT",
         "type": "Method",
-        "label": "executor"
+        "label": "IRCoT"
        },
        {
-        "id": "method:tight-coupling of context and graph retrieval",
-        "type": "Method",
-        "label": "tight-coupling of context and graph retrieval"
-       },
-       {
-        "id": "method:collaboration between contexts and knowledge graphs",
-        "type": "Method",
-        "label": "collaboration between contexts and knowledge graphs"
-       },
-       {
-        "id": "method:iterative knowledge retrieval process",
-        "type": "Method",
-        "label": "iterative knowledge retrieval process"
-       },
-       {
-        "id": "method:knowledge-guided retrieval augmented generation",
-        "type": "Method",
-        "label": "knowledge-guided retrieval augmented generation"
-       },
-       {
-        "id": "dataset:OpenbookQA",
+        "id": "dataset:MuSiQue",
         "type": "Dataset",
-        "label": "OpenbookQA"
+        "label": "MuSiQue"
        },
        {
-        "id": "method:Think-on-Graph 2.0",
-        "type": "Method",
-        "label": "Think-on-Graph 2.0"
-       },
-       {
-        "id": "dataset:LIGO O3",
+        "id": "dataset:IIRC",
         "type": "Dataset",
-        "label": "LIGO O3"
+        "label": "IIRC"
+       },
+       {
+        "id": "method:LinkBERT",
+        "type": "Method",
+        "label": "LinkBERT"
+       },
+       {
+        "id": "method:document relation prediction",
+        "type": "Method",
+        "label": "document relation prediction"
+       },
+       {
+        "id": "dataset:TriviaQA",
+        "type": "Dataset",
+        "label": "TriviaQA"
+       },
+       {
+        "id": "dataset:Wikipedia",
+        "type": "Dataset",
+        "label": "Wikipedia"
+       },
+       {
+        "id": "dataset:PubMed",
+        "type": "Dataset",
+        "label": "PubMed"
+       },
+       {
+        "id": "dataset:BioASQ",
+        "type": "Dataset",
+        "label": "BioASQ"
+       },
+       {
+        "id": "dataset:USMLE",
+        "type": "Dataset",
+        "label": "USMLE"
+       },
+       {
+        "id": "method:RAFT",
+        "type": "Method",
+        "label": "RAFT"
+       },
+       {
+        "id": "dataset:Gorilla",
+        "type": "Dataset",
+        "label": "Gorilla"
+       },
+       {
+        "id": "method:CacheBlend",
+        "type": "Method",
+        "label": "CacheBlend"
+       },
+       {
+        "id": "dataset:Natural Questions",
+        "type": "Dataset",
+        "label": "Natural Questions"
+       },
+       {
+        "id": "dataset:MMLU",
+        "type": "Dataset",
+        "label": "MMLU"
+       },
+       {
+        "id": "dataset:TruthfulQA",
+        "type": "Dataset",
+        "label": "TruthfulQA"
+       },
+       {
+        "id": "dataset:COPA",
+        "type": "Dataset",
+        "label": "COPA"
+       },
+       {
+        "id": "method:multi-hop dense retrieval",
+        "type": "Method",
+        "label": "multi-hop dense retrieval"
+       },
+       {
+        "id": "dataset:multi-evidence FEVER",
+        "type": "Dataset",
+        "label": "multi-evidence FEVER"
        },
        {
         "id": "method:ReWOO",
@@ -2061,9 +1941,74 @@
         "label": "ImageNet"
        },
        {
-        "id": "method:context-rich propositions",
+        "id": "dataset:LIGO O3",
+        "type": "Dataset",
+        "label": "LIGO O3"
+       },
+       {
+        "id": "method:KG$^2$RAG",
         "type": "Method",
-        "label": "context-rich propositions"
+        "label": "KG$^2$RAG"
+       },
+       {
+        "id": "method:MemSkill",
+        "type": "Method",
+        "label": "MemSkill"
+       },
+       {
+        "id": "method:controller",
+        "type": "Method",
+        "label": "controller"
+       },
+       {
+        "id": "method:executor",
+        "type": "Method",
+        "label": "executor"
+       },
+       {
+        "id": "method:designer",
+        "type": "Method",
+        "label": "designer"
+       },
+       {
+        "id": "dataset:LoCoMo",
+        "type": "Dataset",
+        "label": "LoCoMo"
+       },
+       {
+        "id": "dataset:LongMemEval",
+        "type": "Dataset",
+        "label": "LongMemEval"
+       },
+       {
+        "id": "method:Think-on-Graph 2.0",
+        "type": "Method",
+        "label": "Think-on-Graph 2.0"
+       },
+       {
+        "id": "method:knowledge-guided retrieval augmented generation",
+        "type": "Method",
+        "label": "knowledge-guided retrieval augmented generation"
+       },
+       {
+        "id": "method:iterative knowledge retrieval process",
+        "type": "Method",
+        "label": "iterative knowledge retrieval process"
+       },
+       {
+        "id": "method:tight-coupling of context and graph retrieval",
+        "type": "Method",
+        "label": "tight-coupling of context and graph retrieval"
+       },
+       {
+        "id": "method:collaboration between contexts and knowledge graphs",
+        "type": "Method",
+        "label": "collaboration between contexts and knowledge graphs"
+       },
+       {
+        "id": "dataset:OpenbookQA",
+        "type": "Dataset",
+        "label": "OpenbookQA"
        },
        {
         "id": "method:PropRAG",
@@ -2076,9 +2021,9 @@
         "label": "beam search over proposition paths"
        },
        {
-        "id": "dataset:TriviaQA",
-        "type": "Dataset",
-        "label": "TriviaQA"
+        "id": "method:context-rich propositions",
+        "type": "Method",
+        "label": "context-rich propositions"
        },
        {
         "id": "method:S2G-RAG",
@@ -2086,95 +2031,130 @@
         "label": "S2G-RAG"
        },
        {
-        "id": "method:Evidence Context",
-        "type": "Method",
-        "label": "Evidence Context"
-       },
-       {
         "id": "method:S2G-Judge",
         "type": "Method",
         "label": "S2G-Judge"
        },
        {
-        "id": "method:RAFT",
+        "id": "method:Evidence Context",
         "type": "Method",
-        "label": "RAFT"
-       },
-       {
-        "id": "dataset:PubMed",
-        "type": "Dataset",
-        "label": "PubMed"
-       },
-       {
-        "id": "dataset:Gorilla",
-        "type": "Dataset",
-        "label": "Gorilla"
-       },
-       {
-        "id": "dataset:BioASQ",
-        "type": "Dataset",
-        "label": "BioASQ"
-       },
-       {
-        "id": "dataset:Wikipedia",
-        "type": "Dataset",
-        "label": "Wikipedia"
-       },
-       {
-        "id": "method:LinkBERT",
-        "type": "Method",
-        "label": "LinkBERT"
-       },
-       {
-        "id": "dataset:USMLE",
-        "type": "Dataset",
-        "label": "USMLE"
-       },
-       {
-        "id": "method:document relation prediction",
-        "type": "Method",
-        "label": "document relation prediction"
-       },
-       {
-        "id": "method:ReAct",
-        "type": "Method",
-        "label": "ReAct"
-       },
-       {
-        "id": "dataset:Fever",
-        "type": "Dataset",
-        "label": "Fever"
-       },
-       {
-        "id": "dataset:WebShop",
-        "type": "Dataset",
-        "label": "WebShop"
+        "label": "Evidence Context"
        }
       ],
       "links": [
        {
-        "source": "paper:2502.06864",
+        "source": "paper:2210.03629",
+        "target": "method:ReAct",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2210.03629",
         "target": "dataset:HotpotQA",
         "type": "EVALUATES_ON"
        },
        {
-        "source": "paper:2502.06864",
-        "target": "method:KG$^2$RAG",
+        "source": "paper:2210.03629",
+        "target": "dataset:Fever",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2210.03629",
+        "target": "dataset:ALFWorld",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2210.03629",
+        "target": "dataset:WebShop",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2212.10509",
+        "target": "method:IRCoT",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2212.10509",
+        "target": "dataset:HotpotQA",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2212.10509",
+        "target": "dataset:MuSiQue",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2212.10509",
+        "target": "dataset:IIRC",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2203.15827",
+        "target": "method:LinkBERT",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2203.15827",
+        "target": "method:document relation prediction",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2203.15827",
+        "target": "dataset:TriviaQA",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2203.15827",
+        "target": "dataset:Wikipedia",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2203.15827",
+        "target": "dataset:HotpotQA",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2203.15827",
+        "target": "dataset:PubMed",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2203.15827",
+        "target": "dataset:BioASQ",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2203.15827",
+        "target": "dataset:USMLE",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2403.10131",
+        "target": "method:RAFT",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2403.10131",
+        "target": "dataset:HotpotQA",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2403.10131",
+        "target": "dataset:PubMed",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2403.10131",
+        "target": "dataset:Gorilla",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2405.16444",
+        "target": "method:CacheBlend",
         "type": "PROPOSES"
        },
        {
         "source": "paper:2405.16444",
-        "target": "dataset:COPA",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2405.16444",
-        "target": "dataset:TruthfulQA",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2405.16444",
-        "target": "dataset:HotpotQA",
+        "target": "dataset:Natural Questions",
         "type": "EVALUATES_ON"
        },
        {
@@ -2184,12 +2164,22 @@
        },
        {
         "source": "paper:2405.16444",
-        "target": "dataset:Natural Questions",
+        "target": "dataset:HotpotQA",
         "type": "EVALUATES_ON"
        },
        {
         "source": "paper:2405.16444",
-        "target": "method:CacheBlend",
+        "target": "dataset:TruthfulQA",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2405.16444",
+        "target": "dataset:COPA",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2009.12756",
+        "target": "method:multi-hop dense retrieval",
         "type": "PROPOSES"
        },
        {
@@ -2203,39 +2193,54 @@
         "type": "EVALUATES_ON"
        },
        {
-        "source": "paper:2009.12756",
-        "target": "method:multi-hop dense retrieval",
+        "source": "paper:2305.18323",
+        "target": "method:ReWOO",
         "type": "PROPOSES"
        },
        {
-        "source": "paper:2212.10509",
-        "target": "method:IRCoT",
+        "source": "paper:2305.18323",
+        "target": "dataset:MMLU",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2305.18323",
+        "target": "dataset:HotpotQA",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2305.18323",
+        "target": "dataset:ImageNet",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2305.18323",
+        "target": "dataset:LIGO O3",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2502.06864",
+        "target": "method:KG$^2$RAG",
         "type": "PROPOSES"
        },
        {
-        "source": "paper:2212.10509",
-        "target": "dataset:IIRC",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2212.10509",
-        "target": "dataset:MuSiQue",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2212.10509",
+        "source": "paper:2502.06864",
         "target": "dataset:HotpotQA",
         "type": "EVALUATES_ON"
        },
        {
         "source": "paper:2602.02474",
-        "target": "dataset:LongMemEval",
-        "type": "EVALUATES_ON"
+        "target": "method:MemSkill",
+        "type": "PROPOSES"
        },
        {
         "source": "paper:2602.02474",
-        "target": "dataset:ALFWorld",
-        "type": "EVALUATES_ON"
+        "target": "method:controller",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2602.02474",
+        "target": "method:executor",
+        "type": "PROPOSES"
        },
        {
         "source": "paper:2602.02474",
@@ -2249,13 +2254,8 @@
        },
        {
         "source": "paper:2602.02474",
-        "target": "method:controller",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2602.02474",
-        "target": "method:MemSkill",
-        "type": "PROPOSES"
+        "target": "dataset:ALFWorld",
+        "type": "EVALUATES_ON"
        },
        {
         "source": "paper:2602.02474",
@@ -2264,7 +2264,22 @@
        },
        {
         "source": "paper:2602.02474",
-        "target": "method:executor",
+        "target": "dataset:LongMemEval",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2407.10805",
+        "target": "method:Think-on-Graph 2.0",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2407.10805",
+        "target": "method:knowledge-guided retrieval augmented generation",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2407.10805",
+        "target": "method:iterative knowledge retrieval process",
         "type": "PROPOSES"
        },
        {
@@ -2274,22 +2289,7 @@
        },
        {
         "source": "paper:2407.10805",
-        "target": "dataset:MMLU",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2407.10805",
         "target": "method:collaboration between contexts and knowledge graphs",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2407.10805",
-        "target": "dataset:TruthfulQA",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2407.10805",
-        "target": "method:iterative knowledge retrieval process",
         "type": "PROPOSES"
        },
        {
@@ -2299,63 +2299,23 @@
        },
        {
         "source": "paper:2407.10805",
-        "target": "method:knowledge-guided retrieval augmented generation",
-        "type": "PROPOSES"
+        "target": "dataset:MMLU",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2407.10805",
+        "target": "dataset:HotpotQA",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2407.10805",
+        "target": "dataset:TruthfulQA",
+        "type": "EVALUATES_ON"
        },
        {
         "source": "paper:2407.10805",
         "target": "dataset:OpenbookQA",
         "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2407.10805",
-        "target": "dataset:HotpotQA",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2407.10805",
-        "target": "method:Think-on-Graph 2.0",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2305.18323",
-        "target": "dataset:HotpotQA",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2305.18323",
-        "target": "dataset:MMLU",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2305.18323",
-        "target": "dataset:LIGO O3",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2305.18323",
-        "target": "method:ReWOO",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2305.18323",
-        "target": "dataset:ImageNet",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2504.18070",
-        "target": "dataset:MuSiQue",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2504.18070",
-        "target": "dataset:HotpotQA",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2504.18070",
-        "target": "method:context-rich propositions",
-        "type": "PROPOSES"
        },
        {
         "source": "paper:2504.18070",
@@ -2368,13 +2328,18 @@
         "type": "PROPOSES"
        },
        {
-        "source": "paper:2604.23783",
-        "target": "dataset:TriviaQA",
+        "source": "paper:2504.18070",
+        "target": "method:context-rich propositions",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2504.18070",
+        "target": "dataset:HotpotQA",
         "type": "EVALUATES_ON"
        },
        {
-        "source": "paper:2604.23783",
-        "target": "dataset:HotpotQA",
+        "source": "paper:2504.18070",
+        "target": "dataset:MuSiQue",
         "type": "EVALUATES_ON"
        },
        {
@@ -2384,112 +2349,37 @@
        },
        {
         "source": "paper:2604.23783",
+        "target": "method:S2G-Judge",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2604.23783",
         "target": "method:Evidence Context",
         "type": "PROPOSES"
        },
        {
         "source": "paper:2604.23783",
-        "target": "method:S2G-Judge",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2403.10131",
-        "target": "method:RAFT",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2403.10131",
-        "target": "dataset:PubMed",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2403.10131",
-        "target": "dataset:Gorilla",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2403.10131",
-        "target": "dataset:HotpotQA",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2203.15827",
-        "target": "dataset:BioASQ",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2203.15827",
-        "target": "dataset:PubMed",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2203.15827",
-        "target": "dataset:Wikipedia",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2203.15827",
-        "target": "method:LinkBERT",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2203.15827",
-        "target": "dataset:USMLE",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2203.15827",
         "target": "dataset:TriviaQA",
         "type": "EVALUATES_ON"
        },
        {
-        "source": "paper:2203.15827",
+        "source": "paper:2604.23783",
         "target": "dataset:HotpotQA",
         "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2203.15827",
-        "target": "method:document relation prediction",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2210.03629",
-        "target": "method:ReAct",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2210.03629",
-        "target": "dataset:Fever",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2210.03629",
-        "target": "dataset:WebShop",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2210.03629",
-        "target": "dataset:ALFWorld",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2210.03629",
-        "target": "dataset:HotpotQA",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2504.18070",
-        "target": "paper:2009.12756",
-        "type": "CITES"
        },
        {
         "source": "paper:2212.10509",
-        "target": "paper:2009.12756",
+        "target": "paper:2210.03629",
         "type": "CITES"
        },
        {
-        "source": "paper:2604.23783",
-        "target": "paper:2212.10509",
+        "source": "paper:2305.18323",
+        "target": "paper:2210.03629",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2502.06864",
+        "target": "paper:2210.03629",
         "type": "CITES"
        },
        {
@@ -2503,18 +2393,18 @@
         "type": "CITES"
        },
        {
-        "source": "paper:2502.06864",
-        "target": "paper:2210.03629",
+        "source": "paper:2604.23783",
+        "target": "paper:2212.10509",
         "type": "CITES"
        },
        {
         "source": "paper:2212.10509",
-        "target": "paper:2210.03629",
+        "target": "paper:2009.12756",
         "type": "CITES"
        },
        {
-        "source": "paper:2305.18323",
-        "target": "paper:2210.03629",
+        "source": "paper:2504.18070",
+        "target": "paper:2009.12756",
         "type": "CITES"
        }
       ]
@@ -2529,7 +2419,7 @@
      "event": "step",
      "data": {
       "node": "plan",
-      "message": "Planned: top_cited question"
+      "message": "Planned: top_cited question; entities: hallucination"
      }
     },
     {
@@ -2543,7 +2433,7 @@
      "event": "step",
      "data": {
       "node": "search",
-      "message": "Searched 'hallucination AND cite AND 2023:': 20 papers"
+      "message": "Searched 'hallucination language models most cited': 20 papers"
      }
     },
     {
@@ -2557,20 +2447,20 @@
      "event": "step",
      "data": {
       "node": "answer",
-      "message": "Wrote the answer with 8 verified citations"
+      "message": "Wrote the answer with 7 verified citations"
      }
     },
     {
      "event": "step",
      "data": {
       "node": "subgraph",
-      "message": "Built a graph of 26 nodes and 21 links"
+      "message": "Built a graph of 15 nodes and 10 links"
      }
     },
     {
      "event": "answer",
      "data": {
-      "text": "The most cited papers on hallucination since 2023 are:\n\n- [2302.04023] A Multitask, Multilingual, Multimodal Evaluation of ChatGPT on Reasoning, Hallucination, and Interactivity (2023): cited by 1873 overall, making it the most cited paper on hallucination in the corpus [2302.04023].\n\n- [2605.07723] LLM hallucinations in the wild: Large-scale evidence from non-existent citations (2026): provides large-scale empirical evidence of hallucinated citations in scientific literature, with 146,932 estimated hallucinated citations in 2025 [2605.07723].\n\n- [2401.01313] A Comprehensive Survey of Hallucination Mitigation Techniques in Large Language Models (2024): offers a broad survey of techniques to mitigate hallucinations, highlighting the critical nature of the issue in real-world deployment [2401.01313].\n\n- [2401.01301] Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models (2024): documents systematic legal hallucinations in public LLMs, showing at least 58% hallucination rates [2401.01301].\n\n- [2402.08021] Careless Whisper: Speech-to-Text Hallucination Harms (2024): reveals 1% of Whisper transcriptions contain hallucinated phrases with harmful content [2402.08021].\n\n- [2602.23452] CiteAudit: You Cited It, But Did You Read It? A Benchmark for Verifying Scientific References in the LLM Era (2026): introduces a benchmark for detecting fabricated citations, addressing citation integrity in the LLM era [2602.23452].\n\n- [2401.11817] Hallucination is Inevitable: An Innate Limitation of Large Language Models (2024): argues hallucination is fundamentally unavoidable due to limitations in learning theory [2401.11817].\n\nNote: [2411.16489] is cited only 5 times and has low overall citation count, thus not among the most cited [2411.16489]."
+      "text": "Based on the provided sources, the most cited papers linked to hallucination since 2023 are:\n\n*   **A Multitask, Multilingual, Multimodal Evaluation of ChatGPT on Reasoning, Hallucination, and Interactivity (2023)** [2302.04023]: This is the most cited paper in the corpus, with 1,873 overall citations and 44 citations from within the corpus. It proposes a framework for quantitatively evaluating interactive LLMs like ChatGPT using 23 datasets across 8 NLP tasks, covering multitask, multilingual, and multimodal aspects [2302.04023].\n*   **O1 Replication Journey - Part 2: Surpassing O1-preview through Simple Distillation, Big Progress or Bitter Lesson? (2024)** [2411.16489]: This paper has 100 overall citations and 5 citations from within the corpus. It examines the replication of OpenAI's O1 model, focusing on the use of knowledge distillation and supervised fine-tuning to achieve superior performance on complex mathematical tasks [2411.16489].\n\nOther notable papers from 2023 or later that address hallucination include:\n*   **A Comprehensive Survey of Hallucination Mitigation Techniques in Large Language Models (2024)** [2401.01313]: Discusses hallucination as a major hindrance to safe LLM deployment.\n*   **Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models (2024)** [2401.01301]: Provides systematic evidence of hallucinations in legal contexts.\n*   **The Dawn After the Dark: An Empirical Study on Factuality Hallucination in Large Language Models (2024)** [2401.03205]: Addresses detection, sources, and mitigation of factuality hallucinations.\n*   **Hallucination is Inevitable: An Innate Limitation of Large Language Models (2024)** [2401.11817]: Formalizes the problem to show that hallucination cannot be completely eliminated in LLMs.\n*   **Careless Whisper: Speech-to-Text Hallucination Harms (2024)** [2402.08021]: Evaluates hallucinations in OpenAI\u2019s Whisper speech-to-text service.\n\nThe sources do not provide citation counts for the latter group, so their relative ranking compared to the top two is not specified."
      }
     },
     {
@@ -2584,11 +2474,11 @@
        "source": "graph"
       },
       {
-       "arxiv_id": "2605.07723",
-       "title": "LLM hallucinations in the wild: Large-scale evidence from non-existent citations",
-       "year": 2026,
-       "abs_url": "https://arxiv.org/abs/2605.07723",
-       "source": "search"
+       "arxiv_id": "2411.16489",
+       "title": "O1 Replication Journey - Part 2: Surpassing O1-preview through Simple Distillation, Big Progress or Bitter Lesson?",
+       "year": 2024,
+       "abs_url": "https://arxiv.org/abs/2411.16489",
+       "source": "graph"
       },
       {
        "arxiv_id": "2401.01313",
@@ -2605,17 +2495,10 @@
        "source": "search"
       },
       {
-       "arxiv_id": "2402.08021",
-       "title": "Careless Whisper: Speech-to-Text Hallucination Harms",
+       "arxiv_id": "2401.03205",
+       "title": "The Dawn After the Dark: An Empirical Study on Factuality Hallucination in Large Language Models",
        "year": 2024,
-       "abs_url": "https://arxiv.org/abs/2402.08021",
-       "source": "search"
-      },
-      {
-       "arxiv_id": "2602.23452",
-       "title": "CiteAudit: You Cited It, But Did You Read It? A Benchmark for Verifying Scientific References in the LLM Era",
-       "year": 2026,
-       "abs_url": "https://arxiv.org/abs/2602.23452",
+       "abs_url": "https://arxiv.org/abs/2401.03205",
        "source": "search"
       },
       {
@@ -2626,11 +2509,11 @@
        "source": "search"
       },
       {
-       "arxiv_id": "2411.16489",
-       "title": "O1 Replication Journey - Part 2: Surpassing O1-preview through Simple Distillation, Big Progress or Bitter Lesson?",
+       "arxiv_id": "2402.08021",
+       "title": "Careless Whisper: Speech-to-Text Hallucination Harms",
        "year": 2024,
-       "abs_url": "https://arxiv.org/abs/2411.16489",
-       "source": "graph"
+       "abs_url": "https://arxiv.org/abs/2402.08021",
+       "source": "search"
       }
      ]
     },
@@ -2646,11 +2529,11 @@
         "year": 2023
        },
        {
-        "id": "paper:2605.07723",
+        "id": "paper:2411.16489",
         "type": "Paper",
-        "label": "LLM hallucinations in the wild: Large-scale evidence from non-existent citations",
-        "arxiv_id": "2605.07723",
-        "year": 2026
+        "label": "O1 Replication Journey - Part 2: Surpassing O1-preview through Simple Distillation, Big Progress or Bitter Lesson?",
+        "arxiv_id": "2411.16489",
+        "year": 2024
        },
        {
         "id": "paper:2401.01313",
@@ -2667,18 +2550,11 @@
         "year": 2024
        },
        {
-        "id": "paper:2402.08021",
+        "id": "paper:2401.03205",
         "type": "Paper",
-        "label": "Careless Whisper: Speech-to-Text Hallucination Harms",
-        "arxiv_id": "2402.08021",
+        "label": "The Dawn After the Dark: An Empirical Study on Factuality Hallucination in Large Language Models",
+        "arxiv_id": "2401.03205",
         "year": 2024
-       },
-       {
-        "id": "paper:2602.23452",
-        "type": "Paper",
-        "label": "CiteAudit: You Cited It, But Did You Read It? A Benchmark for Verifying Scientific References in the LLM Era",
-        "arxiv_id": "2602.23452",
-        "year": 2026
        },
        {
         "id": "paper:2401.11817",
@@ -2688,11 +2564,21 @@
         "year": 2024
        },
        {
-        "id": "paper:2411.16489",
+        "id": "paper:2402.08021",
         "type": "Paper",
-        "label": "O1 Replication Journey - Part 2: Surpassing O1-preview through Simple Distillation, Big Progress or Bitter Lesson?",
-        "arxiv_id": "2411.16489",
+        "label": "Careless Whisper: Speech-to-Text Hallucination Harms",
+        "arxiv_id": "2402.08021",
         "year": 2024
+       },
+       {
+        "id": "dataset:Natural Questions",
+        "type": "Dataset",
+        "label": "Natural Questions"
+       },
+       {
+        "id": "dataset:MMLU",
+        "type": "Dataset",
+        "label": "MMLU"
        },
        {
         "id": "method:SFT",
@@ -2710,34 +2596,9 @@
         "label": "AIME"
        },
        {
-        "id": "dataset:PubMed Central",
+        "id": "dataset:HaluEval 2.0",
         "type": "Dataset",
-        "label": "PubMed Central"
-       },
-       {
-        "id": "dataset:bioRxiv",
-        "type": "Dataset",
-        "label": "bioRxiv"
-       },
-       {
-        "id": "dataset:arXiv",
-        "type": "Dataset",
-        "label": "arXiv"
-       },
-       {
-        "id": "dataset:SSRN",
-        "type": "Dataset",
-        "label": "SSRN"
-       },
-       {
-        "id": "dataset:MMLU",
-        "type": "Dataset",
-        "label": "MMLU"
-       },
-       {
-        "id": "dataset:Natural Questions",
-        "type": "Dataset",
-        "label": "Natural Questions"
+        "label": "HaluEval 2.0"
        },
        {
         "id": "method:formal world framework",
@@ -2748,44 +2609,19 @@
         "id": "dataset:Open AI\u2019s Whisper",
         "type": "Dataset",
         "label": "Open AI\u2019s Whisper"
-       },
-       {
-        "id": "method:metadata extraction",
-        "type": "Method",
-        "label": "metadata extraction"
-       },
-       {
-        "id": "method:CiteAudit",
-        "type": "Method",
-        "label": "CiteAudit"
-       },
-       {
-        "id": "method:memory lookup",
-        "type": "Method",
-        "label": "memory lookup"
-       },
-       {
-        "id": "method:multi-agent verification pipeline",
-        "type": "Method",
-        "label": "multi-agent verification pipeline"
-       },
-       {
-        "id": "dataset:CiteAudit",
-        "type": "Dataset",
-        "label": "CiteAudit"
-       },
-       {
-        "id": "method:web-based retrieval",
-        "type": "Method",
-        "label": "web-based retrieval"
-       },
-       {
-        "id": "method:final judgment",
-        "type": "Method",
-        "label": "final judgment"
        }
       ],
       "links": [
+       {
+        "source": "paper:2302.04023",
+        "target": "dataset:Natural Questions",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2302.04023",
+        "target": "dataset:MMLU",
+        "type": "EVALUATES_ON"
+       },
        {
         "source": "paper:2411.16489",
         "target": "method:SFT",
@@ -2802,33 +2638,8 @@
         "type": "EVALUATES_ON"
        },
        {
-        "source": "paper:2605.07723",
-        "target": "dataset:PubMed Central",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2605.07723",
-        "target": "dataset:bioRxiv",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2605.07723",
-        "target": "dataset:arXiv",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2605.07723",
-        "target": "dataset:SSRN",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2302.04023",
-        "target": "dataset:MMLU",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2302.04023",
-        "target": "dataset:Natural Questions",
+        "source": "paper:2401.03205",
+        "target": "dataset:HaluEval 2.0",
         "type": "EVALUATES_ON"
        },
        {
@@ -2842,53 +2653,13 @@
         "type": "EVALUATES_ON"
        },
        {
-        "source": "paper:2602.23452",
-        "target": "method:metadata extraction",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2602.23452",
-        "target": "method:CiteAudit",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2602.23452",
-        "target": "method:memory lookup",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2602.23452",
-        "target": "method:multi-agent verification pipeline",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2602.23452",
-        "target": "dataset:CiteAudit",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2602.23452",
-        "target": "method:web-based retrieval",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2602.23452",
-        "target": "method:final judgment",
-        "type": "PROPOSES"
+        "source": "paper:2401.01301",
+        "target": "paper:2401.01313",
+        "type": "CITES"
        },
        {
         "source": "paper:2401.01301",
         "target": "paper:2401.11817",
-        "type": "CITES"
-       },
-       {
-        "source": "paper:2602.23452",
-        "target": "paper:2401.01313",
-        "type": "CITES"
-       },
-       {
-        "source": "paper:2401.01301",
-        "target": "paper:2401.01313",
         "type": "CITES"
        }
       ]
@@ -2903,14 +2674,14 @@
      "event": "step",
      "data": {
       "node": "plan",
-      "message": "Planned: lookup question; entities: HyDE, zero-shot dense retrieval"
+      "message": "Planned: lookup question; entities: HyDE"
      }
     },
     {
      "event": "step",
      "data": {
       "node": "search",
-      "message": "Searched 'HyDE zero-shot dense retrieval improvement': 16 papers"
+      "message": "Searched 'HyDE hypothetical document embeddings zero-shot dense retrieval': 20 papers"
      }
     },
     {
@@ -2937,7 +2708,7 @@
     {
      "event": "answer",
      "data": {
-      "text": "HyDE improves zero-shot dense retrieval by introducing a hypothetical document generation step. Given a query, HyDE prompts an instruction-following language model (e.g., InstructGPT) to generate a hypothetical document that captures relevance patterns, even though it is \"fake\" and may contain hallucinations [2212.10496]. This hypothetical document is then encoded by an unsupervised contrastive encoder (e.g., Contriever), which learns to represent relevance without requiring labeled data. By using the language model\u2019s ability to generate plausible, contextually relevant content, HyDE effectively simulates relevance signals in a zero-shot setting, enabling the dense retriever to produce meaningful results without any labeled training data. This approach bypasses the need for relevance labels, making it suitable for fully zero-shot scenarios. The method leverages the language model\u2019s instruction-following capabilities to bridge the gap between query semantics and document relevance, thus enhancing retrieval performance in the absence of domain-specific supervision [2212.10496]."
+      "text": "HyDE (Hypothetical Document Embeddings) tackles the core difficulty of zero\u2011shot dense retrieval: the model has never seen any relevance signal for the target domain.  \n- **Pivot through generation** \u2013 For each query, HyDE first prompts a large language model to write a *hypothetical* document that would answer the query. This synthetic text is treated as a \u201cpseudo\u2011relevant\u201d passage.  \n- **Encode the hypothesis** \u2013 The generated document is then fed to the dense retriever\u2019s document encoder, producing an embedding that reflects the semantics the model believes are relevant to the query. The query itself is still encoded by the query encoder.  \n- **Better relevance alignment** \u2013 Because the dense retriever now compares the query embedding with an embedding of a text that explicitly contains the answer, the similarity score more accurately reflects true relevance, even though no real labeled pairs exist.  \n- **Empirical gains** \u2013 Experiments show that HyDE\u2011augmented retrieval markedly improves precision and recall over plain zero\u2011shot dense models and even surpasses traditional sparse baselines like BM25 in several benchmarks.  \n\nIn short, HyDE converts a pure zero\u2011shot retrieval problem into a \u201cquery\u2011to\u2011hypothetical\u2011document\u201d matching task, providing the dense retriever with a high\u2011quality, model\u2011generated relevance signal without any human labels. [2212.10496]"
      }
     },
     {
@@ -2987,14 +2758,14 @@
      "event": "step",
      "data": {
       "node": "plan",
-      "message": "Planned: recent question"
+      "message": "Planned: recent question; entities: agent memory"
      }
     },
     {
      "event": "step",
      "data": {
       "node": "search",
-      "message": "Searched 'agent memory recent': 24 papers"
+      "message": "Searched 'agent memory llm agents': 24 papers"
      }
     },
     {
@@ -3015,20 +2786,20 @@
      "event": "step",
      "data": {
       "node": "answer",
-      "message": "Wrote the answer with 10 verified citations"
+      "message": "Wrote the answer with 11 verified citations"
      }
     },
     {
      "event": "step",
      "data": {
       "node": "subgraph",
-      "message": "Built a graph of 20 nodes and 17 links"
+      "message": "Built a graph of 22 nodes and 19 links"
      }
     },
     {
      "event": "answer",
      "data": {
-      "text": "The latest papers on agent memory (2025\u20132026) highlight evolving research directions in memory design, evaluation, and security. Key works include:\n\n- [2611.05791] applies FlyHash\u2014a biological hashing mechanism\u2014to LLM agent memory, improving retrieval efficiency and neighbor preservation [2611.05791].  \n- [2610.07309] introduces a retrieval-admissibility framework to detect inadmissible memory access, ensuring compliance with policy and lifecycle constraints [2610.07309].  \n- [2607.13157] proposes Oracle Agent Memory as a database-native substrate for long-horizon agents, emphasizing lifecycle governance and state retention [2607.13157].  \n- [2606.24775] critiques current evaluation practices, calling for system-level analysis of memory costs, architecture, and robustness [2606.24775].  \n- [2605.27825] presents MRMMIA, a membership inference attack targeting chat agent memory, revealing privacy risks [2605.27825].  \n- [2605.18421] introduces EvoMemBench, a self-evolving benchmark assessing memory across scope and content dimensions [2605.18421].  \n- [2505.16067] empirically shows LLM agents exhibit experience-following behavior via memory addition/deletion [2505.16067].  \n- [2503.03704] proposes MINJA, a memory injection attack via query-only interactions [2503.03704].  \n- [2502.12110] introduces A-MEM, an agentic memory system using Zettelkasten principles for dynamic knowledge organization [2502.12110].  \n- [2603.18743] develops Memento-Skills, an agent that designs and improves other agents using structured, evolving memory [2603.18743].  \n\nThese works collectively advance agent memory from simple retrieval to dynamic, secure, and self-evolving systems."
+      "text": "Here are the latest papers on agent memory, sorted by recency:\n\n*   **FlyHash for LLM Agent Memory** (2026): Validates a new application using sparse random projection and winner-take-all competition, inspired by fruit fly olfactory circuits, as an alternative to dense vector embeddings [2611.05791].\n*   **Autoreflection** (2026): Argues that agentic frameworks externalizing memory into editable files create a capacity for \"autoreflection,\" where agents observe and reason about their own operating conditions [2608.03800].\n*   **Securing LLM-Agent Long-Term Memory** (2026): Addresses memory poisoning vulnerabilities by proposing non-malleable, origin-bound authority with machine-checked guarantees to prevent adversaries from steering future actions [2606.24322].\n*   **Are We Ready For An Agent-Native Memory System?** (2026): Critiques current evaluations that rely on end-to-end task metrics, arguing for better assessment of the underlying data management systems for storage, retrieval, and lifecycle governance [2606.24775].\n*   **EvoMemBench** (2026): Introduces a benchmark for evaluating agent memory from a self-evolving perspective, addressing the lack of systematic assessment for memory mechanisms [2605.18421].\n*   **Memory in the Age of AI Agents** (2025): A survey noting that the field is fragmented due to differing motivations, implementations, and loosely defined terminologies [2512.13564].\n*   **Evaluating Memory in LLM Agents** (2025): Identifies key memory components based on cognitive science theories to evaluate how agents memorize, update, and retrieve long-term information [2507.05257].\n*   **How Memory Management Impacts LLM Agents** (2025): An empirical study on how memory addition and deletion operations affect long-term agent performance and experience-following behavior [2505.16067].\n*   **Memory Injection Attacks (MINJA)** (2025): Proposes an attack where adversaries compromise memory banks via query-only interaction, causing harmful outputs without direct modification access [2503.03704].\n*   **A-MEM: Agentic Memory** (2025): Proposes a memory system with sophisticated organization and adaptable operations to overcome the limitations of fixed structures in current frameworks [2502.12110].\n*   **Unveiling Privacy Risks (MEXTRA)** (2025): Investigates black-box attacks that extract private user-agent interactions stored in the memory module [2502.13172]."
      }
     },
     {
@@ -3042,17 +2813,17 @@
        "source": "live"
       },
       {
-       "arxiv_id": "2610.07309",
-       "title": "The Right Memory in the Wrong Context: Verifying Retrieval Admissibility in Long-Term Agent Memory",
+       "arxiv_id": "2608.03800",
+       "title": "Autoreflection: How Agentic Strange Loops Turn Human Culture into AI Infrastructure",
        "year": 2026,
-       "abs_url": "https://arxiv.org/abs/2610.07309",
+       "abs_url": "https://arxiv.org/abs/2608.03800",
        "source": "live"
       },
       {
-       "arxiv_id": "2607.13157",
-       "title": "Oracle Agent Memory as an Enterprise Memory Substrate for Long-Horizon AI Agents",
+       "arxiv_id": "2606.24322",
+       "title": "Securing LLM-Agent Long-Term Memory Against Poisoning: Non-Malleable, Origin-Bound Authority with Machine-Checked Guarantees",
        "year": 2026,
-       "abs_url": "https://arxiv.org/abs/2607.13157",
+       "abs_url": "https://arxiv.org/abs/2606.24322",
        "source": "live"
       },
       {
@@ -3063,17 +2834,24 @@
        "source": "live"
       },
       {
-       "arxiv_id": "2605.27825",
-       "title": "MRMMIA: Membership Inference Attacks on Memory in Chat Agents",
-       "year": 2026,
-       "abs_url": "https://arxiv.org/abs/2605.27825",
-       "source": "live"
-      },
-      {
        "arxiv_id": "2605.18421",
        "title": "EvoMemBench: Benchmarking Agent Memory from a Self-Evolving Perspective",
        "year": 2026,
        "abs_url": "https://arxiv.org/abs/2605.18421",
+       "source": "search"
+      },
+      {
+       "arxiv_id": "2512.13564",
+       "title": "Memory in the Age of AI Agents",
+       "year": 2025,
+       "abs_url": "https://arxiv.org/abs/2512.13564",
+       "source": "search"
+      },
+      {
+       "arxiv_id": "2507.05257",
+       "title": "Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions",
+       "year": 2025,
+       "abs_url": "https://arxiv.org/abs/2507.05257",
        "source": "search"
       },
       {
@@ -3098,10 +2876,10 @@
        "source": "search"
       },
       {
-       "arxiv_id": "2603.18743",
-       "title": "Memento-Skills: Let Agents Design Agents",
-       "year": 2026,
-       "abs_url": "https://arxiv.org/abs/2603.18743",
+       "arxiv_id": "2502.13172",
+       "title": "Unveiling Privacy Risks in LLM Agent Memory",
+       "year": 2025,
+       "abs_url": "https://arxiv.org/abs/2502.13172",
        "source": "search"
       }
      ]
@@ -3116,6 +2894,20 @@
         "label": "EvoMemBench: Benchmarking Agent Memory from a Self-Evolving Perspective",
         "arxiv_id": "2605.18421",
         "year": 2026
+       },
+       {
+        "id": "paper:2512.13564",
+        "type": "Paper",
+        "label": "Memory in the Age of AI Agents",
+        "arxiv_id": "2512.13564",
+        "year": 2025
+       },
+       {
+        "id": "paper:2507.05257",
+        "type": "Paper",
+        "label": "Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions",
+        "arxiv_id": "2507.05257",
+        "year": 2025
        },
        {
         "id": "paper:2505.16067",
@@ -3139,76 +2931,11 @@
         "year": 2025
        },
        {
-        "id": "paper:2603.18743",
+        "id": "paper:2502.13172",
         "type": "Paper",
-        "label": "Memento-Skills: Let Agents Design Agents",
-        "arxiv_id": "2603.18743",
-        "year": 2026
-       },
-       {
-        "id": "method:regulating experience quality within the memory bank",
-        "type": "Method",
-        "label": "regulating experience quality within the memory bank"
-       },
-       {
-        "id": "method:stateful prompts",
-        "type": "Method",
-        "label": "stateful prompts"
-       },
-       {
-        "id": "dataset:Humanity's Last Exam",
-        "type": "Dataset",
-        "label": "Humanity's Last Exam"
-       },
-       {
-        "id": "method:SkillRouter",
-        "type": "Method",
-        "label": "SkillRouter"
-       },
-       {
-        "id": "method:Read--Write Reflective Learning",
-        "type": "Method",
-        "label": "Read--Write Reflective Learning"
-       },
-       {
-        "id": "method:continual learning via externalised skills",
-        "type": "Method",
-        "label": "continual learning via externalised skills"
-       },
-       {
-        "id": "method:Memento-Skills",
-        "type": "Method",
-        "label": "Memento-Skills"
-       },
-       {
-        "id": "dataset:General AI Assistants",
-        "type": "Dataset",
-        "label": "General AI Assistants"
-       },
-       {
-        "id": "method:agentic memory system",
-        "type": "Method",
-        "label": "agentic memory system"
-       },
-       {
-        "id": "method:memory evolution",
-        "type": "Method",
-        "label": "memory evolution"
-       },
-       {
-        "id": "method:dynamic indexing and linking",
-        "type": "Method",
-        "label": "dynamic indexing and linking"
-       },
-       {
-        "id": "method:Zettelkasten-inspired memory organization",
-        "type": "Method",
-        "label": "Zettelkasten-inspired memory organization"
-       },
-       {
-        "id": "dataset:EvoMemBench",
-        "type": "Dataset",
-        "label": "EvoMemBench"
+        "label": "Unveiling Privacy Risks in LLM Agent Memory",
+        "arxiv_id": "2502.13172",
+        "year": 2025
        },
        {
         "id": "method:EvoMemBench",
@@ -3216,60 +2943,130 @@
         "label": "EvoMemBench"
        },
        {
+        "id": "dataset:EvoMemBench",
+        "type": "Dataset",
+        "label": "EvoMemBench"
+       },
+       {
+        "id": "method:memory automation",
+        "type": "Method",
+        "label": "memory automation"
+       },
+       {
+        "id": "method:reinforcement learning integration",
+        "type": "Method",
+        "label": "reinforcement learning integration"
+       },
+       {
+        "id": "method:multimodal memory",
+        "type": "Method",
+        "label": "multimodal memory"
+       },
+       {
+        "id": "method:multi-agent memory",
+        "type": "Method",
+        "label": "multi-agent memory"
+       },
+       {
+        "id": "method:MemoryAgentBench",
+        "type": "Method",
+        "label": "MemoryAgentBench"
+       },
+       {
+        "id": "dataset:MemoryAgentBench",
+        "type": "Dataset",
+        "label": "MemoryAgentBench"
+       },
+       {
+        "id": "method:regulating experience quality within the memory bank",
+        "type": "Method",
+        "label": "regulating experience quality within the memory bank"
+       },
+       {
         "id": "method:MINJA",
         "type": "Method",
         "label": "MINJA"
+       },
+       {
+        "id": "method:agentic memory system",
+        "type": "Method",
+        "label": "agentic memory system"
+       },
+       {
+        "id": "method:dynamic indexing and linking",
+        "type": "Method",
+        "label": "dynamic indexing and linking"
+       },
+       {
+        "id": "method:memory evolution",
+        "type": "Method",
+        "label": "memory evolution"
+       },
+       {
+        "id": "method:Zettelkasten-inspired memory organization",
+        "type": "Method",
+        "label": "Zettelkasten-inspired memory organization"
+       },
+       {
+        "id": "method:MEXTRA",
+        "type": "Method",
+        "label": "MEXTRA"
        }
       ],
       "links": [
+       {
+        "source": "paper:2605.18421",
+        "target": "method:EvoMemBench",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2605.18421",
+        "target": "dataset:EvoMemBench",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2512.13564",
+        "target": "method:memory automation",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2512.13564",
+        "target": "method:reinforcement learning integration",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2512.13564",
+        "target": "method:multimodal memory",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2512.13564",
+        "target": "method:multi-agent memory",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2507.05257",
+        "target": "method:MemoryAgentBench",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2507.05257",
+        "target": "dataset:MemoryAgentBench",
+        "type": "EVALUATES_ON"
+       },
        {
         "source": "paper:2505.16067",
         "target": "method:regulating experience quality within the memory bank",
         "type": "PROPOSES"
        },
        {
-        "source": "paper:2603.18743",
-        "target": "method:stateful prompts",
+        "source": "paper:2503.03704",
+        "target": "method:MINJA",
         "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2603.18743",
-        "target": "dataset:Humanity's Last Exam",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2603.18743",
-        "target": "method:SkillRouter",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2603.18743",
-        "target": "method:Read--Write Reflective Learning",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2603.18743",
-        "target": "method:continual learning via externalised skills",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2603.18743",
-        "target": "method:Memento-Skills",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2603.18743",
-        "target": "dataset:General AI Assistants",
-        "type": "EVALUATES_ON"
        },
        {
         "source": "paper:2502.12110",
         "target": "method:agentic memory system",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2502.12110",
-        "target": "method:memory evolution",
         "type": "PROPOSES"
        },
        {
@@ -3279,31 +3076,36 @@
        },
        {
         "source": "paper:2502.12110",
+        "target": "method:memory evolution",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2502.12110",
         "target": "method:Zettelkasten-inspired memory organization",
         "type": "PROPOSES"
        },
        {
-        "source": "paper:2605.18421",
-        "target": "dataset:EvoMemBench",
-        "type": "EVALUATES_ON"
-       },
-       {
-        "source": "paper:2605.18421",
-        "target": "method:EvoMemBench",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2503.03704",
-        "target": "method:MINJA",
+        "source": "paper:2502.13172",
+        "target": "method:MEXTRA",
         "type": "PROPOSES"
        },
        {
         "source": "paper:2605.18421",
-        "target": "paper:2502.12110",
+        "target": "paper:2507.05257",
         "type": "CITES"
        },
        {
         "source": "paper:2505.16067",
+        "target": "paper:2502.12110",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2507.05257",
+        "target": "paper:2502.12110",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2605.18421",
         "target": "paper:2502.12110",
         "type": "CITES"
        }
@@ -3333,7 +3135,7 @@
      "event": "step",
      "data": {
       "node": "search",
-      "message": "Searched 'ReAct Reflexion comparison': 16 papers"
+      "message": "Searched 'ReAct Reflexion reasoning agents': 16 papers"
      }
     },
     {
@@ -3360,7 +3162,7 @@
     {
      "event": "answer",
      "data": {
-      "text": "**Comparison of ReAct and Reflexion**\n\n- **ReAct** [2210.03629] synergizes reasoning and acting in LLMs via interleaved reasoning traces and actions, improving fact verification and interactive decision-making on tasks like Fever, WebShop, and ALFWorld. It builds on chain-of-thought reasoning and is used in downstream agent systems.\n\n- **Reflexion** [2303.11366] uses verbal reinforcement learning to enable language agents to learn from trial-and-error via linguistic feedback, focusing on language reasoning and coding tasks in HumanEval. It does not rely on model fine-tuning, making it efficient for sequential decision-making.\n\n| Method | Paper | Core idea | Evaluated on | Notes |\n|--------|-------|----------|-------------|-------|\n| ReAct | [2210.03629] | Interleaved reasoning and acting; reasoning traces guide action plans | Fever, WebShop, ALFWorld, HotpotQA | Tasks: fact verification, QA, interactive decision making; improves chain-of-thought reasoning |\n| Reflexion | [2303.11366] | Verbal reinforcement learning via reflective text in episodic memory | HumanEval | Tasks: language reasoning, coding; learns from feedback without model fine-tuning |\n\n*Note: No direct comparison of performance or design in the sources; evaluation domains differ significantly.*"
+      "text": "**Summary**\n\nReAct (2022) introduces an interleaved prompting scheme where a language model simultaneously produces reasoning traces and environment\u2011specific actions, extending chain\u2011of\u2011thought reasoning to interactive decision making [2210.03629]. It is evaluated on a mix of knowledge\u2011heavy QA (HotpotQA, Fever) and embodied tasks (ALFWorld, WebShop) and has been adopted by at least one subsequent paper [2210.03629].\n\nReflexion (2023) frames language agents as learners that receive verbal feedback after each trial, enabling rapid reinforcement without costly fine\u2011tuning. It builds on the capabilities of GPT\u20114 and is tested on the HumanEval coding benchmark, targeting sequential decision\u2011making, code generation, and language reasoning [2303.11366].\n\n| Method | Paper | Core idea | Evaluated on | Notes |\n|--------|-------|-----------|--------------|-------|\n| ReAct | **ReAct: Synergizing Reasoning and Acting in Language Models** [2210.03629] | Interleaved generation of reasoning steps and action commands; merges chain\u2011of\u2011thought with actuation. | HotpotQA, Fever, ALFWorld, WebShop (QA, fact\u2011verification, interactive decision\u2011making). | Improves over pure chain\u2011of\u2011thought; cited by 1 other corpus paper. |\n| Reflexion | **Reflexion: language agents with verbal reinforcement learning** [2303.11366] | Verbal reinforcement loop where the agent reflects on past attempts and updates its policy without gradient\u2011based RL. | HumanEval (coding); tasks include sequential decision\u2011making, coding, language reasoning. | Claims improvement over GPT\u20114; no downstream citations yet. |\n\n**Key differences**\n\n- **Interaction style**: ReAct couples reasoning and acting in a single prompt; Reflexion adds a post\u2011hoc reflection step that treats feedback as a verbal signal for policy improvement.  \n- **Learning mechanism**: ReAct relies on prompt design alone; Reflexion uses a reinforcement\u2011learning\u2011inspired loop that updates behavior across episodes.  \n- **Domain focus**: ReAct targets both knowledge QA and embodied environments; Reflexion is oriented toward code generation and sequential tasks.  \n- **Empirical scope**: ReAct is benchmarked on four diverse tasks; Reflexion is evaluated on a single coding benchmark.  \n\nBoth frameworks aim to make LLMs more agentic, but ReAct emphasizes simultaneous reasoning\u2011action generation, whereas Reflexion emphasizes iterative self\u2011improvement via verbal feedback."
      }
     },
     {
@@ -3406,14 +3208,14 @@
         "label": "ReAct"
        },
        {
+        "id": "dataset:HotpotQA",
+        "type": "Dataset",
+        "label": "HotpotQA"
+       },
+       {
         "id": "dataset:Fever",
         "type": "Dataset",
         "label": "Fever"
-       },
-       {
-        "id": "dataset:WebShop",
-        "type": "Dataset",
-        "label": "WebShop"
        },
        {
         "id": "dataset:ALFWorld",
@@ -3421,9 +3223,9 @@
         "label": "ALFWorld"
        },
        {
-        "id": "dataset:HotpotQA",
+        "id": "dataset:WebShop",
         "type": "Dataset",
-        "label": "HotpotQA"
+        "label": "WebShop"
        },
        {
         "id": "method:Reflexion",
@@ -3444,12 +3246,12 @@
        },
        {
         "source": "paper:2210.03629",
-        "target": "dataset:Fever",
+        "target": "dataset:HotpotQA",
         "type": "EVALUATES_ON"
        },
        {
         "source": "paper:2210.03629",
-        "target": "dataset:WebShop",
+        "target": "dataset:Fever",
         "type": "EVALUATES_ON"
        },
        {
@@ -3459,7 +3261,7 @@
        },
        {
         "source": "paper:2210.03629",
-        "target": "dataset:HotpotQA",
+        "target": "dataset:WebShop",
         "type": "EVALUATES_ON"
        },
        {
@@ -3496,7 +3298,7 @@
      "event": "step",
      "data": {
       "node": "graph",
-      "message": "Knowledge graph: ran a generated read-only Cypher query (26 facts)"
+      "message": "Knowledge graph: ran a generated read-only Cypher query (11 facts)"
      }
     },
     {
@@ -3523,7 +3325,7 @@
     {
      "event": "answer",
      "data": {
-      "text": "The authors who wrote the most papers in the corpus are:\n\n- S. Levine with 97 papers.\n- Y. Chen with 92 papers.\n- X. Chen with 73 papers.\n- H. Chen with 72 papers.\n- D. Brown with 71 papers.\n\nThese authors have the highest paper counts in the dataset. The data shows that S. Levine and Y. Chen are the top two contributors, each with over 90 papers. The remaining authors have fewer publications, with the next highest counts at 60 papers or less.\n\nNote: All entries in the knowledge graph are attributed to the same arXiv ID, which may indicate a single corpus or dataset. However, no individual paper or author is cited with a different arXiv ID, so the source of the data is not fully specified. This limits the ability to verify or cross-reference the counts independently."
+      "text": "The knowledge\u2011graph data shows the top authors by number of papers in the corpus:\n\n- **S.\u202fLevine** \u2013 97 papers  \n- **Y.\u202fChen** \u2013 92 papers  \n- **X.\u202fChen** \u2013 73 papers  \n- **H.\u202fChen** \u2013 72 papers  \n- **D.\u202fBrown** \u2013 71 papers  \n- **M.\u202fEvans** \u2013 68 papers (tied)  \n- **N.\u202fCornish** \u2013 68 papers (tied)  \n- **A.\u202fBuonanno** \u2013 66 papers  \n- **A.\u202fBrooks** \u2013 64 papers (tied)  \n- **G.\u202fBruno** \u2013 64 papers (tied)\n\nThese counts come directly from the graph query results.  \n\n*Note: The provided sources do not include arXiv IDs for the papers, so citations in the required format cannot be supplied.*"
      }
     },
     {
@@ -3553,7 +3355,7 @@
      "event": "step",
      "data": {
       "node": "search",
-      "message": "Searched 'physics-informed neural networks how work': 20 papers"
+      "message": "Searched 'physics-informed neural networks PINN how they work': 20 papers"
      }
     },
     {
@@ -3567,20 +3369,20 @@
      "event": "step",
      "data": {
       "node": "answer",
-      "message": "Wrote the answer with 9 verified citations"
+      "message": "Wrote the answer with 10 verified citations"
      }
     },
     {
      "event": "step",
      "data": {
       "node": "subgraph",
-      "message": "Built a graph of 24 nodes and 21 links"
+      "message": "Built a graph of 29 nodes and 31 links"
      }
     },
     {
      "event": "answer",
      "data": {
-      "text": "Physics-Informed Neural Networks (PINNs) are neural networks trained to solve partial differential equations (PDEs) by embedding physical laws directly into the loss function. They minimize both the discrepancy between predicted outputs and observed data and the residual of the governing PDEs, ensuring solutions satisfy physical constraints [1711.10561]. PINNs operate as data-efficient universal function approximators that naturally encode known physical laws, such as conservation laws or symmetries, during training [2001.04536].\n\nPINNs are used to solve PDEs, fractional equations, integral-differential equations, and stochastic PDEs, offering an alternative to traditional numerical methods like the finite element method [2201.05624] [2310.10776]. They require less training data and simpler architectures while achieving high accuracy, especially in domains like power systems and building thermal modeling [1911.03737] [2111.12066].\n\nHowever, PINNs may suffer from model misspecification\u2014incorrectly encoding physical laws\u2014leading to poor predictions in complex systems [2310.10776]. Recent advances include KKT-hPINN, which enforces hard linear constraints via projection, and PPINN, which decomposes long-time PDE problems into short-time subproblems to reduce computational cost [2402.07251] [1909.10145].\n\nA comprehensive numerical analysis of PINNs has been provided, covering approximation, generalization, and training errors [2402.10926]."
+      "text": "**Physics\u2011informed neural networks (PINNs)** are deep networks that are trained not only on data but also on the governing physical equations of the problem.\n\n* **Network as a trial solution** \u2013 A neural network\u202f\\(u_{\\theta}(x,t,\\dots )\\) with parameters\u202f\\(\\theta\\) is taken to represent the unknown field (e.g., temperature, displacement). The network can be evaluated at any point in the domain. [1711.10561]\n\n* **Embedding the PDE** \u2013 Using automatic differentiation the residual of the governing PDE (or ODE, integral\u2011differential equation, etc.) is computed directly from the network output:  \n  \\(\\mathcal{R}_{\\theta}(x)=\\mathcal{L}[u_{\\theta}](x)-f(x)\\).  \n  This residual is added to the training objective as a **soft penalty** (or enforced as a hard constraint). [2001.04536] [2402.07251]\n\n* **Loss composition** \u2013 The total loss typically combines  \n  1. **Data loss** (mismatch to measured values),  \n  2. **Physics loss** (PDE residual at collocation points),  \n  3. **Boundary/initial condition loss** (or hard equality constraints).  \n  This multi\u2011task formulation forces the network to honor both observations and the underlying physics. [2201.05624] [2011.04520]\n\n* **Training** \u2013 Standard stochastic gradient descent (or variants) minimizes the loss; the gradients flow through the PDE residual thanks to automatic differentiation. After convergence, the trained network provides a continuous, mesh\u2011free surrogate for the solution and can be queried at arbitrary points. [2402.10926] [2302.04107]\n\n* **Applications** \u2013 Forward simulation, inverse parameter identification, control\u2011oriented modeling, and surrogate modeling for stiff or complex\u2011geometry problems. [2111.12066] [2110.07374] [1911.03737]\n\nIn short, PINNs turn the physical law into an additional regularizer on the neural\u2011network loss, allowing the model to learn solutions that satisfy data **and** the governing equations simultaneously."
      }
     },
     {
@@ -3601,24 +3403,38 @@
        "source": "search"
       },
       {
+       "arxiv_id": "2402.07251",
+       "title": "Physics-Informed Neural Networks with Hard Linear Equality Constraints",
+       "year": 2024,
+       "abs_url": "https://arxiv.org/abs/2402.07251",
+       "source": "search"
+      },
+      {
        "arxiv_id": "2201.05624",
        "title": "Scientific Machine Learning Through Physics\u2013Informed Neural Networks: Where we are and What\u2019s Next",
        "year": 2022,
        "abs_url": "https://arxiv.org/abs/2201.05624",
-       "source": "entity"
-      },
-      {
-       "arxiv_id": "2310.10776",
-       "title": "Correcting model misspecification in physics-informed neural networks (PINNs)",
-       "year": 2023,
-       "abs_url": "https://arxiv.org/abs/2310.10776",
        "source": "search"
       },
       {
-       "arxiv_id": "1911.03737",
-       "title": "Physics-Informed Neural Networks for Power Systems",
-       "year": 2019,
-       "abs_url": "https://arxiv.org/abs/1911.03737",
+       "arxiv_id": "2011.04520",
+       "title": "Stiff-PINN: Physics-Informed Neural Network for Stiff Chemical Kinetics",
+       "year": 2020,
+       "abs_url": "https://arxiv.org/abs/2011.04520",
+       "source": "search"
+      },
+      {
+       "arxiv_id": "2402.10926",
+       "title": "Numerical analysis of physics-informed neural networks and related models in physics-informed machine learning",
+       "year": 2024,
+       "abs_url": "https://arxiv.org/abs/2402.10926",
+       "source": "entity"
+      },
+      {
+       "arxiv_id": "2302.04107",
+       "title": "Can physics-informed neural networks beat the finite element method?",
+       "year": 2023,
+       "abs_url": "https://arxiv.org/abs/2302.04107",
        "source": "search"
       },
       {
@@ -3629,24 +3445,17 @@
        "source": "entity"
       },
       {
-       "arxiv_id": "2402.07251",
-       "title": "Physics-Informed Neural Networks with Hard Linear Equality Constraints",
-       "year": 2024,
-       "abs_url": "https://arxiv.org/abs/2402.07251",
+       "arxiv_id": "2110.07374",
+       "title": "Physics informed neural networks for continuum micromechanics",
+       "year": 2021,
+       "abs_url": "https://arxiv.org/abs/2110.07374",
        "source": "search"
       },
       {
-       "arxiv_id": "1909.10145",
-       "title": "PPINN: Parareal Physics-Informed Neural Network for time-dependent PDEs",
+       "arxiv_id": "1911.03737",
+       "title": "Physics-Informed Neural Networks for Power Systems",
        "year": 2019,
-       "abs_url": "https://arxiv.org/abs/1909.10145",
-       "source": "search"
-      },
-      {
-       "arxiv_id": "2402.10926",
-       "title": "Numerical analysis of physics-informed neural networks and related models in physics-informed machine learning",
-       "year": 2024,
-       "abs_url": "https://arxiv.org/abs/2402.10926",
+       "abs_url": "https://arxiv.org/abs/1911.03737",
        "source": "search"
       }
      ]
@@ -3670,6 +3479,13 @@
         "year": 2020
        },
        {
+        "id": "paper:2402.07251",
+        "type": "Paper",
+        "label": "Physics-Informed Neural Networks with Hard Linear Equality Constraints",
+        "arxiv_id": "2402.07251",
+        "year": 2024
+       },
+       {
         "id": "paper:2201.05624",
         "type": "Paper",
         "label": "Scientific Machine Learning Through Physics\u2013Informed Neural Networks: Where we are and What\u2019s Next",
@@ -3677,18 +3493,25 @@
         "year": 2022
        },
        {
-        "id": "paper:2310.10776",
+        "id": "paper:2011.04520",
         "type": "Paper",
-        "label": "Correcting model misspecification in physics-informed neural networks (PINNs)",
-        "arxiv_id": "2310.10776",
-        "year": 2023
+        "label": "Stiff-PINN: Physics-Informed Neural Network for Stiff Chemical Kinetics",
+        "arxiv_id": "2011.04520",
+        "year": 2020
        },
        {
-        "id": "paper:1911.03737",
+        "id": "paper:2402.10926",
         "type": "Paper",
-        "label": "Physics-Informed Neural Networks for Power Systems",
-        "arxiv_id": "1911.03737",
-        "year": 2019
+        "label": "Numerical analysis of physics-informed neural networks and related models in physics-informed machine learning",
+        "arxiv_id": "2402.10926",
+        "year": 2024
+       },
+       {
+        "id": "paper:2302.04107",
+        "type": "Paper",
+        "label": "Can physics-informed neural networks beat the finite element method?",
+        "arxiv_id": "2302.04107",
+        "year": 2023
        },
        {
         "id": "paper:2111.12066",
@@ -3698,25 +3521,38 @@
         "year": 2021
        },
        {
-        "id": "paper:2402.07251",
+        "id": "paper:2110.07374",
         "type": "Paper",
-        "label": "Physics-Informed Neural Networks with Hard Linear Equality Constraints",
-        "arxiv_id": "2402.07251",
-        "year": 2024
+        "label": "Physics informed neural networks for continuum micromechanics",
+        "arxiv_id": "2110.07374",
+        "year": 2021
        },
        {
-        "id": "paper:1909.10145",
+        "id": "paper:1911.03737",
         "type": "Paper",
-        "label": "PPINN: Parareal Physics-Informed Neural Network for time-dependent PDEs",
-        "arxiv_id": "1909.10145",
+        "label": "Physics-Informed Neural Networks for Power Systems",
+        "arxiv_id": "1911.03737",
         "year": 2019
        },
        {
-        "id": "paper:2402.10926",
-        "type": "Paper",
-        "label": "Numerical analysis of physics-informed neural networks and related models in physics-informed machine learning",
-        "arxiv_id": "2402.10926",
-        "year": 2024
+        "id": "method:PINNs",
+        "type": "Method",
+        "label": "PINNs"
+       },
+       {
+        "id": "method:learning rate annealing algorithm",
+        "type": "Method",
+        "label": "learning rate annealing algorithm"
+       },
+       {
+        "id": "method:novel neural network architecture",
+        "type": "Method",
+        "label": "novel neural network architecture"
+       },
+       {
+        "id": "method:KKT-hPINN",
+        "type": "Method",
+        "label": "KKT-hPINN"
        },
        {
         "id": "dataset:Aspen models of an extractive distillation subsystem",
@@ -3729,9 +3565,59 @@
         "label": "Aspen models of a chemical plant"
        },
        {
-        "id": "method:KKT-hPINN",
+        "id": "method:PCNN",
         "type": "Method",
-        "label": "KKT-hPINN"
+        "label": "PCNN"
+       },
+       {
+        "id": "method:variational hp-VPINN",
+        "type": "Method",
+        "label": "variational hp-VPINN"
+       },
+       {
+        "id": "method:CPINN",
+        "type": "Method",
+        "label": "CPINN"
+       },
+       {
+        "id": "method:stiff-PINN",
+        "type": "Method",
+        "label": "stiff-PINN"
+       },
+       {
+        "id": "method:unified framework for error analysis of PINNs",
+        "type": "Method",
+        "label": "unified framework for error analysis of PINNs"
+       },
+       {
+        "id": "dataset:Poisson in 1D",
+        "type": "Dataset",
+        "label": "Poisson in 1D"
+       },
+       {
+        "id": "dataset:Poisson in 2D",
+        "type": "Dataset",
+        "label": "Poisson in 2D"
+       },
+       {
+        "id": "dataset:Poisson in 3D",
+        "type": "Dataset",
+        "label": "Poisson in 3D"
+       },
+       {
+        "id": "dataset:Allen\u2013Cahn in 1D",
+        "type": "Dataset",
+        "label": "Allen\u2013Cahn in 1D"
+       },
+       {
+        "id": "dataset:semilinear Schr\u00f6d",
+        "type": "Dataset",
+        "label": "semilinear Schr\u00f6d"
+       },
+       {
+        "id": "dataset:Schr\u00f6dinger in 1D and 2D",
+        "type": "Dataset",
+        "label": "Schr\u00f6dinger in 1D and 2D"
        },
        {
         "id": "dataset:simulated data",
@@ -3742,59 +3628,29 @@
         "id": "dataset:real-world data",
         "type": "Dataset",
         "label": "real-world data"
-       },
-       {
-        "id": "method:B-PINNs",
-        "type": "Method",
-        "label": "B-PINNs"
-       },
-       {
-        "id": "method:ensemble PINNs",
-        "type": "Method",
-        "label": "ensemble PINNs"
-       },
-       {
-        "id": "method:PINNs",
-        "type": "Method",
-        "label": "PINNs"
-       },
-       {
-        "id": "method:unified framework for error analysis of PINNs",
-        "type": "Method",
-        "label": "unified framework for error analysis of PINNs"
-       },
-       {
-        "id": "method:novel neural network architecture",
-        "type": "Method",
-        "label": "novel neural network architecture"
-       },
-       {
-        "id": "method:learning rate annealing algorithm",
-        "type": "Method",
-        "label": "learning rate annealing algorithm"
-       },
-       {
-        "id": "method:PPINN",
-        "type": "Method",
-        "label": "PPINN"
-       },
-       {
-        "id": "method:CPINN",
-        "type": "Method",
-        "label": "CPINN"
-       },
-       {
-        "id": "method:variational hp-VPINN",
-        "type": "Method",
-        "label": "variational hp-VPINN"
-       },
-       {
-        "id": "method:PCNN",
-        "type": "Method",
-        "label": "PCNN"
        }
       ],
       "links": [
+       {
+        "source": "paper:1711.10561",
+        "target": "method:PINNs",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2001.04536",
+        "target": "method:learning rate annealing algorithm",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2001.04536",
+        "target": "method:novel neural network architecture",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2402.07251",
+        "target": "method:KKT-hPINN",
+        "type": "PROPOSES"
+       },
        {
         "source": "paper:2402.07251",
         "target": "dataset:Aspen models of an extractive distillation subsystem",
@@ -3806,9 +3662,64 @@
         "type": "EVALUATES_ON"
        },
        {
-        "source": "paper:2402.07251",
-        "target": "method:KKT-hPINN",
+        "source": "paper:2201.05624",
+        "target": "method:PCNN",
         "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2201.05624",
+        "target": "method:variational hp-VPINN",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2201.05624",
+        "target": "method:CPINN",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2011.04520",
+        "target": "method:stiff-PINN",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2402.10926",
+        "target": "method:unified framework for error analysis of PINNs",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2302.04107",
+        "target": "method:PINNs",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2302.04107",
+        "target": "dataset:Poisson in 1D",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2302.04107",
+        "target": "dataset:Poisson in 2D",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2302.04107",
+        "target": "dataset:Poisson in 3D",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2302.04107",
+        "target": "dataset:Allen\u2013Cahn in 1D",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2302.04107",
+        "target": "dataset:semilinear Schr\u00f6d",
+        "type": "EVALUATES_ON"
+       },
+       {
+        "source": "paper:2302.04107",
+        "target": "dataset:Schr\u00f6dinger in 1D and 2D",
+        "type": "EVALUATES_ON"
        },
        {
         "source": "paper:2111.12066",
@@ -3821,38 +3732,8 @@
         "type": "EVALUATES_ON"
        },
        {
-        "source": "paper:2310.10776",
-        "target": "method:B-PINNs",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2310.10776",
-        "target": "method:ensemble PINNs",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:1711.10561",
+        "source": "paper:2110.07374",
         "target": "method:PINNs",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2402.10926",
-        "target": "method:unified framework for error analysis of PINNs",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2001.04536",
-        "target": "method:novel neural network architecture",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2001.04536",
-        "target": "method:learning rate annealing algorithm",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:1909.10145",
-        "target": "method:PPINN",
         "type": "PROPOSES"
        },
        {
@@ -3862,27 +3743,37 @@
        },
        {
         "source": "paper:2201.05624",
-        "target": "method:CPINN",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2201.05624",
-        "target": "method:variational hp-VPINN",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2201.05624",
-        "target": "method:PCNN",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2201.05624",
         "target": "paper:1711.10561",
         "type": "CITES"
        },
        {
-        "source": "paper:2201.05624",
-        "target": "paper:1909.10145",
+        "source": "paper:2302.04107",
+        "target": "paper:1711.10561",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2011.04520",
+        "target": "paper:2001.04536",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2110.07374",
+        "target": "paper:2001.04536",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2302.04107",
+        "target": "paper:2201.05624",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2110.07374",
+        "target": "paper:2011.04520",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2110.07374",
+        "target": "paper:1911.03737",
         "type": "CITES"
        },
        {
@@ -3892,11 +3783,6 @@
        },
        {
         "source": "method:KKT-hPINN",
-        "target": "method:PINNs",
-        "type": "IMPROVES_ON"
-       },
-       {
-        "source": "method:B-PINNs",
         "target": "method:PINNs",
         "type": "IMPROVES_ON"
        }
@@ -3912,7 +3798,7 @@
      "event": "step",
      "data": {
       "node": "plan",
-      "message": "Planned: trend question"
+      "message": "Planned: trend question; entities: quantum computing"
      }
     },
     {
@@ -3926,14 +3812,7 @@
      "event": "step",
      "data": {
       "node": "search",
-      "message": "Searched 'quantum computing trending': 12 papers"
-     }
-    },
-    {
-     "event": "step",
-     "data": {
-      "node": "live",
-      "message": "Live arXiv search: 5 recent papers"
+      "message": "Searched 'trending quantum computing algorithms error correction hardware': 12 papers"
      }
     },
     {
@@ -3954,18 +3833,25 @@
      "event": "step",
      "data": {
       "node": "subgraph",
-      "message": "Built a graph of 33 nodes and 25 links"
+      "message": "Built a graph of 32 nodes and 24 links"
      }
     },
     {
      "event": "answer",
      "data": {
-      "text": "In quantum computing, quantum error correction (QEC) is trending, with its appearance rising from 9.5% to 13.6% of papers in 2024\u20132026 compared to 2021\u20132023. Lattice surgery and stabilizer codes, previously absent, now appear in 3.9% and 2.9% of recent papers, respectively, indicating growing interest in fault-tolerant architectures. Surface code usage has declined from 9.5% to 4.9%, suggesting a shift toward more efficient or alternative QEC methods. Breakout papers highlight practical implementations: surface code memories with below-threshold performance [2408.13687], fault-tolerant neutral-atom architectures [2506.20661], and manufacturable photonic platforms [2404.17570]. Scalable atomic qubit systems (6,100 qubits) [2403.12021] and distributed quantum computing via optical networks [2407.00835] are also gaining traction. Additionally, Shor\u2019s algorithm feasibility with 10,000 atomic qubits [2603.28627] signals progress toward practical applications. Variational quantum computing faces challenges from barren plateaus [2405.00781], while software tools like Qiskit [2405.08810] remain central to development. Benchmarking and application co-design are emphasized as critical for progress [2407.08828, 2511.09124].  \n [2408.13687] [2506.20661] [2404.17570] [2403.12021] [2407.00835] [2603.28627] [2405.00781] [2511.09124]"
+      "text": "**Growth of the field** \u2013 The number of quantum\u2011computing papers has risen\u202f\u2248\u202f67\u202f% in the last two years compared with the prior two\u2011year window, showing a rapid expansion of research activity [1912.07577].  \n\n**Key technical themes**  \n\n- **Quantum error correction (QEC)** \u2013 Appears in 13.6\u202f% of 2024\u20112026 papers (up from 9.5\u202f% in 2021\u20112023) and is highlighted by breakout works on sub\u2011threshold surface\u2011code memories [2408.13687] and a neutral\u2011atom fault\u2011tolerant architecture [2506.20661].  \n- **Lattice surgery and stabilizer codes** \u2013 Newly emerging, now in 3.9\u202f% and 2.9\u202f% of recent papers respectively, whereas surface\u2011code mentions have fallen to 4.9\u202f% (down from 9.5\u202f%) [1912.07577].  \n- **Variational algorithms** \u2013 Barren\u2011plateau phenomena remain a hot topic, as shown by the highly cited \u201cBarren plateaus in variational quantum computing\u201d paper [2405.00781].  \n- **Hardware platforms** \u2013 Massive atomic\u2011qubit arrays (6,100\u2011qubit tweezer system [2403.12021]), scalable neutral\u2011atom processors [2506.20661], and manufacturable silicon\u2011photonic modules [2404.17570] dominate recent breakthroughs.  \n- **Software ecosystems** \u2013 Qiskit\u2019s end\u2011to\u2011end workflow and benchmarking tools are attracting strong attention [2405.08810] [2407.08828].  \n- **Distributed quantum computing** \u2013 Demonstrations of optical\u2011network\u2011linked processors illustrate a move toward modular, networked QPUs [2407.00835].  \n- **Algorithmic milestones** \u2013 Resource\u2011efficient implementations of Shor\u2019s algorithm with only ~10\u202fk reconfigurable atomic qubits suggest practical cryptographic relevance [2603.28627].  \n\n**Overall trend** \u2013 Research is shifting from pure hardware scaling toward integrated stacks: error\u2011corrected logical qubits, modular architectures (lattice surgery, distributed networks), robust software toolchains, and algorithmic resource optimization. These combined directions signal a maturing field poised to move from prototype devices to fault\u2011tolerant, application\u2011ready quantum computers."
      }
     },
     {
      "event": "citations",
      "data": [
+      {
+       "arxiv_id": "1912.07577",
+       "title": "Quantum Computer Systems for Scientific Discovery",
+       "year": 2019,
+       "abs_url": "https://arxiv.org/abs/1912.07577",
+       "source": "search"
+      },
       {
        "arxiv_id": "2408.13687",
        "title": "Quantum error correction below the surface code threshold",
@@ -3981,10 +3867,10 @@
        "source": "graph"
       },
       {
-       "arxiv_id": "2404.17570",
-       "title": "A manufacturable platform for photonic quantum computing",
+       "arxiv_id": "2405.00781",
+       "title": "Barren plateaus in variational quantum computing",
        "year": 2024,
-       "abs_url": "https://arxiv.org/abs/2404.17570",
+       "abs_url": "https://arxiv.org/abs/2405.00781",
        "source": "graph"
       },
       {
@@ -3995,24 +3881,10 @@
        "source": "graph"
       },
       {
-       "arxiv_id": "2407.00835",
-       "title": "Distributed quantum computing across an optical network link",
+       "arxiv_id": "2404.17570",
+       "title": "A manufacturable platform for photonic quantum computing",
        "year": 2024,
-       "abs_url": "https://arxiv.org/abs/2407.00835",
-       "source": "graph"
-      },
-      {
-       "arxiv_id": "2603.28627",
-       "title": "Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits",
-       "year": 2026,
-       "abs_url": "https://arxiv.org/abs/2603.28627",
-       "source": "graph"
-      },
-      {
-       "arxiv_id": "2405.00781",
-       "title": "Barren plateaus in variational quantum computing",
-       "year": 2024,
-       "abs_url": "https://arxiv.org/abs/2405.00781",
+       "abs_url": "https://arxiv.org/abs/2404.17570",
        "source": "graph"
       },
       {
@@ -4030,11 +3902,18 @@
        "source": "search"
       },
       {
-       "arxiv_id": "2511.09124",
-       "title": "The Grand Challenge of Quantum Applications",
-       "year": 2025,
-       "abs_url": "https://arxiv.org/abs/2511.09124",
-       "source": "search"
+       "arxiv_id": "2407.00835",
+       "title": "Distributed quantum computing across an optical network link",
+       "year": 2024,
+       "abs_url": "https://arxiv.org/abs/2407.00835",
+       "source": "graph"
+      },
+      {
+       "arxiv_id": "2603.28627",
+       "title": "Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits",
+       "year": 2026,
+       "abs_url": "https://arxiv.org/abs/2603.28627",
+       "source": "graph"
       }
      ]
     },
@@ -4042,6 +3921,13 @@
      "event": "subgraph",
      "data": {
       "nodes": [
+       {
+        "id": "paper:1912.07577",
+        "type": "Paper",
+        "label": "Quantum Computer Systems for Scientific Discovery",
+        "arxiv_id": "1912.07577",
+        "year": 2019
+       },
        {
         "id": "paper:2408.13687",
         "type": "Paper",
@@ -4057,10 +3943,10 @@
         "year": 2025
        },
        {
-        "id": "paper:2404.17570",
+        "id": "paper:2405.00781",
         "type": "Paper",
-        "label": "A manufacturable platform for photonic quantum computing",
-        "arxiv_id": "2404.17570",
+        "label": "Barren plateaus in variational quantum computing",
+        "arxiv_id": "2405.00781",
         "year": 2024
        },
        {
@@ -4071,24 +3957,10 @@
         "year": 2024
        },
        {
-        "id": "paper:2407.00835",
+        "id": "paper:2404.17570",
         "type": "Paper",
-        "label": "Distributed quantum computing across an optical network link",
-        "arxiv_id": "2407.00835",
-        "year": 2024
-       },
-       {
-        "id": "paper:2603.28627",
-        "type": "Paper",
-        "label": "Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits",
-        "arxiv_id": "2603.28627",
-        "year": 2026
-       },
-       {
-        "id": "paper:2405.00781",
-        "type": "Paper",
-        "label": "Barren plateaus in variational quantum computing",
-        "arxiv_id": "2405.00781",
+        "label": "A manufacturable platform for photonic quantum computing",
+        "arxiv_id": "2404.17570",
         "year": 2024
        },
        {
@@ -4106,81 +3978,23 @@
         "year": 2024
        },
        {
-        "id": "paper:2511.09124",
+        "id": "paper:2407.00835",
         "type": "Paper",
-        "label": "The Grand Challenge of Quantum Applications",
-        "arxiv_id": "2511.09124",
-        "year": 2025
+        "label": "Distributed quantum computing across an optical network link",
+        "arxiv_id": "2407.00835",
+        "year": 2024
        },
        {
-        "id": "method:pick-up/drop-off operations",
-        "type": "Method",
-        "label": "pick-up/drop-off operations"
+        "id": "paper:2603.28627",
+        "type": "Paper",
+        "label": "Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits",
+        "arxiv_id": "2603.28627",
+        "year": 2026
        },
        {
-        "id": "method:coherence-preserving qubit transport",
+        "id": "method:real-time decoder",
         "type": "Method",
-        "label": "coherence-preserving qubit transport"
-       },
-       {
-        "id": "method:zone-based quantum computing",
-        "type": "Method",
-        "label": "zone-based quantum computing"
-       },
-       {
-        "id": "method:five-stage framework",
-        "type": "Method",
-        "label": "five-stage framework"
-       },
-       {
-        "id": "method:fabrication-tolerant photon sources",
-        "type": "Method",
-        "label": "fabrication-tolerant photon sources"
-       },
-       {
-        "id": "method:monolithically integrated silicon-photonics-based modules",
-        "type": "Method",
-        "label": "monolithically integrated silicon-photonics-based modules"
-       },
-       {
-        "id": "method:low-loss chip-to-fibre coupling",
-        "type": "Method",
-        "label": "low-loss chip-to-fibre coupling"
-       },
-       {
-        "id": "method:low-loss silicon nitride (SiN) waveguides and components",
-        "type": "Method",
-        "label": "low-loss silicon nitride (SiN) waveguides and components"
-       },
-       {
-        "id": "method:high-efficiency photon-number-resolving detectors",
-        "type": "Method",
-        "label": "high-efficiency photon-number-resolving detectors"
-       },
-       {
-        "id": "method:Qiskit",
-        "type": "Method",
-        "label": "Qiskit"
-       },
-       {
-        "id": "method:transversal teleportation with three-dimensional [[15,1,3]] codes",
-        "type": "Method",
-        "label": "transversal teleportation with three-dimensional [[15,1,3]] codes"
-       },
-       {
-        "id": "method:machine learning decoding",
-        "type": "Method",
-        "label": "machine learning decoding"
-       },
-       {
-        "id": "method:mid-circuit qubit reuse",
-        "type": "Method",
-        "label": "mid-circuit qubit reuse"
-       },
-       {
-        "id": "method:reconfigurable arrays of neutral atoms",
-        "type": "Method",
-        "label": "reconfigurable arrays of neutral atoms"
+        "label": "real-time decoder"
        },
        {
         "id": "method:distance-7 surface code",
@@ -4193,9 +4007,74 @@
         "label": "distance-5 surface code"
        },
        {
-        "id": "method:real-time decoder",
+        "id": "method:reconfigurable arrays of neutral atoms",
         "type": "Method",
-        "label": "real-time decoder"
+        "label": "reconfigurable arrays of neutral atoms"
+       },
+       {
+        "id": "method:machine learning decoding",
+        "type": "Method",
+        "label": "machine learning decoding"
+       },
+       {
+        "id": "method:transversal teleportation with three-dimensional [[15,1,3]] codes",
+        "type": "Method",
+        "label": "transversal teleportation with three-dimensional [[15,1,3]] codes"
+       },
+       {
+        "id": "method:mid-circuit qubit reuse",
+        "type": "Method",
+        "label": "mid-circuit qubit reuse"
+       },
+       {
+        "id": "method:zone-based quantum computing",
+        "type": "Method",
+        "label": "zone-based quantum computing"
+       },
+       {
+        "id": "method:coherence-preserving qubit transport",
+        "type": "Method",
+        "label": "coherence-preserving qubit transport"
+       },
+       {
+        "id": "method:pick-up/drop-off operations",
+        "type": "Method",
+        "label": "pick-up/drop-off operations"
+       },
+       {
+        "id": "method:monolithically integrated silicon-photonics-based modules",
+        "type": "Method",
+        "label": "monolithically integrated silicon-photonics-based modules"
+       },
+       {
+        "id": "method:low-loss silicon nitride (SiN) waveguides and components",
+        "type": "Method",
+        "label": "low-loss silicon nitride (SiN) waveguides and components"
+       },
+       {
+        "id": "method:fabrication-tolerant photon sources",
+        "type": "Method",
+        "label": "fabrication-tolerant photon sources"
+       },
+       {
+        "id": "method:high-efficiency photon-number-resolving detectors",
+        "type": "Method",
+        "label": "high-efficiency photon-number-resolving detectors"
+       },
+       {
+        "id": "method:low-loss chip-to-fibre coupling",
+        "type": "Method",
+        "label": "low-loss chip-to-fibre coupling"
+       },
+       {
+        "id": "method:Qiskit",
+        "type": "Method",
+        "label": "Qiskit"
+       },
+       {
+        "id": "method:deterministic quantum gate teleportation",
+        "type": "Method",
+        "label": "deterministic quantum gate teleportation"
        },
        {
         "id": "method:distributed controlled-Z (CZ) gate",
@@ -4208,16 +4087,6 @@
         "label": "distributed iSWAP and SWAP circuits"
        },
        {
-        "id": "method:deterministic quantum gate teleportation",
-        "type": "Method",
-        "label": "deterministic quantum gate teleportation"
-       },
-       {
-        "id": "method:circuit design",
-        "type": "Method",
-        "label": "circuit design"
-       },
-       {
         "id": "method:high-rate quantum error-correcting codes",
         "type": "Method",
         "label": "high-rate quantum error-correcting codes"
@@ -4226,77 +4095,17 @@
         "id": "method:efficient logical instruction sets",
         "type": "Method",
         "label": "efficient logical instruction sets"
+       },
+       {
+        "id": "method:circuit design",
+        "type": "Method",
+        "label": "circuit design"
        }
       ],
       "links": [
        {
-        "source": "paper:2403.12021",
-        "target": "method:pick-up/drop-off operations",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2403.12021",
-        "target": "method:coherence-preserving qubit transport",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2403.12021",
-        "target": "method:zone-based quantum computing",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2511.09124",
-        "target": "method:five-stage framework",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2404.17570",
-        "target": "method:fabrication-tolerant photon sources",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2404.17570",
-        "target": "method:monolithically integrated silicon-photonics-based modules",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2404.17570",
-        "target": "method:low-loss chip-to-fibre coupling",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2404.17570",
-        "target": "method:low-loss silicon nitride (SiN) waveguides and components",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2404.17570",
-        "target": "method:high-efficiency photon-number-resolving detectors",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2405.08810",
-        "target": "method:Qiskit",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2506.20661",
-        "target": "method:transversal teleportation with three-dimensional [[15,1,3]] codes",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2506.20661",
-        "target": "method:machine learning decoding",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2506.20661",
-        "target": "method:mid-circuit qubit reuse",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2506.20661",
-        "target": "method:reconfigurable arrays of neutral atoms",
+        "source": "paper:2408.13687",
+        "target": "method:real-time decoder",
         "type": "PROPOSES"
        },
        {
@@ -4310,8 +4119,73 @@
         "type": "PROPOSES"
        },
        {
-        "source": "paper:2408.13687",
-        "target": "method:real-time decoder",
+        "source": "paper:2506.20661",
+        "target": "method:reconfigurable arrays of neutral atoms",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2506.20661",
+        "target": "method:machine learning decoding",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2506.20661",
+        "target": "method:transversal teleportation with three-dimensional [[15,1,3]] codes",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2506.20661",
+        "target": "method:mid-circuit qubit reuse",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2403.12021",
+        "target": "method:zone-based quantum computing",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2403.12021",
+        "target": "method:coherence-preserving qubit transport",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2403.12021",
+        "target": "method:pick-up/drop-off operations",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2404.17570",
+        "target": "method:monolithically integrated silicon-photonics-based modules",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2404.17570",
+        "target": "method:low-loss silicon nitride (SiN) waveguides and components",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2404.17570",
+        "target": "method:fabrication-tolerant photon sources",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2404.17570",
+        "target": "method:high-efficiency photon-number-resolving detectors",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2404.17570",
+        "target": "method:low-loss chip-to-fibre coupling",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2405.08810",
+        "target": "method:Qiskit",
+        "type": "PROPOSES"
+       },
+       {
+        "source": "paper:2407.00835",
+        "target": "method:deterministic quantum gate teleportation",
         "type": "PROPOSES"
        },
        {
@@ -4325,16 +4199,6 @@
         "type": "PROPOSES"
        },
        {
-        "source": "paper:2407.00835",
-        "target": "method:deterministic quantum gate teleportation",
-        "type": "PROPOSES"
-       },
-       {
-        "source": "paper:2603.28627",
-        "target": "method:circuit design",
-        "type": "PROPOSES"
-       },
-       {
         "source": "paper:2603.28627",
         "target": "method:high-rate quantum error-correcting codes",
         "type": "PROPOSES"
@@ -4345,13 +4209,18 @@
         "type": "PROPOSES"
        },
        {
-        "source": "paper:2506.20661",
-        "target": "paper:2403.12021",
-        "type": "CITES"
+        "source": "paper:2603.28627",
+        "target": "method:circuit design",
+        "type": "PROPOSES"
        },
        {
         "source": "paper:2506.20661",
         "target": "paper:2408.13687",
+        "type": "CITES"
+       },
+       {
+        "source": "paper:2506.20661",
+        "target": "paper:2403.12021",
         "type": "CITES"
        }
       ]
