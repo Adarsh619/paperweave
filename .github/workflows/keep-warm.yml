@@ -9,6 +9,10 @@ on:
     - cron: "*/10 * * * *"
   workflow_dispatch:
 
+# Read-only token: these jobs never need to write to the repo.
+permissions:
+  contents: read
+
 jobs:
   ping:
     runs-on: ubuntu-latest
