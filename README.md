@@ -31,6 +31,26 @@ v2 added, over v1's 500 AI/LLM papers:
 
 **Live demo:** [paperweave-woad.vercel.app](https://paperweave-woad.vercel.app)
 
+## Documentation
+
+| Doc | What's in it |
+|---|---|
+| [PRD](docs/PRD.md) | problem, users, goals, non-goals, success measures |
+| [Architecture](docs/ARCHITECTURE.md) | how the pipeline, agent, API and site fit together |
+| [Database](docs/DATABASE.md) | graph schema, search index, cache, rebuild |
+| [API](docs/API.md) | endpoints, SSE events, errors, configuration |
+| [Agents](docs/AGENTS.md) | the LangGraph agent, intents, LLM chains; rules for AI coding agents |
+| [Design](docs/DESIGN.md) | "paper & ink" tokens, typography, layout, motion |
+| [Implementation](docs/IMPLEMENTATION.md) | build phases, changes from the plan, lessons |
+| [Setup](docs/SETUP.md) | run it locally; [Deploy](docs/DEPLOY.md) for production |
+| [Feature development](docs/FEATURE_DEVELOPMENT.md) | how to add a feature safely |
+| [Authentication & security](docs/SECURITY.md) | no accounts, rate limit, secrets, headers, privacy |
+| [MCP](docs/MCP.md) | not used today; how it could be added |
+| [Integrations](docs/INTEGRATIONS.md) | every outside service, its limits and failure behaviour |
+| [Testing & QA](docs/TESTING.md) | tests, CI, pipeline checks, evals, manual QA |
+| [Debugging](docs/DEBUGGING.md) | where to look and known problems |
+| [Original plan](docs/PLAN.md) | the plan the project started from |
+
 ## Features
 
 - **Agent that plans before it retrieves.** Each question gets the right tools: knowledge-graph queries, hybrid vector search and live arXiv search. If the evidence is thin, it rewrites the query and retries.
