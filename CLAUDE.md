@@ -9,7 +9,7 @@ PaperWeave is an agentic GraphRAG research assistant over arXiv papers in AI, co
 - **Backend** (`backend/`): a LangGraph agent behind a streaming FastAPI API.
 - **Frontend** (`frontend/`): Next.js.
 
-Everything is designed for free tiers (Render, Vercel, AuraDB, Qdrant Cloud, Groq). See `README.md` for features and `docs/DEPLOY.md` for deployment.
+Everything is designed for free tiers (Render, Vercel, AuraDB, Qdrant Cloud, Groq). See `README.md` for features and its Documentation table for the full docs set in `docs/` (PRD, architecture, database, API, agents, design, setup, security, MCP, integrations, testing, debugging, ...); `docs/DEPLOY.md` for deployment.
 
 **Live since 2026-11-23:** site https://paperweave-woad.vercel.app (Vercel, auto-deploys from `main`); API https://paperweave-api.onrender.com (Render free Docker service in its own `paperweave` workspace, auto-deploys from `main`, `render.yaml`). `/health` lists the LLMs in use. UptimeRobot pings `/health` every 5 min and `.github/workflows/keep-warm.yml` every 10 min (repo variable `BACKEND_URL`); each ping also keeps AuraDB and Qdrant from pausing.
 
@@ -120,9 +120,11 @@ Frontend (run from `frontend/`): `npm run dev`, `npm run lint`, `npm run build`.
 - `frontend/next.config.ts` `headers()` sets X-Frame-Options DENY, CSP `frame-ancestors 'none'`, nosniff and Referrer-Policy. Keep them when editing the config.
 - Workflows run with `permissions: contents: read`; widen only for a job that truly needs to write.
 - `main` has a `protect-main` ruleset (no force push, no deletion); pull requests are not required. Dependabot alerts and security updates are on: fix new alerts promptly (`npm audit fix` with npm 10 for the frontend).
-- Google AI Studio keys get their tier from their Cloud project: keep the Gemini key's project without billing so it stays free. A billing "upgrade" prompt once moved an old project to paid; check AI Studio's API keys page if anything looks off.
+- Google AI Studio keys get their tier from their Cloud project: keep the Gemini key's project without billing so it stays free. A billing "upgrade" prompt once moved an old project to paid; check AI Studio's API keys page if anything looks off. The current Gemini key is hidden in AI Studio's "Default Gemini Project" and can't be restricted; if it's rotated, create the new one in Cloud console and restrict it to the Generative Language API.
+- Never log question text or visitor data (e.g. the agent-failure log in `api/chat.py` records only the error and whether it was a follow-up): `/privacy` doesn't list logs as a place questions are kept.
 
 ## Style
 
 - Match the existing code: short docstrings explaining *why*, comments only where intent isn't obvious, and type hints throughout the Python.
 - Run `pytest` (backend) and `npm run lint && npm run build` (frontend) before saying work is done.
+- Keep `docs/` in step with the code: a change to endpoints, events, schema, config, integrations, security or known problems updates the matching doc (`docs/API.md`, `DATABASE.md`, `INTEGRATIONS.md`, `SECURITY.md`, `DEBUGGING.md`, ...). The owner tracks the docs in the Notion "Project Docs Checklist".
