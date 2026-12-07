@@ -27,7 +27,7 @@ const CREDITS = [
   ["Semantic Scholar", "paper metadata, citation counts and citation links"],
   ["arXiv", "papers, abstracts and live search"],
   ["Neo4j, Qdrant, LangGraph", "the graph, the search index and the agent"],
-  ["Groq", "fast hosted open-weight LLMs for answers"],
+  ["Groq, Google Gemini", "hosted LLMs that write the answers (Gemini is the backup)"],
   ["Next.js, React Bits", "the site and its animations"],
 ];
 

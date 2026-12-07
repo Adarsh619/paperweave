@@ -67,6 +67,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main className="flex-1">{children}</main>
           <footer className="border-t border-border py-6 text-center text-xs text-muted">
             Neo4j knowledge graph · Qdrant hybrid search · LangGraph agent · data from arXiv and Semantic Scholar
+            <p className="mt-2">
+              Answers are AI-generated and can be wrong.{" "}
+              <Link href="/privacy" className="underline hover:text-foreground">
+                Privacy &amp; terms
+              </Link>
+            </p>
           </footer>
         </MotionProvider>
       </body>

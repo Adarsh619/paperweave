@@ -63,6 +63,7 @@ export default function Answer({
       >
         {linkCitations(text)}
       </ReactMarkdown>
+      <p className="mt-3 text-xs text-muted">AI-generated from the cited papers. It can be wrong: check the sources.</p>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -47,32 +48,42 @@ export default function AskBox({
   const valid = question.trim().length >= 3;
 
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (!valid) return;
-        router.push(askHref(question));
-        // Next keeps visited pages alive, so without this the home box still shows the old question.
-        if (!initial) setQuestion("");
-      }}
-      className="flex w-full gap-2"
-    >
-      <input
-        value={question}
-        onChange={(e) => setQuestion(e.target.value)}
-        maxLength={500}
-        autoFocus={autoFocus}
-        placeholder={placeholder}
-        aria-label="Your question"
-        className="min-w-0 flex-1 rounded-lg border border-border bg-surface px-4 py-3 text-base outline-none focus:border-accent"
-      />
-      <button
-        type="submit"
-        disabled={!valid}
-        className="rounded-lg bg-accent px-5 py-3 font-medium text-on-accent transition-opacity hover:opacity-90 disabled:opacity-40"
+    <div className="w-full">
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!valid) return;
+          router.push(askHref(question));
+          // Next keeps visited pages alive, so without this the home box still shows the old question.
+          if (!initial) setQuestion("");
+        }}
+        className="flex w-full gap-2"
       >
-        Ask
-      </button>
-    </form>
+        <input
+          value={question}
+          onChange={(e) => setQuestion(e.target.value)}
+          maxLength={500}
+          autoFocus={autoFocus}
+          placeholder={placeholder}
+          aria-label="Your question"
+          className="min-w-0 flex-1 rounded-lg border border-border bg-surface px-4 py-3 text-base outline-none focus:border-accent"
+        />
+        <button
+          type="submit"
+          disabled={!valid}
+          className="rounded-lg bg-accent px-5 py-3 font-medium text-on-accent transition-opacity hover:opacity-90 disabled:opacity-40"
+        >
+          Ask
+        </button>
+      </form>
+      {/* Tell visitors up front that an AI answers and where their question goes. */}
+      <p className="mt-2 text-xs text-muted">
+        Answered by AI (Groq, Google Gemini). Don&apos;t include personal
+        information.{" "}
+        <Link href="/privacy" className="underline hover:text-foreground">
+          Privacy &amp; terms
+        </Link>
+      </p>
+    </div>
   );
 }

@@ -24,3 +24,11 @@ def test_rate_limit_blocks_after_limit_and_recovers():
     assert not allowed and retry == 99
     assert limiter.check("other-ip", now=2)[0]  # separate budget per IP
     assert limiter.check("ip", now=100)[0]  # first hit has left the window
+
+
+def test_rate_limit_forgets_ips_after_the_window():
+    limiter = RateLimiter(limit=2, window_s=100)
+    limiter.check("old-ip", now=0)
+    limiter.check("recent-ip", now=50)
+    limiter.check("new-ip", now=120)  # a window has passed since the last sweep, so this one sweeps
+    assert set(limiter._hits) == {"recent-ip", "new-ip"}
