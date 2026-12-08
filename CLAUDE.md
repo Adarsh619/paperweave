@@ -13,6 +13,8 @@ Everything is designed for free tiers (Render, Vercel, AuraDB, Qdrant Cloud, Gro
 
 **Live since 2026-11-23:** site https://paperweave-woad.vercel.app (Vercel, auto-deploys from `main`); API https://paperweave-api.onrender.com (Render free Docker service in its own `paperweave` workspace, auto-deploys from `main`, `render.yaml`). `/health` lists the LLMs in use. UptimeRobot pings `/health` every 5 min and `.github/workflows/keep-warm.yml` every 10 min (repo variable `BACKEND_URL`); each ping also keeps AuraDB and Qdrant from pausing.
 
+**Owner's Notion trackers** (update the matching one when work changes what they record): progress page "PaperWeave: How It Works", "AI Legal Checklist", "Security Checklist", "Project Docs Checklist" and "Sale & Handover Checklist". Each checklist has one row per item per project, so they're reused for future projects.
+
 ## Git rules (from the owner)
 
 - **Never commit, push or stage unless the user explicitly asks in the current request.** Approval for one commit does not carry over to the next.
@@ -127,7 +129,7 @@ Frontend (run from `frontend/`): `npm run dev`, `npm run lint`, `npm run build`.
 
 - The code is MIT (`LICENSE`, Copyright (c) 2026 Adarsh Pradhan). Vendored React Bits in `frontend/components/reactbits/` is MIT + Commons Clause: keep its notice and don't strip attribution.
 - arXiv metadata (titles, abstracts) is CC0. Semantic Scholar API data needs attribution with a link back to `https://www.semanticscholar.org/?utm_source=api` (README and About link it) and is licensed for non-commercial use only.
-- `/privacy` has a "Legal basis and your rights" section (approved 2026-12-08: legitimate interests, rights, US transfers, complaints); data requests go through GitHub issues with a no-personal-details note. The About page links Semantic Scholar as its terms require. The data breach procedure is in `docs/SECURITY.md`.
+- `/privacy` has a "Legal basis and your rights" section (approved and live since 2026-12-08: legitimate interests, rights, US transfers, complaints); data requests go through GitHub issues with a no-personal-details note. The About page links Semantic Scholar as its terms require. The data breach procedure is in `docs/SECURITY.md`.
 - If the project is ever sold, follow the owner's Notion "Sale & Handover Checklist": the published MIT code stays free for anyone, Semantic Scholar data and Gemini's free tier aren't suitable for commercial use, and the buyer creates all accounts and keys (never hand over the owner's keys).
 
 ## Style
