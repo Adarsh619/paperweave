@@ -287,3 +287,7 @@ Entity extraction runs a local LLM through [Ollama](https://ollama.com) (`qwen3:
 Paper metadata and citations come from the [Semantic Scholar API](https://api.semanticscholar.org). Topic searches are sorted by citation count, and every paper keeps its arXiv ID and links. Without an API key, Semantic Scholar allows about 100 requests per 5 minutes, which the scripts pace for automatically.
 
 See [docs/PLAN.md](docs/PLAN.md) for the full plan.
+
+## License
+
+Code: [MIT](LICENSE). Vendored React Bits components in `frontend/components/reactbits/` keep their own MIT + Commons Clause licence. Paper titles and abstracts belong to their authors (arXiv metadata is CC0); paper data comes from [Semantic Scholar](https://www.semanticscholar.org/?utm_source=api) and [arXiv](https://arxiv.org).
