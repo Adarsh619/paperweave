@@ -123,6 +123,13 @@ Frontend (run from `frontend/`): `npm run dev`, `npm run lint`, `npm run build`.
 - Google AI Studio keys get their tier from their Cloud project: keep the Gemini key's project without billing so it stays free. A billing "upgrade" prompt once moved an old project to paid; check AI Studio's API keys page if anything looks off. The current Gemini key is hidden in AI Studio's "Default Gemini Project" and can't be restricted; if it's rotated, create the new one in Cloud console and restrict it to the Generative Language API.
 - Never log question text or visitor data (e.g. the agent-failure log in `api/chat.py` records only the error and whether it was a follow-up): `/privacy` doesn't list logs as a place questions are kept.
 
+## Licensing and data terms (reviewed 2026-12-08)
+
+- The code is MIT (`LICENSE`, Copyright (c) 2026 Adarsh Pradhan). Vendored React Bits in `frontend/components/reactbits/` is MIT + Commons Clause: keep its notice and don't strip attribution.
+- arXiv metadata (titles, abstracts) is CC0. Semantic Scholar API data needs attribution with a link back to `https://www.semanticscholar.org/?utm_source=api` (README has it; the About page still names it without a link) and is licensed for non-commercial use only.
+- Pending, needs the owner's approval before any change: GDPR wording for `/privacy` (legal basis = legitimate interests, visitors' rights, US transfers, complaints), the Semantic Scholar link on About, and a private contact method for data requests (GitHub issues are public). A data breach procedure for `docs/SECURITY.md` isn't written yet.
+- If the project is ever sold, follow the owner's Notion "Sale & Handover Checklist": the published MIT code stays free for anyone, Semantic Scholar data and Gemini's free tier aren't suitable for commercial use, and the buyer creates all accounts and keys (never hand over the owner's keys).
+
 ## Style
 
 - Match the existing code: short docstrings explaining *why*, comments only where intent isn't obvious, and type hints throughout the Python.
