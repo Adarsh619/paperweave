@@ -80,6 +80,19 @@ export default function AboutPage() {
             ))}
           </dl>
           <p className="mt-4 text-xs text-muted">Thank you to arXiv for use of its open access interoperability.</p>
+          {/* Semantic Scholar's API terms require attribution with a link back. */}
+          <p className="mt-1 text-xs text-muted">
+            Paper data from{" "}
+            <a
+              href="https://www.semanticscholar.org/?utm_source=api"
+              className="underline hover:text-foreground"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Semantic Scholar
+            </a>
+            .
+          </p>
         </div>
         <div>
           <SectionTitle>Who built it</SectionTitle>

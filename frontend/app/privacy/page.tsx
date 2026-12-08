@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = { title: "Privacy & terms · PaperWeave" };
 
 const REPO = "https://github.com/Adarsh619/paperweave";
-const UPDATED = "7 December 2026";
+const UPDATED = "8 December 2026";
 
 // Who receives what. Keep in step with backend/app/agent/llm.py and the hosting setup.
 const PROVIDERS = [
@@ -81,6 +81,36 @@ export default function PrivacyPage() {
         <p>Their own privacy terms apply to what they receive.</p>
       </Section>
 
+      <Section title="Legal basis and your rights">
+        <p>
+          PaperWeave is run by Adarsh Pradhan as a personal, non-commercial open-source project, who is responsible
+          for the data described on this page.
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            <strong className="text-foreground">Why we may process your data:</strong> to answer the question you ask,
+            and to keep the free service available by limiting abuse (your IP address, for one hour). Both rely on our
+            legitimate interests (GDPR Article 6(1)(f)). We don&apos;t sell your data, build profiles, or make
+            automated decisions about you.
+          </li>
+          <li>
+            <strong className="text-foreground">Transfers outside your country:</strong> Groq, Google, Render and
+            Vercel may process your question or IP address in the United States, under the safeguards for
+            international transfers set out in their own terms.
+          </li>
+          <li>
+            <strong className="text-foreground">Your rights:</strong> you can ask to access, correct or delete your
+            data, or object to how it&apos;s used. In practice there is usually nothing linked to you: there are no
+            accounts, cached answers hold no visitor data, and IP addresses are forgotten after an hour. Your recent
+            questions live only in your browser, and the &ldquo;Clear&rdquo; button deletes them.
+          </li>
+          <li>
+            <strong className="text-foreground">Complaints:</strong> you can also complain to the data protection
+            authority in your country.
+          </li>
+        </ul>
+      </Section>
+
       <Section title="Using the answers">
         <ul className="list-disc space-y-2 pl-5">
           <li>
@@ -110,7 +140,8 @@ export default function PrivacyPage() {
           <a href={REPO} className="text-accent underline" target="_blank" rel="noreferrer">
             GitHub
           </a>
-          . See also{" "}
+          . GitHub issues are public, so don&apos;t include personal details: say what you need and we&apos;ll
+          arrange a private reply. See also{" "}
           <Link href="/about" className="text-accent underline">
             About
           </Link>{" "}

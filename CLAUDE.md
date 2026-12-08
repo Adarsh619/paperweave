@@ -126,8 +126,8 @@ Frontend (run from `frontend/`): `npm run dev`, `npm run lint`, `npm run build`.
 ## Licensing and data terms (reviewed 2026-12-08)
 
 - The code is MIT (`LICENSE`, Copyright (c) 2026 Adarsh Pradhan). Vendored React Bits in `frontend/components/reactbits/` is MIT + Commons Clause: keep its notice and don't strip attribution.
-- arXiv metadata (titles, abstracts) is CC0. Semantic Scholar API data needs attribution with a link back to `https://www.semanticscholar.org/?utm_source=api` (README has it; the About page still names it without a link) and is licensed for non-commercial use only.
-- Pending, needs the owner's approval before any change: GDPR wording for `/privacy` (legal basis = legitimate interests, visitors' rights, US transfers, complaints), the Semantic Scholar link on About, and a private contact method for data requests (GitHub issues are public). A data breach procedure for `docs/SECURITY.md` isn't written yet.
+- arXiv metadata (titles, abstracts) is CC0. Semantic Scholar API data needs attribution with a link back to `https://www.semanticscholar.org/?utm_source=api` (README and About link it) and is licensed for non-commercial use only.
+- `/privacy` has a "Legal basis and your rights" section (approved 2026-12-08: legitimate interests, rights, US transfers, complaints); data requests go through GitHub issues with a no-personal-details note. The About page links Semantic Scholar as its terms require. The data breach procedure is in `docs/SECURITY.md`.
 - If the project is ever sold, follow the owner's Notion "Sale & Handover Checklist": the published MIT code stays free for anyone, Semantic Scholar data and Gemini's free tier aren't suitable for commercial use, and the buyer creates all accounts and keys (never hand over the owner's keys).
 
 ## Style
