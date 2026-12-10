@@ -5,14 +5,14 @@ Four layers: unit tests, pipeline checks, answer-quality evals, and manual check
 ## 1. Backend unit tests (pytest)
 
 ```bash
-cd backend && ../.venv/Scripts/python -m pytest -q     # 73 tests, ~10 s
+cd backend && ../.venv/Scripts/python -m pytest -q     # 74 tests, ~10 s
 ```
 
 No database or LLM is needed: tests replace them with fakes.
 
 | File | Covers |
 |---|---|
-| `test_api.py` | SSE streaming, cache replay, rate limit (429 + Retry-After), busy message, spoofed `X-Forwarded-For`, `client_ip`, trends cached once per field |
+| `test_api.py` | SSE streaming, cache replay, rate limit (429 + Retry-After), busy message, spoofed `X-Forwarded-For`, `client_ip`, trends cached once per field, `/health` retrying a database once |
 | `test_cache_ratelimit.py` | answer cache expiry, sliding-window limit, forgetting IPs after the window |
 | `test_citations.py` | citation repair/removal, 【id】 normalization |
 | `test_cypher_guard.py` | write/procedure rejection, LIMIT enforcement |

@@ -40,7 +40,7 @@ python -m venv .venv
 ```bash
 cd backend
 ../.venv/Scripts/pip install -r requirements.txt pytest
-../.venv/Scripts/python -m pytest -q                              # 73 tests, no services needed
+../.venv/Scripts/python -m pytest -q                              # 74 tests, no services needed
 ../.venv/Scripts/python -m uvicorn app.main:app --reload --port 8010
 ```
 

@@ -86,7 +86,7 @@ Measurements only, never forecasts. Results are cached in memory per process (ab
 
 ## GET /health
 
-Returns 200 `{"status": "ok", "papers": 9153, "vectors_ok": true, "models": [...]}` when Neo4j and Qdrant both answer. Otherwise 503 with `"status": "degraded"` and `neo4j_error` / `qdrant_error` (the reason is logged in Render). Also accepts HEAD (UptimeRobot). Runs ~430 times a day, so it must stay cheap: it reads model **names** only and never builds LLM clients (that leaked memory once).
+Returns 200 `{"status": "ok", "papers": 9153, "vectors_ok": true, "models": [...]}` when Neo4j and Qdrant both answer. Otherwise 503 with `"status": "degraded"` and `neo4j_error` / `qdrant_error` (the reason is logged in Render). Each database check is retried once after 2 s before reporting a failure. Also accepts HEAD (UptimeRobot). Runs ~430 times a day, so it must stay cheap: it reads model **names** only and never builds LLM clients (that leaked memory once).
 
 ## Configuration
 

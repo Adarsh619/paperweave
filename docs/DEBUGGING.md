@@ -19,6 +19,7 @@ Reproduce locally where you can: `../.venv/Scripts/python -m app.agent.graph "yo
 |---|---|---|
 | "Waking up the server" for ~a minute | Render free instance slept (no pings) | check UptimeRobot points at `/health` of the API, not the Vercel site; keep-warm needs the `BACKEND_URL` repo variable |
 | Render deploy times out on health checks | bad database URL (e.g. trailing space in `QDRANT_URL` -> `LocationParseError`) | read the `/health` warning in the logs; temporarily set the health check path to `/` to get the service up |
+| Render emails "server failure" / `/health` 503 with `qdrant_error` | Qdrant Cloud (free) dropped a request (seen Dec 2026) | `/health` now retries each database once after 2 s; if it still fails, check the Qdrant Cloud console and the `health:` log line |
 | `/health` 503 with `neo4j_error` | AuraDB paused after 3 idle days, or wrong user (it's the instance ID, not `neo4j`) | resume in the Aura console; check env vars |
 | "PaperWeave is at its free-tier AI limit" | every model rate-limited (8K tokens/min or 200K/day per Groq model) | wait; check Groq usage; don't run full evals on the production key |
 | Errors after a provider change | model retired | `pick()` swaps it within 6 h; `/health` shows current models; override with env vars |

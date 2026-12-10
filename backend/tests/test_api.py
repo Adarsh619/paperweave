@@ -154,3 +154,28 @@ def test_client_ip_uses_only_proxy_written_addresses(headers, ip):
     scope = {"type": "http", "headers": [(k.lower().encode(), v.encode()) for k, v in headers.items()],
              "client": ("testclient", 50000)}
     assert chat.client_ip(Request(scope)) == ip
+
+
+def test_health_retries_a_database_once(monkeypatch):
+    """One dropped request (Qdrant Cloud, Dec 2026) mustn't turn into a 503 and a Render failure alert."""
+    monkeypatch.setattr(main, "HEALTH_RETRY_S", 0)
+    monkeypatch.setattr(main.stores, "read", lambda q: [{"n": 9153}])
+    calls = []
+
+    class FlakyQdrant:
+        def scroll(self, *a, **k):
+            calls.append(1)
+            if len(calls) == 1:
+                raise ConnectionError("dropped")
+            return [object()], None
+
+    monkeypatch.setattr(main.stores, "qdrant", lambda: FlakyQdrant())
+    assert main.check_databases() == {"papers": 9153, "vectors_ok": True}
+    assert len(calls) == 2
+
+    class DownQdrant:
+        def scroll(self, *a, **k):
+            raise ConnectionError("down")
+
+    monkeypatch.setattr(main.stores, "qdrant", lambda: DownQdrant())
+    assert main.check_databases()["qdrant_error"] == "ConnectionError"

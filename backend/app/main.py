@@ -4,6 +4,7 @@
 """
 
 import logging
+import time
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -36,17 +37,33 @@ app.include_router(chat.router)
 app.include_router(papers.router)
 
 
+HEALTH_RETRY_S = 2
+
+
+def _retry_once(check, name: str):
+    """A free-tier database can drop one request (Qdrant Cloud did, Dec 2026), and one 503 makes
+    Render report a server failure; so retry once after a short pause before giving up."""
+    try:
+        return check()
+    except Exception as exc:  # noqa: BLE001
+        log.info("health: %s check failed once, retrying: %r", name, exc)
+        time.sleep(HEALTH_RETRY_S)
+        return check()
+
+
 def check_databases() -> dict:
     """Real reads on both databases. UptimeRobot calls /health every few minutes, which keeps
     Render awake and stops AuraDB (3 idle days) and Qdrant Cloud (1 idle week) from pausing."""
     status = {}
     try:
-        status["papers"] = stores.read("MATCH (p:Paper) RETURN count(p) AS n")[0]["n"]
+        status["papers"] = _retry_once(lambda: stores.read("MATCH (p:Paper) RETURN count(p) AS n")[0]["n"], "Neo4j")
     except Exception as exc:  # noqa: BLE001
         status["neo4j_error"] = type(exc).__name__
         log.warning("health: Neo4j check failed: %r", exc)  # the reason shows in Render's logs
     try:
-        points, _ = stores.qdrant().scroll(config.QDRANT_COLLECTION, limit=1, with_payload=False)
+        points, _ = _retry_once(
+            lambda: stores.qdrant().scroll(config.QDRANT_COLLECTION, limit=1, with_payload=False), "Qdrant"
+        )
         status["vectors_ok"] = bool(points)
     except Exception as exc:  # noqa: BLE001
         status["qdrant_error"] = type(exc).__name__
